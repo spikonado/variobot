@@ -61,19 +61,21 @@ colcon build --symlink-install
 If building on a weak system:
 
 ```bash
-cd ~/variobot_ws && nix develop ./src/variobot/ -c "export MAKEFLAGS="-j 1" && colcon build --parallel-workers=1 --executor sequential --symlink-install"
+env MAKEFLAGS="-j 1" colcon build --parallel-workers=1 --executor sequential --symlink-install
 ```
 
-#### 4. Source the workspace
+#### 3. Source the workspace
+
+In the development shell started above:
 
 ```bash
-cd ~/variobot_ws && nix develop ./src/variobot/ -c "source install/setup.bash; return"
+source install/setup.bash
 ```
 
 > [!NOTE]
-> You will need to run this command every time you create a new terminal and do something related to the project.
+> In each new terminal, run `cd ~/variobot_ws`, `nix develop ./src/variobot/`, and `source install/setup.bash` before working on the project.
 
-#### 5. (Optional) Setup direnv
+#### 4. (Optional) Setup direnv
 
 This would allow `nix develop` and `source install/setup.bash` (with colcon still working properly) to be automatically run when you `cd` the workspace and for the build dependencies to not be garbage collected.
 
