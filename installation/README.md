@@ -50,23 +50,27 @@ git clone https://github.com/spikonado/variobot.git ~/variobot_ws/src/variobot
 git clone https://github.com/micro-ROS/micro-ROS-Agent.git ~/variobot_ws/src/micro-ROS/micro-ROS-Agent
 ```
 
-#### 2. Activate the environment and build the packages
+#### 2. Build the packages
 
 ```bash
-cd ~/variobot_ws
-nix develop ./src/variobot/
-colcon build --symlink-install
+cd ~/variobot_ws && nix develop ./src/variobot/ -c colcon build --symlink-install
 ```
 
 If building on a weak system:
 
 ```bash
-env MAKEFLAGS="-j 1" colcon build --parallel-workers=1 --executor sequential --symlink-install
+cd ~/variobot_ws && nix develop ./src/variobot/ -c env MAKEFLAGS="-j 1" colcon build --parallel-workers=1 --executor sequential --symlink-install
 ```
 
 #### 3. Source the workspace
 
-In the development shell started above:
+Start a development shell:
+
+```bash
+cd ~/variobot_ws && nix develop ./src/variobot/
+```
+
+Then source the workspace inside that shell:
 
 ```bash
 source install/setup.bash
