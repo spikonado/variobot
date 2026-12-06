@@ -23,7 +23,10 @@ launch:
           value: '$(var rviz_config_file)'
 
   - include:
-      file: '$(find-pkg-share variobot_control)/launch/controllers_launch.yaml'
+      file: '$(find-pkg-share variobot_control)/launch/controllers_launch.py'
+      let:
+        - name: 'simulation'
+          value: 'true'
 
   - node:
       pkg: 'ros_gz_sim'

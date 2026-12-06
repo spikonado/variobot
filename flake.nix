@@ -17,7 +17,7 @@
           overlays = [ nix-ros-overlay.overlays.default ];
         };
 
-        rosDistro = "kilted";
+        rosDistro = "lyrical";
 
         rosPkgs = (pkgs.rosPackages.${rosDistro}).overrideScope (
           self: super: {
@@ -29,15 +29,6 @@
                   sha256 = "sha256-ll88Yy8R9mHLKPZ7GX+GbBJtMtDLJ1X0YLV1pcZbRs4=";
                   stripLen = 1;
                   includes = [ "joint_state_publisher/joint_state_publisher.py" ];
-                })
-              ];
-            });
-            # Fixes https://github.com/ros/xacro/issues/380
-            xacro = super.xacro.overrideAttrs (oldAttrs: {
-              patches = (oldAttrs.patches or [ ]) ++ [
-                (pkgs.fetchpatch {
-                  url = "https://patch-diff.githubusercontent.com/raw/ros/xacro/pull/380.patch";
-                  sha256 = "sha256-gIsdi7/SucXCXJrmmUfYHM+Dv3H3ZB0kVGqyDWRZOx8=";
                 })
               ];
             });
@@ -58,6 +49,7 @@
 
         # Define the ROS environment with all necessary dependencies
         rosEnv = rosPkgs.buildEnv {
+          underlay = true;
           paths =
             with pkgs;
             with rosPkgs;
@@ -122,10 +114,9 @@
 
         devShells.default = pkgs.mkShell.override { stdenv = pkgs.clangStdenv; } {
           name = "variobot-shell";
-          packages = [
-            devTools
-            rosEnv
-          ];
+          strictDeps = true;
+          packages = devTools ++ [ rosEnv ];
+          buildInputs = [ rosEnv ];
 
           LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath [ pkgs.mesa ];
 

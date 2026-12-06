@@ -1,15 +1,16 @@
 # Installation
 
-## APT - Ubuntu 24.04
+## APT - Ubuntu 26.04
 
 ### Source Installation
 
-You should have [ROS 2 Kilted already installed](https://docs.ros.org/en/kilted/Installation.html).
+You should have [ROS 2 Lyrical already installed](https://docs.ros.org/en/lyrical/Get-Started/Installation/Ubuntu-Install-Debs.html).
+Use a fresh workspace and shell rather than reusing build artifacts or an environment from another ROS distribution.
 
 #### 1. Clone the necessary repositories/packages
 
 ```bash
-git clone https://github.com/spikonado/variobot.git ~/variobot_ws/src/variobot
+git clone --branch lyrical https://github.com/spikonado/variobot.git ~/variobot_ws/src/variobot
 cd ~/variobot_ws/src
 vcs import ./ < ./variobot/variobot-apt-ubuntu.repos
 ```
@@ -18,6 +19,7 @@ vcs import ./ < ./variobot/variobot-apt-ubuntu.repos
 
 ```bash
 cd ~/variobot_ws
+source /opt/ros/lyrical/setup.bash
 rosdep install --from-paths src --ignore-src -r -y
 colcon build --symlink-install
 ```
@@ -46,8 +48,8 @@ Install Nix: https://nixos.org/nix/download.html
 #### 1. Clone the necessary repositories/packages
 
 ```bash
-git clone https://github.com/spikonado/variobot.git ~/variobot_ws/src/variobot
-git clone https://github.com/micro-ROS/micro-ROS-Agent.git ~/variobot_ws/src/micro-ROS/micro-ROS-Agent
+git clone --branch lyrical https://github.com/spikonado/variobot.git ~/variobot_ws/src/variobot
+git clone --branch lyrical https://github.com/micro-ROS/micro-ROS-Agent.git ~/variobot_ws/src/micro-ROS/micro-ROS-Agent
 ```
 
 #### 2. Build the packages

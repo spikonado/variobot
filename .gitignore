@@ -3,6 +3,10 @@ build
 install
 log
 
+# Python tests
+__pycache__/
+.pytest_cache/
+
 # Drawio
 *.bkp
 

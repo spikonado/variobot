@@ -19,7 +19,7 @@ launch:
           value: '$(var rviz_config_file)'
 
   - include:
-      file: '$(find-pkg-share variobot_control)/launch/controllers_launch.yaml'
+      file: '$(find-pkg-share variobot_control)/launch/controllers_launch.py'
 
   - include:
       file: '$(find-pkg-share variobot_control)/launch/controller_manager_launch.yaml'

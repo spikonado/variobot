@@ -58,9 +58,9 @@ The shell starts in the docs root. Use `.` for relative paths — all standard U
 
 ### Links to Documentation
 
-- ROS 2: https://docs.ros.org/en/kilted/ and documentation for each package (including API) is available at https://docs.ros.org/en/kilted/p/<package_name>/
-- ROS 2 Control: https://control.ros.org/kilted/
-- Gazebo: https://gazebosim.org/docs/ionic/ and API docs available on the links given in the `Library Reference` doc.
+- ROS 2: https://docs.ros.org/en/lyrical/ and documentation for each package (including API) is available at https://docs.ros.org/en/lyrical/p/<package_name>/
+- ROS 2 Control: https://control.ros.org/lyrical/
+- Gazebo: https://gazebosim.org/docs/jetty/ and API docs available on the links given in the `Library Reference` doc.
 - Micro-ROS: https://micro.ros.org/docs/
 - ESP-IDF: https://docs.espressif.com/projects/esp-idf/en/v5.5.3/esp32s3/
 - Arduino-ESP32: https://docs.espressif.com/projects/arduino-esp32/en/latest/

@@ -1,6 +1,7 @@
 <?xml version="1.0"?>
 <sdf version="1.12" xmlns:xacro="http://www.ros.org/wiki/xacro">
   <xacro:arg name="hardware_type" default="gz_sim" />
+  <xacro:property name="config_dir" value="$(find variobot_control)/config" />
 
   <ros2_control name="VarioBotHardwareSystem" type="system">
     <xacro:if value="${'$(arg hardware_type)' == 'gz_sim'}">
@@ -59,14 +60,9 @@
   </ros2_control>
 
   <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
-    <parameters>$(find variobot_control)/config/controller_manager_config.yaml</parameters>
+    <parameters>${config_dir}/controller_manager_config.yaml</parameters>
     <parameters>
-      $(find
-      variobot_control)/config/mobility_systems/mecanum_drive/48mm_n20_mecanum_drive/controllers_config.yaml
-    </parameters>
-    <parameters>
-      $(find
-      variobot_control)/config/mobility_systems/mecanum_drive/48mm_n20_mecanum_drive/sim_controllers_config.yaml
+      ${config_dir}/mobility_systems/mecanum_drive/48mm_n20_mecanum_drive/controllers_config.yaml
     </parameters>
   </plugin>
 </sdf>

@@ -2,10 +2,10 @@
 
 This package contains ros2_control configuration for VarioBot.
 
-Use `controllers_launch.yaml` to launch the controllers:
+Use `controllers_launch.py` to launch the controllers:
 
 ```bash
-ros2 launch variobot_control controllers_launch.yaml
+ros2 launch variobot_control controllers_launch.py
 ```
 
 ## Purpose of each directory
