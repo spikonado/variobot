@@ -24,4 +24,5 @@ sdkconfig.old
 
 .cache
 .vscode
+.worktrees
 compile_commands.json
