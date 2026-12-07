@@ -49,8 +49,9 @@
           underlay = true;
           paths =
             [
-              ros-core
+              ament-cmake-core
               ament-lint-common
+              ros-core
 
               # Dependencies from package.xml files
               ament-cmake

@@ -5,7 +5,6 @@
 ### Source Installation
 
 You should have [ROS 2 Lyrical already installed](https://docs.ros.org/en/lyrical/Get-Started/Installation/Ubuntu-Install-Debs.html).
-Use a fresh workspace and shell rather than reusing build artifacts or an environment from another ROS distribution.
 
 #### 1. Clone the necessary repositories/packages
 
@@ -19,7 +18,6 @@ vcs import ./ < ./variobot/variobot-apt-ubuntu.repos
 
 ```bash
 cd ~/variobot_ws
-source /opt/ros/lyrical/setup.bash
 rosdep install --from-paths src --ignore-src -r -y
 colcon build --symlink-install
 ```

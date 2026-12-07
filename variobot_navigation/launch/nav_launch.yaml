@@ -7,7 +7,7 @@ launch:
   - node_container:
       pkg: 'rclcpp_components'
       exec: 'component_container'
-      args: '--executor-type single-threaded --isolated'
+      args: '--isolated'
       name: 'nav2_container'
       namespace: ''
       output: 'screen'
