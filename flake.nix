@@ -17,9 +17,7 @@
           overlays = [ nix-ros-overlay.overlays.default ];
         };
 
-        rosDistro = "lyrical";
-
-        rosPkgs = (pkgs.rosPackages.${rosDistro}).overrideScope (
+        rosPkgs = (pkgs.rosPackages.lyrical).overrideScope (
           self: super: {
             # Fixes https://github.com/ros/joint_state_publisher/issues/105
             joint-state-publisher = super.joint-state-publisher.overrideAttrs (oldAttrs: {
@@ -47,19 +45,12 @@
           prettier
         ];
 
-        # Define the ROS environment with all necessary dependencies
-        rosEnv = rosPkgs.buildEnv {
+        rosEnv = with rosPkgs; buildEnv {
           underlay = true;
           paths =
-            with pkgs;
-            with rosPkgs;
             [
               ros-core
               ament-lint-common
-
-              # Work around https://github.com/lopsided98/nix-ros-overlay/pull/624
-              ament-cmake-core
-              python-cmake-module
 
               # Dependencies from package.xml files
               ament-cmake
@@ -92,7 +83,7 @@
               xacro
 
               # micro_ros_agent dependencies
-              fmt_9
+              pkgs.fmt_9
               micro-ros-msgs
               rcutils
               rmw
@@ -102,7 +93,7 @@
               # Tools
               joint-state-publisher-gui
               plotjuggler-ros
-              qt6Packages.wayqt
+              pkgs.qt6Packages.wayqt
               ros2controlcli
               rqt-common-plugins
             ];
@@ -113,20 +104,12 @@
         legacyPackages = rosPkgs;
 
         devShells.default = pkgs.mkShell.override { stdenv = pkgs.clangStdenv; } {
-          name = "variobot-shell";
+          name = "variobot";
           strictDeps = true;
           packages = devTools ++ [ rosEnv ];
           buildInputs = [ rosEnv ];
 
           LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath [ pkgs.mesa ];
-
-          shellHook = ''
-            # Setup ROS 2 shell completion. Doing it in direnv is useless.
-            if [[ ! $DIRENV_IN_ENVRC ]]; then
-                eval "$(${pkgs.python3Packages.argcomplete}/bin/register-python-argcomplete ros2)"
-                eval "$(${pkgs.python3Packages.argcomplete}/bin/register-python-argcomplete colcon)"
-            fi
-          '';
         };
       }
     );
