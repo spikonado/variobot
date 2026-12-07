@@ -24,7 +24,7 @@
               patches = (oldAttrs.patches or [ ]) ++ [
                 (pkgs.fetchpatch {
                   url = "https://patch-diff.githubusercontent.com/raw/ros/joint_state_publisher/pull/106.patch";
-                  sha256 = "sha256-ll88Yy8R9mHLKPZ7GX+GbBJtMtDLJ1X0YLV1pcZbRs4=";
+                  sha256 = "sha256-eSbG9vVGjXxSJPQBedComEM6Ty93okov1vEBuy7rN94=";
                   stripLen = 1;
                   includes = [ "joint_state_publisher/joint_state_publisher.py" ];
                 })
