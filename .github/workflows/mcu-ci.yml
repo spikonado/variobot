@@ -7,7 +7,7 @@ on:
       - .github/workflows/mcu-ci.yml
       - variobot_mcu/**
   push:
-    branches: [kilted]
+    branches: [lyrical]
   workflow_dispatch:
 
 permissions:

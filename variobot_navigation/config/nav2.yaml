@@ -132,9 +132,15 @@ controller_server:
       yaw_goal_tolerance: 0.17
       stateful: true
     controller_plugins: ['FollowPath']
+    path_handler_plugins: ['PathHandler']
+    PathHandler:
+      plugin: 'nav2_controller::FeasiblePathHandler'
+      prune_distance: 1.2
     FollowPath:
       plugin: 'nav2_mppi_controller::MPPIController'
-      motion_model: 'Omni'
+      motion_model: 'omni'
+      omni:
+        plugin: 'mppi::OmniMotionModel'
       iteration_count: 1
       batch_size: 1000
       time_steps: 56
@@ -157,8 +163,6 @@ controller_server:
       visualize: true
       retry_attempt_limit: 3
       regenerate_noises: true
-      prune_distance: 1.2
-      transform_tolerance: 0.1
       TrajectoryVisualizer:
         trajectory_step: 5
         time_step: 3
@@ -231,13 +235,14 @@ controller_server:
 
 /local_costmap/local_costmap:
   ros__parameters:
+    transform_tolerance: 0.1
     update_frequency: 10.0
     publish_frequency: 5.0
     global_frame: 'odom'
     robot_base_frame: 'base_link'
     rolling_window: true
-    width: 2.5
-    height: 2.5
+    width: 3
+    height: 3
     resolution: 0.05
     robot_radius: 0.12
     footprint_padding: 0.01

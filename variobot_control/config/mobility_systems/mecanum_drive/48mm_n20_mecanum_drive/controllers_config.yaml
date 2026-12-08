@@ -67,6 +67,6 @@ mobility_system_controller:
     kinematics:
       wheels_radius: 0.024
       sum_of_robot_center_projection_on_X_Y_axis: 0.09
-    tf_frame_prefix_enable: false
+    tf_frame_prefix: ''
     pose_covariance_diagonal: [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0]
     twist_covariance_diagonal: [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0]

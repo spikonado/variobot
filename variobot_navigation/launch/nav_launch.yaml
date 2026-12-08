@@ -6,10 +6,13 @@ launch:
 
   - node_container:
       pkg: 'rclcpp_components'
-      exec: 'component_container_isolated'
+      exec: 'component_container'
+      args: '--isolated'
       name: 'nav2_container'
       namespace: ''
       output: 'screen'
+      param:
+        - from: '$(find-pkg-share variobot_navigation)/config/nav2.yaml'
       composable_node:
         - pkg: 'nav2_behaviors'
           plugin: 'behavior_server::BehaviorServer'

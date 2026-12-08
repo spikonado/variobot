@@ -3,7 +3,7 @@ name: Build & Test Packages - Nix - Ubuntu
 on:
   pull_request:
   push:
-    branches: [kilted]
+    branches: [lyrical]
   workflow_dispatch:
 
 permissions:

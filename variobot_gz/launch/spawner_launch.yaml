@@ -22,9 +22,6 @@ launch:
         - name: 'rviz_config_file'
           value: '$(var rviz_config_file)'
 
-  - include:
-      file: '$(find-pkg-share variobot_control)/launch/controllers_launch.yaml'
-
   - node:
       pkg: 'ros_gz_sim'
       exec: 'create'
@@ -39,3 +36,8 @@ launch:
         - name: 'z'
           type: 'float'
           value: 1.0
+
+  - set_parameters_from_file:
+      filename: '$(find-pkg-share variobot_control)/config/mobility_systems/mecanum_drive/48mm_n20_mecanum_drive/sim_controllers_config.yaml'
+  - include:
+      file: '$(find-pkg-share variobot_control)/launch/controllers_launch.yaml'

@@ -3,6 +3,10 @@ build
 install
 log
 
+# Python tests
+__pycache__/
+.pytest_cache/
+
 # Drawio
 *.bkp
 
@@ -20,4 +24,5 @@ sdkconfig.old
 
 .cache
 .vscode
+.worktrees
 compile_commands.json

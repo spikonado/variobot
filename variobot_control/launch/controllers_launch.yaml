@@ -12,6 +12,8 @@ launch:
         rear_left_coupling_joint_pid_controller
         rear_right_coupling_joint_pid_controller
         mobility_system_controller
+        --param-file $(find-pkg-share variobot_control)/config/mobility_systems/mecanum_drive/48mm_n20_mecanum_drive/controllers_config.yaml
+        --activate-as-group
         --switch-timeout 60.0
         --service-call-timeout 60.0
         --controller-ros-args '-r /mobility_system_controller/odometry:=/odom'
