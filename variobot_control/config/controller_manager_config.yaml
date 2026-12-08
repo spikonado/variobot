@@ -6,8 +6,6 @@ controller_manager:
     joint_state_broadcaster:
       type: 'joint_state_broadcaster/JointStateBroadcaster'
     diagnostics:
-      controller_manager:
-        window_duration: 5.0
       threshold:
         controller_manager:
           periodicity:
