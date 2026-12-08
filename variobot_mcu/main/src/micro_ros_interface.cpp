@@ -248,8 +248,8 @@ void micro_ros_task(void * arg)
 
   // Main Loop
   while (1) {
-    sync_session_if_needed();
     rclc_executor_spin_some(&executor, RCL_MS_TO_NS(100));
+    sync_session_if_needed();
     usleep(10000);
   }
 
