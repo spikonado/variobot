@@ -23,7 +23,7 @@
             joint-state-publisher = super.joint-state-publisher.overrideAttrs (oldAttrs: {
               patches = (oldAttrs.patches or [ ]) ++ [
                 (pkgs.fetchpatch {
-                  url = "https://patch-diff.githubusercontent.com/raw/ros/joint_state_publisher/pull/106.patch";
+                  url = "https://github.com/ros/joint_state_publisher/commit/f3fa4de567ea522c9c6fb870cbd5dba569bb5f7b.patch";
                   sha256 = "sha256-eSbG9vVGjXxSJPQBedComEM6Ty93okov1vEBuy7rN94=";
                   stripLen = 1;
                   includes = [ "joint_state_publisher/joint_state_publisher.py" ];

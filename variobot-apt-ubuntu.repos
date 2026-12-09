@@ -2,8 +2,8 @@ repositories:
   # Fixes https://github.com/ros/joint_state_publisher/issues/105
   ros/joint_state_publisher:
     type: git
-    url: https://github.com/Amronos/joint_state_publisher.git
-    version: fix-inf-revolute-joints
+    url: https://github.com/ros/joint_state_publisher.git
+    version: f3fa4de567ea522c9c6fb870cbd5dba569bb5f7b
   # Not published on ROS 2 APT repos
   micro-ROS/micro-ROS-agent:
     type: git
