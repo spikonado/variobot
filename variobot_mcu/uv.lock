@@ -2,6 +2,9 @@ version = 1
 revision = 5
 requires-python = ">=3.13"
 
+[manifest]
+constraints = [{ name = "setuptools", specifier = ">=84.1.0" }]
+
 [[package]]
 name = "argcomplete"
 version = "3.8.0"
