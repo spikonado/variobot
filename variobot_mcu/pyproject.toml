@@ -9,3 +9,9 @@ dependencies = [
   "colcon-common-extensions",
   "lark"
 ]
+
+[tool.uv]
+# setuptools<84 is vulnerable. Without this floor, Renovate's lock file
+# maintenance re-resolves colcon-core to a newer release and drags setuptools
+# back down (see #107/#112, #113/#119, #120).
+constraint-dependencies = ["setuptools>=84.1.0"]
