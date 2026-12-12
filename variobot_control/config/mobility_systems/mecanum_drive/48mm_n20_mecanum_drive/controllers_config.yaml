@@ -66,7 +66,7 @@ mobility_system_controller:
     rear_right_wheel_command_joint_name: 'rear_right_coupling_joint_pid_controller/rear_right_coupling_joint'
     kinematics:
       wheels_radius: 0.024
-      sum_of_robot_center_projection_on_X_Y_axis: 0.09
+      sum_of_robot_center_projection_on_X_Y_axis: 0.108
     tf_frame_prefix: ''
     pose_covariance_diagonal: [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0]
     twist_covariance_diagonal: [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0]

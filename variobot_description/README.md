@@ -20,4 +20,4 @@ ros2 run joint_state_publisher_gui joint_state_publisher_gui
 - [`description`](description/): The main directory of the package, contains various description files for the robot in both URDF and SDF.
 - [`hooks`](hooks/): Contains environment hooks for editing environment variables.
 - [`launch`](launch/): Contains launch files that can be used to test the robot descriptions.
-- [`meshes`](meshes/): Contains mesh (.dae) files of the various parts of the robot. Full CAD files can be found in [`../assembly/CAD`](../assembly/CAD/).
+- [`meshes`](meshes/): Contains visual meshes generated from [`../cad`](../cad/) by `cad/sim.py`.

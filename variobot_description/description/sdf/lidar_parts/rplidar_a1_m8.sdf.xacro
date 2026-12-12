@@ -1,60 +1,11 @@
 <?xml version="1.0"?>
 <sdf version="1.12" xmlns:xacro="http://www.ros.org/wiki/xacro">
-  <link name="lidar_holder_link">
-    <pose relative_to="lidar_holder_joint" />
-    <visual name="lidar_holder_visual">
-      <pose relative_to="lidar_holder_link" degrees="true">0 0 0 0 0 -90</pose>
-      <geometry>
-        <mesh>
-          <uri>
-            package://variobot_description/meshes/Lidar_Parts/RPLidar_A1_M8_Holder.dae
-          </uri>
-        </mesh>
-      </geometry>
-    </visual>
-    <collision name="lidar_holder_collision">
-      <pose relative_to="lidar_holder_link">0 0 0.0015 0 0 0</pose>
-      <geometry>
-        <box>
-          <size>0.075 0.075 0.003</size>
-        </box>
-      </geometry>
-    </collision>
-    <inertial auto="true" />
-  </link>
-
-  <joint name="lidar_joint" type="fixed">
-    <pose relative_to="lidar_holder_link" degrees="true">0 0 0.003 0 0 0</pose>
-    <parent>lidar_holder_link</parent>
-    <child>lidar_link</child>
-  </joint>
-
-  <link name="lidar_link">
-    <pose relative_to="lidar_joint" />
-    <visual name="lidar_visual">
-      <pose relative_to="lidar_link" degrees="true">-0.06947 0.0133 0 90 0 180</pose>
-      <geometry>
-        <mesh>
-          <uri>
-            package://variobot_description/meshes/Lidar_Parts/RPLidar_A1_M8.dae
-          </uri>
-        </mesh>
-      </geometry>
-    </visual>
-    <collision name="lidar_collision">
-      <pose relative_to="lidar_link">0 0 0.0275 0 0 0</pose>
-      <geometry>
-        <box>
-          <size>0.09674 0.07028 0.055</size>
-        </box>
-      </geometry>
-    </collision>
-    <inertial auto="true" />
-  </link>
+  <!-- The collision encloses the A1 and roof posts up to the roof. -->
+  <xacro:layer name="lidar_deck" z="${deck_z}" height="${roof_z - deck_z}" mass="0.33" />
 
   <joint name="lidar_sensor_joint" type="fixed">
-    <pose relative_to="lidar_link" degrees="true">0 0 0.04325 0 0 0</pose>
-    <parent>lidar_link</parent>
+    <pose relative_to="lidar_deck_link">0 0 ${lidar_scan_z - deck_z} 0 0 0</pose>
+    <parent>lidar_deck_link</parent>
     <child>lidar_sensor_link</child>
   </joint>
 

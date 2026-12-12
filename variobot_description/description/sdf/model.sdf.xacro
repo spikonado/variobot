@@ -1,5 +1,39 @@
 <?xml version="1.0"?>
 <sdf version="1.12" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="dimensions.sdf.xacro" />
+
+  <!-- Each layer frame sits at its floor underside. Masses are estimates: solid PLA plus purchased parts. -->
+  <xacro:macro name="layer" params="name z height mass">
+    <joint name="${name}_joint" type="fixed">
+      <pose relative_to="base_link">0 0 ${z} 0 0 0</pose>
+      <parent>base_link</parent>
+      <child>${name}_link</child>
+    </joint>
+
+    <link name="${name}_link">
+      <pose relative_to="${name}_joint" />
+      <visual name="${name}_visual">
+        <geometry>
+          <mesh>
+            <uri>package://variobot_description/meshes/${name}.obj</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="${name}_collision">
+        <pose relative_to="${name}_link">0 0 ${height / 2} 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>${body_radius}</radius>
+            <length>${height}</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <inertial auto="true">
+        <mass>${mass}</mass>
+      </inertial>
+    </link>
+  </xacro:macro>
+
   <model name="variobot" canonical_link="base_link">
     <link name="base_link">
       <must_be_base_link>true</must_be_base_link>
@@ -7,6 +41,10 @@
 
     <xacro:include
       filename="mobility_systems/mecanum_drive/48mm_n20_mecanum_drive/48mm_n20_mecanum_drive.sdf.xacro" />
+    <xacro:layer name="controller" z="${controller_z}" height="${power_z - controller_z}" mass="0.32" />
+    <xacro:layer name="power" z="${power_z}" height="${deck_z - power_z}" mass="0.41" />
+    <xacro:include filename="lidar_parts/rplidar_a1_m8.sdf.xacro" />
+    <xacro:layer name="roof" z="${roof_z}" height="${layer_floor}" mass="0.15" />
 
     <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
       <odom_frame>variobot/odom</odom_frame>
