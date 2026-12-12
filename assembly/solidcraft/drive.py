@@ -24,11 +24,11 @@ SWEEP_R = 25.0  # Roller tips extend beyond the nominal wheel radius.
 WELL_GAP = 2.0
 WELL_WALL = 2.0
 
-HUB_D = 10.0
+HUB_D = 10.14
 HUB_L = 12.0
-HEX_AF = 6.0
+HEX_AF = 3.3 * 3**0.5
 HEX_L = 13.0
-TAP_D = 2.5  # M3 x 0.5
+TAP_D = 2.7
 HUB_Y = WHEEL_Y - 10.85 - HUB_L  # socket mouth is 1.65 inside the wheel envelope
 MOTOR_Y = HUB_Y - 0.55 - 10.6  # running gap, then gearbox face to motor datum
 MOTOR_W = 12.0
@@ -163,8 +163,7 @@ def coupling():
         targets=[b],
         name='Hex',
     )
-    s.cyl('Shaft bore', 3.1, HUB_L + 1, (0, 0, -1), 'cut', targets=[b])
-    s.cyl('M3 set screw pilot', TAP_D, HUB_D, (0, 0, 5), 'cut', axis='Y', targets=[b])
-    s.cyl('M3 wheel retainer pilot', TAP_D, HEX_L + 2, (0, 0, HUB_L - 1), 'cut', targets=[b])
+    s.cyl('Shaft bore', 3.3, HUB_L + 1, (0, 0, -1), 'cut', targets=[b])
+    s.cyl('M3 cross bore', TAP_D, HUB_D + 2, (0, -HUB_D / 2 - 1, 5), 'cut', axis='Y', targets=[b])
     s.print_face(b, (HUB_D / 2 - 1, 0, 0))
     return s

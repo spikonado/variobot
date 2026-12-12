@@ -14,6 +14,8 @@
 
 """Assemble native SolidCraft parts and check them against hardware envelopes."""
 
+import argparse
+
 import build as b
 import drive as d
 
@@ -23,6 +25,10 @@ CONTROL = b.MOBILITY_PITCH
 POWER = CONTROL + b.CONTROLLER_PITCH
 DECK = POWER + b.POWER_PITCH
 ROOF = DECK + b.FLOOR + b.LIDAR_STANDOFF
+
+
+def urc_offset():
+    return b.URC_EDGE - 95, 100, CONTROL + b.URC_Z
 
 
 class Stack(b.Script):
@@ -85,19 +91,14 @@ def structure(s):
 def sensors(s):
     z = DECK + b.FLOOR
     for i, (x, y) in enumerate(b.LIDAR_HOLES):
-        s.rod(3, f'LaserFoot{i}', 5.8, x, y, z, z + 19)
         s.rod(3, f'LaserScrew{i}', 5, x, y, DECK - 2.5, DECK)
         s.rod(3, f'LaserPin{i}', 2.5, x, y, DECK, z)
-    s.rod(3, 'LidarRotor', 71, 0, 0, z + 19, z + 55)
-    s.rod(3, 'LidarMotor', 32, -45.5, 0, z + 4, z + 19)
-    s.block(3, 'LidarBridge', -44, 0, z + 19, 17, 45, 10)
     s.block(2, 'Battery', 0, 0, POWER + b.FLOOR, *b.BATTERY, 19)
     for side in (-1, 1):
         s.block(2, f'Strap{side}', side * 19.5, 0, POWER + b.FLOOR + 19, b.STRAP_W, 68, 2)
         s.block(2, f'Understrap{side}', side * 19.5, 0, POWER - 1, b.STRAP_W, 74, 1)
         for end in (-1, 1):
             s.block(2, f'Loop{side}_{end}', side * 19.5, end * 37, POWER, b.STRAP_W, 1, 24)
-        s.block(1, f'Passage{side}', 0, side * 84, CONTROL, 30, 16, DECK + b.FLOOR - CONTROL)
 
 
 def drivetrain(s):
@@ -118,6 +119,23 @@ def drivetrain(s):
                 axis=[1, 0, 0],
                 angle=f'{-90 * side} deg',
             )
+            for offset in (-d.SCREW_DX, d.SCREW_DX):
+                s.rod(
+                    0, f'ClampBolt{tag}_{offset}', 3, x + offset, side * d.CLAMP_Y, 0, d.CLAMP_TOP
+                )
+
+
+def gauges(s):
+    z = DECK + b.FLOOR
+    for i, (x, y) in enumerate(b.LIDAR_HOLES):
+        s.rod(3, f'LaserFoot{i}', 5.8, x, y, z, z + 19)
+    s.rod(3, 'LidarRotor', 71, 0, 0, z + 19, z + 55)
+    s.rod(3, 'LidarMotor', 32, -45.5, 0, z + 4, z + 19)
+    s.block(3, 'LidarBridge', -44, 0, z + 19, 17, 45, 10)
+    for side in (-1, 1):
+        s.block(1, f'Passage{side}', 0, side * 84, CONTROL, 30, 16, DECK + b.FLOOR - CONTROL)
+        for x in (-d.WHEEL_X, d.WHEEL_X):
+            tag = f'{x}_{side}'
             wheel = 'Wheel' + tag
             s.cyl(
                 wheel,
@@ -140,20 +158,11 @@ def drivetrain(s):
             )
             s.block(0, 'Motor' + tag, x, side * (d.MOTOR_Y - 2.2), d.SEAT_Z, 12, 25.6, 10)
             s.block(0, 'Encoder' + tag, x, side * (d.MOTOR_Y - 18.05), d.SEAT_Z, 12, 5.5, 18.5)
-            for offset in (-d.SCREW_DX, d.SCREW_DX):
-                s.rod(
-                    0, f'ClampBolt{tag}_{offset}', 3, x + offset, side * d.CLAMP_Y, 0, d.CLAMP_TOP
-                )
-
-
-def electronics(s):
     z = CONTROL + b.URC_Z
     x = b.URC_EDGE
     s.block(1, 'URC', x + 55, 0, z, 110, 90, 1.51)
     for i, (u, v) in enumerate(b.URC_HOLES):
         s.cyl(f'Board hole {i}', 3.2, 4, (u, v, z - 1), 'cut', targets=['URC'])
-        s.rod(1, f'BoardBolt{i}', 3, u, v, z - 4, z + 1.51)
-        s.rod(1, f'BoardScrew{i}', 5.6, u, v, z + 1.51, z + 4.51)
     for i, (lo, hi, y) in enumerate([(32, 96, 37), (14, 78, -37)]):
         s.block(1, f'URCterminals{i}', x + (lo + hi) / 2, y, z + 1.51, hi - lo, 10, 14)
     s.block(1, 'URC antenna', x - 3.3, 0, z + 1.6, 6.6, 18, 1)
@@ -164,6 +173,13 @@ def electronics(s):
     s.block(1, 'IMU', 0, 0, CONTROL + 7, 30.48, 25.4, 1.6)
     s.block(1, 'IMU chip', 0, 0, CONTROL + 8.6, 5.2, 3.8, 1.2)
     s.block(1, 'Qwiic exit', 19, 0, CONTROL + 8.6, 18, 7, 3.2)
+
+
+def electronics(s):
+    z = CONTROL + b.URC_Z
+    for i, (u, v) in enumerate(b.URC_HOLES):
+        s.rod(1, f'BoardBolt{i}', 3, u, v, z - 4, z + 1.51)
+        s.rod(1, f'BoardScrew{i}', 5.6, u, v, z + 1.51, z + 4.51)
     for i, (u, v) in enumerate(b.IMU_HOLES):
         s.rod(1, f'IMUnut{i}', 5.6, u, v, CONTROL + 1, CONTROL + 3)
     for i, u in enumerate((-20, 20)):
@@ -173,18 +189,44 @@ def electronics(s):
         s.cyl(f'Nut bore{i}', 3.1, 4, (u, 0, CONTROL - 3), 'cut', targets=[f'AdapterNut{i}'])
 
 
+def detailed(s):
+    sources = sorted((OUT / 'hardware').glob('*.stl'))
+    for prefix, count in [
+        ('0_Hub', 4),
+        ('0_Roller', 4),
+        ('0_N20', 4),
+        ('3_Lidar', 1),
+        ('3_Feet', 1),
+        ('1_imu_pcb', 1),
+    ]:
+        if sum(path.stem.startswith(prefix) for path in sources) != count:
+            raise ValueError(f'Check hardware exports for {prefix}')
+    for source in [OUT / 'URC.stl', *sources]:
+        s.cmd('file.insert_mesh', path=str(source), name=source.stem, units='mm')
+    b.run(s, '--save', str(OUT / 'stack.sc'))
+
+
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--hardware', action='store_true')
+    args = parser.parse_args()
     s = Stack()
     structure(s)
     sensors(s)
     drivetrain(s)
     s.part(1, 'imu_adapter_bno086', [0, 0, CONTROL])
     electronics(s)
+    if args.hardware:
+        detailed(s)
+        return
+    b.run(s, '--out', str(OUT / 'structure.step'))
+    physical = s.files.copy()
+    gauges(s)
     s.cmd('inspect.interference')
     # RF separation is an electrical constraint, not a collision between solids.
     s.block(1, 'RF keepout', b.URC_EDGE - 14.1, 0, CONTROL + b.URC_Z - 8, 15, 48, 22)
     s.cmd('inspect.interference', bodies=['RF keepout', 'Upload plug', 'Compute elbow'])
-    results = b.run(s, '--save', str(OUT / 'stack.sc'), '--out', str(OUT / 'stack.step'))
+    results = b.run(s, '--save', str(OUT / 'gauges.sc'))
     report = results[-3]
     for pair in results[-1]['interferences']:
         print('RF clearance warning:', pair['a'], pair['b'])
@@ -202,15 +244,13 @@ def main():
     for old in SCENE.glob('*.stl'):
         old.unlink()
     exports = b.Script()
-    for index, (layer, name) in s.files.items():
-        if name.startswith(('Passage', 'RF keepout')):
-            continue
+    for index, (layer, name) in physical.items():
         exports.cmd(
             'file.export',
             path=str(SCENE / f'{layer}_{name}_{index}.stl'),
             bodies=results[index]['created_bodies'],
         )
-    b.run(exports, '--in', str(OUT / 'stack.sc'))
+    b.run(exports, '--in', str(OUT / 'gauges.sc'))
     if report['count'] or report['unchecked']:
         raise SystemExit('Review mechanical conflicts')
 

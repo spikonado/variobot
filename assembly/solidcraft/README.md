@@ -1,16 +1,40 @@
 # VarioBot mechanical review
 
-![Enclosed stack with the programming plug envelope](views/assembled.png)
+![Enclosed stack](views/assembled.png)
 
 [Exploded view](views/exploded.png) · [Center section](views/section.png) · [Axle section](views/drive_section.png) · [BOM](BOM.md) · [Assembly](assembly.md)
 
-Open a [native SolidCraft part](parts/) or regenerate from this directory with SolidCraft CLI 0.52.0. Edit the dimensions in `build.py` and `drive.py` before regenerating. Regeneration overwrites the part documents. `stack.py` links them into `parts/stack.sc` and exports `stack.step`. The assembly includes clearance gauges. Print only the individual 3MF files, not the stack.
+Open a [native SolidCraft part](parts/) or regenerate from this directory with SolidCraft CLI 0.52.0. Edit the dimensions in `build.py` and `drive.py` before regenerating. Regeneration overwrites the part documents. Print only the individual 3MF files. These two commands build the print parts and check `parts/gauges.sc` without downloading hardware:
 
 ```sh
 python3 build.py
 python3 stack.py
+```
+
+### Detailed assembly
+
+Use FreeCADCmd 1.1, KiCad CLI 10 with the 3D model library, and Blender 5.2. Fetch the two board sources once. Set `KICAD10_3DMODEL_DIR` to the directory containing the `.3dshapes` folders.
+
+```sh
+git clone https://github.com/spikonado/URC.git parts/URC
+git -C parts/URC checkout --detach fc77b6009dca4c2acfc63a5f326771dcacc88582
+curl -fsSL https://raw.githubusercontent.com/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/fc8ed693a5193c8faec3098f29d206dea171958e/Hardware/SparkFun_VR_IMU_Breakout_BNO086_QWIIC.brd -o parts/imu.brd
+```
+
+After the gauge build, run:
+
+```sh
+pcb=parts/URC/pcb_design/URC.kicad_pcb
+kicad-cli pcb export step -f --subst-models --no-dnp --include-pads -o parts/URC.step "$pcb"
+kicad-cli pcb export glb -f --subst-models --no-dnp --include-pads --include-silkscreen --include-soldermask -o parts/URC.glb "$pcb"
+FreeCADCmd imu.py
+FreeCADCmd hardware.py
+FreeCADCmd exchange.py
+python3 stack.py --hardware
 blender -b --factory-startup --python-exit-code 1 -P views.py -- --draft
 ```
+
+`parts/stack.sc` links the native printed designs and embeds hardware meshes. `parts/stack.step` combines the original boundary representations with the exported structure. Both are generated locally. The wheels, N20 gearmotors with encoders, and A1 with feet come from the [FreeCAD documents](../CAD/README.md). Some A1 surfaces are open shells. Colors are illustrative. The URC uses its populated KiCad layout. The LD39200PU33R STEP was unavailable and the GLB exporter skipped empty XT60 nodes. Do not infer connector clearance from the render. The [IMU close-up](views/imu.png) shows the SparkFun outline, drills and placements with KiCad package models, assumed 1.6 mm board thickness and no copper or silkscreen.
 
 ## Interface for a new module
 
@@ -31,12 +55,14 @@ All dimensions in mm. Origin at the center of the floor underside, +X forward, +
 
 ## Verification limits
 
-The 143-body SolidCraft check found zero physical intersections and zero unchecked bodies. The printed parts are native solids. Purchased hardware, screws and plugs are simplified envelopes, not full vendor assemblies. The check does not simulate threads, harness flex, fastener preload or the installation path. The separate antenna check reports two conflicts. This is a review build, not a validated print release.
+The separate 143-body SolidCraft gauge check found zero overlaps and zero unchecked bodies. This is not a collision check of every imported component. Battery, straps and fasteners remain simplified. The check does not simulate threads, harness flex, fastener preload or the installation path. The antenna check reports two conflicts. This is a review build, not a validated print release.
+
+The coupling matches FreeCAD `Body001`: Ø10.14 × 12 hub, Ø3.3 shaft bore, Ø2.7 cross bore 5 from the end, 3.3 radius hex extending 13. Subtracting the aligned STEP and original in both directions left no solid volume. `hardware.py` checks all four sockets against the coupling. The revised two-bolt clamps and tray are not the tested FreeCAD mounts.
 
 - The prior FreeCAD reference models gave 25 wide wheels with rollers extending beyond nominal R24. A full R25 sweep leaves 2 on the sides and 1.6 to the next floor. Do not fit nuts there. Nominal belly clearance is 24 − 6.4 = 17.6, or 14.6 below the base screw heads. Confirm roller runout, hex size, shaft flats and wheel retention on a single corner. The socket relief in the sweep is not proof of hub fit.
 - [URC PCB](https://github.com/spikonado/URC/tree/main/pcb_design): KiCad STEP gave 110 × 90, bottom pins to −1.91 and modeled terminals to +15.4. Mount centers are 101 × 81. J2 USB-UART at Y +25.875 has an 18 × 12 window. The plug sits about 40 inside the outer surface, so test a straight slim plug through the window. J1 at −25.875 reserves 18 × 14 × 9 for a side-exit elbow. Both assumed overmolds enter the proposed 15 mm antenna margin. Moving the board cannot change connector-to-antenna spacing. Check cable drawings and RF performance with J1 connected; unplug J2 after programming. Do not assume a standard vertical XT60 clears. Only a 17 × 10 × 24 low-profile VIN envelope above the PCB was checked, with about 2.5 left above it. Confirm mated height and wire bend or increase controller pitch. Servo power is not populated in this layout.
 - [SparkFun Eagle layout](https://github.com/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/tree/main/Hardware): U2 is at (15.24,12.7) on the 30.48 × 25.4 board. Adapter holes at (±12.7,10.16) center U2, not the mounting row. The Qwiic gauge ends 3.2 below the URC underside before pins. Check the actual solder tails and strain relief. Underside access would require detaching the drive and cutting the center web. Keep the rigid two-bolt adapter above the floor.
-- Flat pack gauge 74 × 65 × 19 plus 2 strap leaves 4 overhead. Verify shrink wrap, leads, pack restraint against sideways slip, switch bushing and converter separately. The latter has no assigned footprint. No charging or power distribution electronics are defined here.
+- Flat pack gauge 74 × 65 × 19 plus 2 strap leaves 4 overhead. Verify shrink wrap, leads, pack restraint against sideways slip and switch bushing. The [Universal DC Power Module I](https://github.com/spikonado/Spikonado_Universal_DC_Power_Module_I) STEP measures 72.3 × 77.5 × 17.6. Its identity is unconfirmed. No converter footprint is assigned.
 - The A1 reference rotor is centered at XY zero with the motor rearward. The modeled optical assembly lies approximately 39–54 above the deck, with the rotor top at 55 and roof underside at 60. At R99, Ø5.8 support envelopes mask 2 asin(2.9/99) ≈ 3.36° each around 45°, 135°, 225° and 315°. Total ≈13.4°. Heads are outside that height band. Measure the actual beam and reflections before applying masks. Keep roof accessories out of the gap.
 - All eight bodies built closed with print faces. A 225 disc leaves 15.5 per side on the A1's 256 bed before brim and exclusions. Check the sliced toolpath and print a hole coupon first. Adjacent grid holes leave 16.6 webs. That is not a stiffness rating. Load-test the 3 mm plates with the intended payload and verify rotor clearance under deflection. Grid and passage holes permit some airflow but no cooling capacity is established. Measure temperatures closed under sustained load before deciding on vents.
 

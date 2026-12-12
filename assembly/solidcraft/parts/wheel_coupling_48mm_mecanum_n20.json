@@ -1,318 +1,326 @@
 {
-	"format": "solidcraft/75",
-	"name": "wheel_coupling_48mm_mecanum_n20",
-	"units": "mm",
-	"params": [],
-	"features": [
-		{
-			"id": 1,
-			"name": "Hub",
-			"suppressed": false,
-			"body_names": ["Wheel coupling"],
-			"param_names": ["d1", "d2"],
-			"type": "cylinder",
-			"base": [0.0, 0.0, 0.0],
-			"axis": [0.0, 0.0, 1.0],
-			"radius": "(10 mm) / 2",
-			"height": "12",
-			"operation": "new_body"
-		},
-		{
-			"id": 2,
-			"name": "Hex sketch",
-			"suppressed": false,
-			"param_names": ["d3"],
-			"type": "sketch",
-			"plane": {
-				"type": "offset",
-				"base": {
-					"type": "origin",
-					"name": "XY"
-				},
-				"distance": "12"
-			},
-			"sketch": {
-				"points": [
-					{
-						"id": "origin",
-						"pos": [0.0, 0.0],
-						"fixed": true
-					},
-					{
-						"id": "p1",
-						"pos": [3.0, 1.732050807568877],
-						"fixed": false
-					},
-					{
-						"id": "p2",
-						"pos": [2.1211504774498136e-16, 3.4641016151377544],
-						"fixed": false
-					},
-					{
-						"id": "p3",
-						"pos": [-2.999999999999999, 1.7320508075688783],
-						"fixed": false
-					},
-					{
-						"id": "p4",
-						"pos": [-3.0000000000000004, -1.7320508075688763],
-						"fixed": false
-					},
-					{
-						"id": "p5",
-						"pos": [-6.363451432349441e-16, -3.4641016151377544],
-						"fixed": false
-					},
-					{
-						"id": "p6",
-						"pos": [3.0000000000000004, -1.732050807568876],
-						"fixed": false
-					},
-					{
-						"id": "c1.center",
-						"pos": [0.0, 0.0],
-						"fixed": false
-					},
-					{
-						"id": "c2.center",
-						"pos": [0.0, 0.0],
-						"fixed": false
-					}
-				],
-				"curves": [
-					{
-						"id": "l1",
-						"type": "line",
-						"a": 1,
-						"b": 2,
-						"construction": false,
-						"fixed": true
-					},
-					{
-						"id": "l2",
-						"type": "line",
-						"a": 2,
-						"b": 3,
-						"construction": false,
-						"fixed": true
-					},
-					{
-						"id": "l3",
-						"type": "line",
-						"a": 3,
-						"b": 4,
-						"construction": false,
-						"fixed": true
-					},
-					{
-						"id": "l4",
-						"type": "line",
-						"a": 4,
-						"b": 5,
-						"construction": false,
-						"fixed": true
-					},
-					{
-						"id": "l5",
-						"type": "line",
-						"a": 5,
-						"b": 6,
-						"construction": false,
-						"fixed": true
-					},
-					{
-						"id": "l6",
-						"type": "line",
-						"a": 6,
-						"b": 1,
-						"construction": false,
-						"fixed": true
-					},
-					{
-						"id": "c1",
-						"type": "circle",
-						"c": 7,
-						"r": 3.0,
-						"construction": true
-					},
-					{
-						"id": "c2",
-						"type": "circle",
-						"c": 8,
-						"r": 3.4641016151377544,
-						"construction": true
-					}
-				],
-				"constraints": [
-					{
-						"id": "k1",
-						"type": "equal",
-						"a": 0,
-						"b": 1
-					},
-					{
-						"id": "k2",
-						"type": "equal",
-						"a": 1,
-						"b": 2
-					},
-					{
-						"id": "k3",
-						"type": "equal",
-						"a": 2,
-						"b": 3
-					},
-					{
-						"id": "k4",
-						"type": "equal",
-						"a": 3,
-						"b": 4
-					},
-					{
-						"id": "k5",
-						"type": "equal",
-						"a": 4,
-						"b": 5
-					},
-					{
-						"id": "k6",
-						"type": "concentric",
-						"a": 6,
-						"b": 7
-					},
-					{
-						"id": "k7",
-						"type": "point_on_curve",
-						"p": 1,
-						"c": 7
-					},
-					{
-						"id": "k8",
-						"type": "point_on_curve",
-						"p": 2,
-						"c": 7
-					},
-					{
-						"id": "k9",
-						"type": "point_on_curve",
-						"p": 3,
-						"c": 7
-					},
-					{
-						"id": "k10",
-						"type": "point_on_curve",
-						"p": 4,
-						"c": 7
-					},
-					{
-						"id": "k11",
-						"type": "point_on_curve",
-						"p": 5,
-						"c": 7
-					},
-					{
-						"id": "k12",
-						"type": "point_on_curve",
-						"p": 6,
-						"c": 7
-					},
-					{
-						"id": "k13",
-						"type": "tangent",
-						"a": 0,
-						"b": 6
-					},
-					{
-						"id": "k14",
-						"type": "coincident",
-						"p": 0,
-						"q": 8
-					},
-					{
-						"id": "k15",
-						"type": "coincident",
-						"p": 0,
-						"q": 7
-					}
-				],
-				"counters": {
-					"c": 2,
-					"k": 15,
-					"l": 6,
-					"p": 6
-				}
-			}
-		},
-		{
-			"id": 3,
-			"name": "Hex",
-			"suppressed": false,
-			"param_names": ["d4"],
-			"type": "extrude",
-			"sketch": 2,
-			"profiles": {
-				"type": "all"
-			},
-			"extent": {
-				"distance": "13",
-				"convention": "total_distance",
-				"direction": "positive"
-			},
-			"operation": "join",
-			"targets": ["Wheel coupling"]
-		},
-		{
-			"id": 4,
-			"name": "Shaft bore",
-			"suppressed": false,
-			"param_names": ["d5", "d6"],
-			"participants": ["Wheel coupling"],
-			"type": "cylinder",
-			"base": [0.0, 0.0, -1.0],
-			"axis": [0.0, 0.0, 1.0],
-			"radius": "(3.1 mm) / 2",
-			"height": "13",
-			"operation": "cut"
-		},
-		{
-			"id": 5,
-			"name": "M3 set screw pilot",
-			"suppressed": false,
-			"param_names": ["d7", "d8"],
-			"participants": ["Wheel coupling"],
-			"type": "cylinder",
-			"base": [0.0, 0.0, 5.0],
-			"axis": [0.0, 1.0, 0.0],
-			"radius": "(2.5 mm) / 2",
-			"height": "10",
-			"operation": "cut"
-		},
-		{
-			"id": 6,
-			"name": "M3 wheel retainer pilot",
-			"suppressed": false,
-			"param_names": ["d9", "d10"],
-			"participants": ["Wheel coupling"],
-			"type": "cylinder",
-			"base": [0.0, 0.0, 11.0],
-			"axis": [0.0, 0.0, 1.0],
-			"radius": "(2.5 mm) / 2",
-			"height": "15",
-			"operation": "cut"
-		}
-	],
-	"next_id": 7,
-	"next_component_color_index": 0,
-	"print_faces": {
-		"Wheel coupling": {
-			"body": "Wheel coupling",
-			"origin_feature": 1,
-			"name": "F1:bottom",
-			"point": [0.0, 0.0, 0.0],
-			"certificate": {
-				"kind": "cylinder_cap",
-				"high": false
-			}
-		}
-	}
+  "format": "solidcraft/75",
+  "name": "wheel_coupling_48mm_mecanum_n20",
+  "units": "mm",
+  "params": [],
+  "features": [
+    {
+      "id": 1,
+      "name": "Hub",
+      "suppressed": false,
+      "body_names": [
+        "Wheel coupling"
+      ],
+      "param_names": [
+        "d1",
+        "d2"
+      ],
+      "type": "cylinder",
+      "base": [0.0, 0.0, 0.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(10.14 mm) / 2",
+      "height": "12",
+      "operation": "new_body"
+    },
+    {
+      "id": 2,
+      "name": "Hex sketch",
+      "suppressed": false,
+      "param_names": [
+        "d3"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "12"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-1.649999999999999, 2.857883832488647],
+            "fixed": false
+          },
+          {
+            "id": "p2",
+            "pos": [-3.2999999999999994, 4.041334437186265e-16],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [-1.6500000000000012, -2.857883832488646],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [1.6499999999999975, -2.8578838324886484],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [3.2999999999999994, -8.08266887437253e-16],
+            "fixed": false
+          },
+          {
+            "id": "p6",
+            "pos": [1.6499999999999988, 2.8578838324886475],
+            "fixed": false
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "c2.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 1,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 7,
+            "r": 2.857883832488647,
+            "construction": true
+          },
+          {
+            "id": "c2",
+            "type": "circle",
+            "c": 8,
+            "r": 3.2999999999999994,
+            "construction": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "equal",
+            "a": 0,
+            "b": 1
+          },
+          {
+            "id": "k2",
+            "type": "equal",
+            "a": 1,
+            "b": 2
+          },
+          {
+            "id": "k3",
+            "type": "equal",
+            "a": 2,
+            "b": 3
+          },
+          {
+            "id": "k4",
+            "type": "equal",
+            "a": 3,
+            "b": 4
+          },
+          {
+            "id": "k5",
+            "type": "equal",
+            "a": 4,
+            "b": 5
+          },
+          {
+            "id": "k6",
+            "type": "concentric",
+            "a": 6,
+            "b": 7
+          },
+          {
+            "id": "k7",
+            "type": "point_on_curve",
+            "p": 1,
+            "c": 7
+          },
+          {
+            "id": "k8",
+            "type": "point_on_curve",
+            "p": 2,
+            "c": 7
+          },
+          {
+            "id": "k9",
+            "type": "point_on_curve",
+            "p": 3,
+            "c": 7
+          },
+          {
+            "id": "k10",
+            "type": "point_on_curve",
+            "p": 4,
+            "c": 7
+          },
+          {
+            "id": "k11",
+            "type": "point_on_curve",
+            "p": 5,
+            "c": 7
+          },
+          {
+            "id": "k12",
+            "type": "point_on_curve",
+            "p": 6,
+            "c": 7
+          },
+          {
+            "id": "k13",
+            "type": "tangent",
+            "a": 0,
+            "b": 6
+          },
+          {
+            "id": "k14",
+            "type": "coincident",
+            "p": 0,
+            "q": 8
+          },
+          {
+            "id": "k15",
+            "type": "coincident",
+            "p": 0,
+            "q": 7
+          }
+        ],
+        "counters": {
+          "c": 2,
+          "k": 15,
+          "l": 6,
+          "p": 6
+        }
+      }
+    },
+    {
+      "id": 3,
+      "name": "Hex",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "type": "extrude",
+      "sketch": 2,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "13",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Wheel coupling"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Shaft bore",
+      "suppressed": false,
+      "param_names": [
+        "d5",
+        "d6"
+      ],
+      "participants": [
+        "Wheel coupling"
+      ],
+      "type": "cylinder",
+      "base": [0.0, 0.0, -1.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(3.3 mm) / 2",
+      "height": "13",
+      "operation": "cut"
+    },
+    {
+      "id": 5,
+      "name": "M3 cross bore",
+      "suppressed": false,
+      "param_names": [
+        "d7",
+        "d8"
+      ],
+      "participants": [
+        "Wheel coupling"
+      ],
+      "type": "cylinder",
+      "base": [0.0, -6.07, 5.0],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "(2.7 mm) / 2",
+      "height": "12.14",
+      "operation": "cut"
+    }
+  ],
+  "next_id": 6,
+  "next_component_color_index": 0,
+  "print_faces": {
+    "Wheel coupling": {
+      "body": "Wheel coupling",
+      "origin_feature": 1,
+      "name": "F1:bottom",
+      "point": [0.0, 0.0, 0.0],
+      "certificate": {
+        "kind": "cylinder_cap",
+        "high": false
+      }
+    }
+  }
 }

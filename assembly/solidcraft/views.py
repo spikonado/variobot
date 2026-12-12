@@ -28,12 +28,13 @@ import sys
 
 import bmesh
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import build  # noqa: E402,I100
 import drive  # noqa: E402,I100
+import stack  # noqa: E402,I100
 
 PARTS = HERE / 'parts'
 OUT = HERE / 'views'
@@ -66,6 +67,16 @@ def material(color, metal=0.0, roughness=0.36):
 
 def finish(path, layer):
     name = path.stem.lower()
+    if '0_hub' in name:
+        return material('ffae22')
+    if '0_roller' in name:
+        return material('222629')
+    if '0_n20' in name or '3_feet' in name:
+        return material('bcc4cd', 0.65)
+    if '1_imu_pcb' in name:
+        return material('ca2435')
+    if '1_imu_' in name and 'adapter' not in name:
+        return material('25262d')
     if 'layer' in name or 'deck' in name or 'roof' in name:
         return material(COLORS[layer])
     if 'standoff' in name or 'spacer' in name or 'coupl' in name:
@@ -113,7 +124,7 @@ def bodies(local):
             group = sorted((PARTS / 'scene').glob(f'{i}_*.stl'))
             if not group:
                 raise FileNotFoundError(f'Missing parts/scene/{i}_*.stl')
-            for path in group:
+            for path in group + sorted((PARTS / 'hardware').glob(f'{i}_*.stl')):
                 yield i, path, 0
     else:
         for i, name in enumerate(
@@ -130,7 +141,29 @@ def bodies(local):
 
 def load(name, local):
     cap = material('ff8a38')
+    if not local and name in ('controller', 'assembled', 'exploded', 'section', 'drive_section'):
+        bpy.ops.import_scene.gltf(filepath=str(PARTS / 'URC.glb'))
+        offset = Vector(stack.urc_offset())
+        if name == 'exploded':
+            offset.z += GAP
+        for obj in list(bpy.context.scene.objects):
+            if obj.type != 'MESH':
+                continue
+            matrix = Matrix.Translation(offset) @ Matrix.Scale(1000, 4) @ obj.matrix_world
+            obj.parent = None
+            obj.data = obj.data.copy()
+            obj.data.transform(matrix)
+            obj.matrix_world = Matrix.Identity(4)
+            if name in ('section', 'drive_section'):
+                section(
+                    obj,
+                    (0, -1, 0) if name == 'section' else (-1, 0, 0),
+                    (-drive.WHEEL_X, 0, 0),
+                    cap,
+                )
     for i, path, z in bodies(local):
+        if name == 'imu' and (i != 1 or path.name.startswith('1_Board')):
+            continue
         if name in LAYERS and name != LAYERS[i]:
             continue
         bpy.ops.wm.stl_import(filepath=str(path))
@@ -156,6 +189,9 @@ def studio(scene, name):
         ground = BASE[i] + min(ground, 0) if not i else BASE[i]
         z = BASE[i] + PITCH[i] / 2
         elevation, width, height = 54, 276, 248
+    elif name == 'imu':
+        ground, z = BASE[1], BASE[1] + 7
+        elevation, width, height = 62, 76, 64
     elif name == 'exploded':
         z += 2 * GAP
         elevation, width, height = 24, 302, 720
@@ -163,8 +199,9 @@ def studio(scene, name):
         azimuth = 270 if name == 'section' else 180
         elevation, width, height = 0, 274, 232
 
-    scene.render.resolution_x = 4 * width
-    scene.render.resolution_y = 4 * height
+    scale = 16 if name == 'imu' else 4
+    scene.render.resolution_x = scale * width
+    scene.render.resolution_y = scale * height
     target = Vector((0, 0, z))
     a, e = radians(azimuth), radians(elevation)
     eye = Vector((cos(a) * cos(e), sin(a) * cos(e), sin(e)))
@@ -216,7 +253,7 @@ if __name__ == '__main__':
     parser.add_argument('views', nargs='*')
     start = sys.argv.index('--') + 1 if '--' in sys.argv else len(sys.argv)
     options = parser.parse_args(sys.argv[start:])
-    views = ('assembled', 'exploded', 'section', 'drive_section', *LAYERS)
+    views = ('assembled', 'exploded', 'section', 'drive_section', 'imu', *LAYERS)
     for view in options.views or views:
         if view not in views:
             parser.error(f'Unknown view {view}; choose from {views}')

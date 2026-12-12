@@ -82,7 +82,11 @@ class Script:
 
     def hexagon(self, across_flats):
         self.cmd(
-            'sketch.polygon.circumscribed', center=[0, 0], diameter=across_flats, sides=6, angle=0
+            'sketch.polygon.circumscribed',
+            center=[0, 0],
+            diameter=across_flats,
+            sides=6,
+            angle='30 deg',
         )
         self.curves = [f'l{i}' for i in range(1, 7)]
 

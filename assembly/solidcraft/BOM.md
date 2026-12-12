@@ -10,7 +10,7 @@ Quantities for the stack without compute. Confirm threads, cable dimensions and 
 | 4 each | M3 metal hex spacers, 5 AF: 30 female/female, 40 and 25 male/female with 8 stud, 60 female/female for roof |
 |     16 | M3 × 8 socket screws for base, deck and both roof support ends                                             |
 | 8 each | M3 × 18 clamp screws and nuts                                                                              |
-| 4 each | M3 × 3 grub screw and wheel retainer screw (check grip against hub before selecting length)                |
+|      4 | M3 × 3 grub screws for the coupling cross bores, verify thread grip and wheel retention                    |
 | 1 each | URC, SparkFun SEN-22857, RPLidar A1 M8 with its four feet                                                  |
 | 4 each | M3 heat-set inserts for Ø4 pilot, length ≤5, and M3 × 6 URC screws                                         |
 | 2 each | M3 × 8 adapter bolts and nuts, M2.5 × 8 low head IMU bolts and nuts                                        |
