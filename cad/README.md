@@ -38,7 +38,7 @@ blender -b --factory-startup --python-exit-code 1 -P views.py -- --draft
 blender -b --factory-startup --python-exit-code 1 -P sim.py
 ```
 
-`sim.py` writes the Gazebo meshes and `dimensions.sdf.xacro` in [variobot_description](../variobot_description/). Rerun it after changing any dimension.
+`sim.py` writes the Gazebo meshes and `dimensions.sdf.xacro` in [variobot_description](../variobot_description/). Rerun it after changing any dimension. After changing the wheels, also set `wheels_radius` to `WHEEL_D / 2000` and `sum_of_robot_center_projection_on_X_Y_axis` to `(WHEEL_X + WHEEL_Y) / 1000` in the mecanum `controllers_config.yaml`.
 
 `parts/stack.sc` links the native printed designs and embeds hardware meshes. `parts/stack.step` combines the original boundary representations with the exported structure. Both are generated locally. The wheels, N20 gearmotors with encoders, and A1 with feet come from the [FreeCAD documents](freecad/README.md). Some A1 surfaces are open shells. Colors are illustrative. The URC uses its populated KiCad layout. The LD39200PU33R STEP was unavailable and the GLB exporter skipped empty XT60 nodes. Do not infer connector clearance from the render. The [IMU close-up](views/imu.png) shows the SparkFun outline, drills and placements with KiCad package models, assumed 1.6 mm board thickness and no copper or silkscreen.
 

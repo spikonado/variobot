@@ -2,6 +2,18 @@
 <sdf version="1.12" xmlns:xacro="http://www.ros.org/wiki/xacro">
   <xacro:include filename="dimensions.sdf.xacro" />
 
+  <!-- Frame-only links need an explicit inertial, or SDFormat gives them 1 kg and a unit inertia tensor. -->
+  <xacro:macro name="frame_inertial">
+    <inertial>
+      <mass>0.001</mass>
+      <inertia>
+        <ixx>1e-7</ixx>
+        <iyy>1e-7</iyy>
+        <izz>1e-7</izz>
+      </inertia>
+    </inertial>
+  </xacro:macro>
+
   <!-- Each layer frame sits at its floor underside. Masses are estimates: solid PLA plus purchased parts. -->
   <xacro:macro name="layer" params="name z height mass">
     <joint name="${name}_joint" type="fixed">
@@ -37,6 +49,7 @@
   <model name="variobot" canonical_link="base_link">
     <link name="base_link">
       <must_be_base_link>true</must_be_base_link>
+      <xacro:frame_inertial />
     </link>
 
     <xacro:include

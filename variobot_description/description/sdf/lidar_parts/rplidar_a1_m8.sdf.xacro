@@ -11,6 +11,7 @@
 
   <link name="lidar_sensor_link">
     <pose relative_to="lidar_sensor_joint" />
+    <xacro:frame_inertial />
     <sensor name="lidar" type="gpu_lidar">
       <pose relative_to="lidar_sensor_link" />
       <frame_id>lidar_sensor_link</frame_id>
