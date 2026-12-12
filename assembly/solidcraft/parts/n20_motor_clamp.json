@@ -1,0 +1,75 @@
+{
+	"format": "solidcraft/75",
+	"name": "n20_motor_clamp",
+	"units": "mm",
+	"params": [],
+	"features": [
+		{
+			"id": 1,
+			"name": "Clamp",
+			"suppressed": false,
+			"body_names": ["N20 motor clamp"],
+			"param_names": ["d1", "d2", "d3"],
+			"type": "box",
+			"corner": [-14.0, 13.0, 6.800000000000001],
+			"length": "28",
+			"width": "12",
+			"height": "7.6",
+			"operation": "new_body"
+		},
+		{
+			"id": 2,
+			"name": "Can seat",
+			"suppressed": false,
+			"param_names": ["d4", "d5", "d6"],
+			"participants": ["N20 motor clamp"],
+			"type": "box",
+			"corner": [-6.2, 12.0, 5.800000000000001],
+			"length": "12.4",
+			"width": "14",
+			"height": "5.6",
+			"operation": "cut"
+		},
+		{
+			"id": 3,
+			"name": "Screw 1",
+			"suppressed": false,
+			"param_names": ["d7", "d8"],
+			"participants": ["N20 motor clamp"],
+			"type": "cylinder",
+			"base": [-10.5, 19.0, 5.800000000000001],
+			"axis": [0.0, 0.0, 1.0],
+			"radius": "(3.4 mm) / 2",
+			"height": "9.6",
+			"operation": "cut"
+		},
+		{
+			"id": 4,
+			"name": "Screw 2",
+			"suppressed": false,
+			"param_names": ["d9", "d10"],
+			"participants": ["N20 motor clamp"],
+			"type": "cylinder",
+			"base": [10.5, 19.0, 5.800000000000001],
+			"axis": [0.0, 0.0, 1.0],
+			"radius": "(3.4 mm) / 2",
+			"height": "9.6",
+			"operation": "cut"
+		}
+	],
+	"next_id": 5,
+	"next_component_color_index": 0,
+	"print_faces": {
+		"N20 motor clamp": {
+			"body": "N20 motor clamp",
+			"origin_feature": 1,
+			"name": "F1:+z",
+			"point": [0.0, 0.0, 14.4],
+			"certificate": {
+				"kind": "box",
+				"axis": 2,
+				"high": true
+			}
+		}
+	}
+}

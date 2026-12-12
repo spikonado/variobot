@@ -1,0 +1,953 @@
+{
+	"format": "solidcraft/75",
+	"name": "roof",
+	"units": "mm",
+	"params": [],
+	"features": [
+		{
+			"id": 1,
+			"name": "Plate",
+			"suppressed": false,
+			"body_names": ["Roof"],
+			"param_names": ["d1", "d2"],
+			"type": "cylinder",
+			"base": [0.0, 0.0, 0.0],
+			"axis": [0.0, 0.0, 1.0],
+			"radius": "(225 mm) / 2",
+			"height": "3",
+			"operation": "new_body"
+		},
+		{
+			"id": 2,
+			"name": "Top edge",
+			"suppressed": false,
+			"param_names": ["d3"],
+			"edge_refs": [
+				{
+					"dir": [0.0, 0.0, 0.0],
+					"min": [-112.43470158259342, -112.43470158259342, 0.0],
+					"max": [112.43470158259339, 112.43470158259343, 3.0000000000000004]
+				}
+			],
+			"edge_names": ["F1:side|F1:top"],
+			"type": "chamfer",
+			"edges": [[112.5, 0.0, 3.0]],
+			"distance": "1.5"
+		},
+		{
+			"id": 3,
+			"name": "Roof support 0",
+			"suppressed": false,
+			"param_names": ["d4", "d5"],
+			"participants": ["Roof"],
+			"type": "cylinder",
+			"base": [-70.0, -70.0, -1.0],
+			"axis": [0.0, 0.0, 1.0],
+			"radius": "(3.4 mm) / 2",
+			"height": "5",
+			"operation": "cut"
+		},
+		{
+			"id": 4,
+			"name": "Roof support 1",
+			"suppressed": false,
+			"param_names": ["d6", "d7"],
+			"participants": ["Roof"],
+			"type": "cylinder",
+			"base": [-70.0, 70.0, -1.0],
+			"axis": [0.0, 0.0, 1.0],
+			"radius": "(3.4 mm) / 2",
+			"height": "5",
+			"operation": "cut"
+		},
+		{
+			"id": 5,
+			"name": "Roof support 2",
+			"suppressed": false,
+			"param_names": ["d8", "d9"],
+			"participants": ["Roof"],
+			"type": "cylinder",
+			"base": [70.0, -70.0, -1.0],
+			"axis": [0.0, 0.0, 1.0],
+			"radius": "(3.4 mm) / 2",
+			"height": "5",
+			"operation": "cut"
+		},
+		{
+			"id": 6,
+			"name": "Roof support 3",
+			"suppressed": false,
+			"param_names": ["d10", "d11"],
+			"participants": ["Roof"],
+			"type": "cylinder",
+			"base": [70.0, 70.0, -1.0],
+			"axis": [0.0, 0.0, 1.0],
+			"radius": "(3.4 mm) / 2",
+			"height": "5",
+			"operation": "cut"
+		},
+		{
+			"id": 7,
+			"name": "Grid sketch",
+			"suppressed": false,
+			"param_names": ["d12"],
+			"type": "sketch",
+			"plane": {
+				"type": "offset",
+				"base": {
+					"type": "origin",
+					"name": "XY"
+				},
+				"distance": "-1"
+			},
+			"sketch": {
+				"points": [
+					{
+						"id": "origin",
+						"pos": [0.0, 0.0],
+						"fixed": true
+					},
+					{
+						"id": "c1.center",
+						"pos": [-80.0, -40.0],
+						"fixed": false
+					},
+					{
+						"id": "c2.center",
+						"pos": [-80.0, -20.0],
+						"fixed": false
+					},
+					{
+						"id": "c3.center",
+						"pos": [-80.0, 0.0],
+						"fixed": false
+					},
+					{
+						"id": "c4.center",
+						"pos": [-80.0, 20.0],
+						"fixed": false
+					},
+					{
+						"id": "c5.center",
+						"pos": [-80.0, 40.0],
+						"fixed": false
+					},
+					{
+						"id": "c6.center",
+						"pos": [-60.0, -60.0],
+						"fixed": false
+					},
+					{
+						"id": "c7.center",
+						"pos": [-60.0, -40.0],
+						"fixed": false
+					},
+					{
+						"id": "c8.center",
+						"pos": [-60.0, -20.0],
+						"fixed": false
+					},
+					{
+						"id": "c9.center",
+						"pos": [-60.0, 0.0],
+						"fixed": false
+					},
+					{
+						"id": "c10.center",
+						"pos": [-60.0, 20.0],
+						"fixed": false
+					},
+					{
+						"id": "c11.center",
+						"pos": [-60.0, 40.0],
+						"fixed": false
+					},
+					{
+						"id": "c12.center",
+						"pos": [-60.0, 60.0],
+						"fixed": false
+					},
+					{
+						"id": "c13.center",
+						"pos": [-40.0, -80.0],
+						"fixed": false
+					},
+					{
+						"id": "c14.center",
+						"pos": [-40.0, -60.0],
+						"fixed": false
+					},
+					{
+						"id": "c15.center",
+						"pos": [-40.0, -40.0],
+						"fixed": false
+					},
+					{
+						"id": "c16.center",
+						"pos": [-40.0, -20.0],
+						"fixed": false
+					},
+					{
+						"id": "c17.center",
+						"pos": [-40.0, 0.0],
+						"fixed": false
+					},
+					{
+						"id": "c18.center",
+						"pos": [-40.0, 20.0],
+						"fixed": false
+					},
+					{
+						"id": "c19.center",
+						"pos": [-40.0, 40.0],
+						"fixed": false
+					},
+					{
+						"id": "c20.center",
+						"pos": [-40.0, 60.0],
+						"fixed": false
+					},
+					{
+						"id": "c21.center",
+						"pos": [-40.0, 80.0],
+						"fixed": false
+					},
+					{
+						"id": "c22.center",
+						"pos": [-20.0, -60.0],
+						"fixed": false
+					},
+					{
+						"id": "c23.center",
+						"pos": [-20.0, -40.0],
+						"fixed": false
+					},
+					{
+						"id": "c24.center",
+						"pos": [-20.0, -20.0],
+						"fixed": false
+					},
+					{
+						"id": "c25.center",
+						"pos": [-20.0, 0.0],
+						"fixed": false
+					},
+					{
+						"id": "c26.center",
+						"pos": [-20.0, 20.0],
+						"fixed": false
+					},
+					{
+						"id": "c27.center",
+						"pos": [-20.0, 40.0],
+						"fixed": false
+					},
+					{
+						"id": "c28.center",
+						"pos": [-20.0, 60.0],
+						"fixed": false
+					},
+					{
+						"id": "c29.center",
+						"pos": [0.0, -40.0],
+						"fixed": false
+					},
+					{
+						"id": "c30.center",
+						"pos": [0.0, -20.0],
+						"fixed": false
+					},
+					{
+						"id": "c31.center",
+						"pos": [0.0, 0.0],
+						"fixed": false
+					},
+					{
+						"id": "c32.center",
+						"pos": [0.0, 20.0],
+						"fixed": false
+					},
+					{
+						"id": "c33.center",
+						"pos": [0.0, 40.0],
+						"fixed": false
+					},
+					{
+						"id": "c34.center",
+						"pos": [20.0, -60.0],
+						"fixed": false
+					},
+					{
+						"id": "c35.center",
+						"pos": [20.0, -40.0],
+						"fixed": false
+					},
+					{
+						"id": "c36.center",
+						"pos": [20.0, -20.0],
+						"fixed": false
+					},
+					{
+						"id": "c37.center",
+						"pos": [20.0, 0.0],
+						"fixed": false
+					},
+					{
+						"id": "c38.center",
+						"pos": [20.0, 20.0],
+						"fixed": false
+					},
+					{
+						"id": "c39.center",
+						"pos": [20.0, 40.0],
+						"fixed": false
+					},
+					{
+						"id": "c40.center",
+						"pos": [20.0, 60.0],
+						"fixed": false
+					},
+					{
+						"id": "c41.center",
+						"pos": [40.0, -80.0],
+						"fixed": false
+					},
+					{
+						"id": "c42.center",
+						"pos": [40.0, -60.0],
+						"fixed": false
+					},
+					{
+						"id": "c43.center",
+						"pos": [40.0, -40.0],
+						"fixed": false
+					},
+					{
+						"id": "c44.center",
+						"pos": [40.0, -20.0],
+						"fixed": false
+					},
+					{
+						"id": "c45.center",
+						"pos": [40.0, 0.0],
+						"fixed": false
+					},
+					{
+						"id": "c46.center",
+						"pos": [40.0, 20.0],
+						"fixed": false
+					},
+					{
+						"id": "c47.center",
+						"pos": [40.0, 40.0],
+						"fixed": false
+					},
+					{
+						"id": "c48.center",
+						"pos": [40.0, 60.0],
+						"fixed": false
+					},
+					{
+						"id": "c49.center",
+						"pos": [40.0, 80.0],
+						"fixed": false
+					},
+					{
+						"id": "c50.center",
+						"pos": [60.0, -60.0],
+						"fixed": false
+					},
+					{
+						"id": "c51.center",
+						"pos": [60.0, -40.0],
+						"fixed": false
+					},
+					{
+						"id": "c52.center",
+						"pos": [60.0, -20.0],
+						"fixed": false
+					},
+					{
+						"id": "c53.center",
+						"pos": [60.0, 0.0],
+						"fixed": false
+					},
+					{
+						"id": "c54.center",
+						"pos": [60.0, 20.0],
+						"fixed": false
+					},
+					{
+						"id": "c55.center",
+						"pos": [60.0, 40.0],
+						"fixed": false
+					},
+					{
+						"id": "c56.center",
+						"pos": [60.0, 60.0],
+						"fixed": false
+					},
+					{
+						"id": "c57.center",
+						"pos": [80.0, -40.0],
+						"fixed": false
+					},
+					{
+						"id": "c58.center",
+						"pos": [80.0, -20.0],
+						"fixed": false
+					},
+					{
+						"id": "c59.center",
+						"pos": [80.0, 0.0],
+						"fixed": false
+					},
+					{
+						"id": "c60.center",
+						"pos": [80.0, 20.0],
+						"fixed": false
+					},
+					{
+						"id": "c61.center",
+						"pos": [80.0, 40.0],
+						"fixed": false
+					}
+				],
+				"curves": [
+					{
+						"id": "c1",
+						"type": "circle",
+						"c": 1,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c2",
+						"type": "circle",
+						"c": 2,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c3",
+						"type": "circle",
+						"c": 3,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c4",
+						"type": "circle",
+						"c": 4,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c5",
+						"type": "circle",
+						"c": 5,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c6",
+						"type": "circle",
+						"c": 6,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c7",
+						"type": "circle",
+						"c": 7,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c8",
+						"type": "circle",
+						"c": 8,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c9",
+						"type": "circle",
+						"c": 9,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c10",
+						"type": "circle",
+						"c": 10,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c11",
+						"type": "circle",
+						"c": 11,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c12",
+						"type": "circle",
+						"c": 12,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c13",
+						"type": "circle",
+						"c": 13,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c14",
+						"type": "circle",
+						"c": 14,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c15",
+						"type": "circle",
+						"c": 15,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c16",
+						"type": "circle",
+						"c": 16,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c17",
+						"type": "circle",
+						"c": 17,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c18",
+						"type": "circle",
+						"c": 18,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c19",
+						"type": "circle",
+						"c": 19,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c20",
+						"type": "circle",
+						"c": 20,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c21",
+						"type": "circle",
+						"c": 21,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c22",
+						"type": "circle",
+						"c": 22,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c23",
+						"type": "circle",
+						"c": 23,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c24",
+						"type": "circle",
+						"c": 24,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c25",
+						"type": "circle",
+						"c": 25,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c26",
+						"type": "circle",
+						"c": 26,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c27",
+						"type": "circle",
+						"c": 27,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c28",
+						"type": "circle",
+						"c": 28,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c29",
+						"type": "circle",
+						"c": 29,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c30",
+						"type": "circle",
+						"c": 30,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c31",
+						"type": "circle",
+						"c": 31,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c32",
+						"type": "circle",
+						"c": 32,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c33",
+						"type": "circle",
+						"c": 33,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c34",
+						"type": "circle",
+						"c": 34,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c35",
+						"type": "circle",
+						"c": 35,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c36",
+						"type": "circle",
+						"c": 36,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c37",
+						"type": "circle",
+						"c": 37,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c38",
+						"type": "circle",
+						"c": 38,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c39",
+						"type": "circle",
+						"c": 39,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c40",
+						"type": "circle",
+						"c": 40,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c41",
+						"type": "circle",
+						"c": 41,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c42",
+						"type": "circle",
+						"c": 42,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c43",
+						"type": "circle",
+						"c": 43,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c44",
+						"type": "circle",
+						"c": 44,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c45",
+						"type": "circle",
+						"c": 45,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c46",
+						"type": "circle",
+						"c": 46,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c47",
+						"type": "circle",
+						"c": 47,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c48",
+						"type": "circle",
+						"c": 48,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c49",
+						"type": "circle",
+						"c": 49,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c50",
+						"type": "circle",
+						"c": 50,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c51",
+						"type": "circle",
+						"c": 51,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c52",
+						"type": "circle",
+						"c": 52,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c53",
+						"type": "circle",
+						"c": 53,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c54",
+						"type": "circle",
+						"c": 54,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c55",
+						"type": "circle",
+						"c": 55,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c56",
+						"type": "circle",
+						"c": 56,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c57",
+						"type": "circle",
+						"c": 57,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c58",
+						"type": "circle",
+						"c": 58,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c59",
+						"type": "circle",
+						"c": 59,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c60",
+						"type": "circle",
+						"c": 60,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					},
+					{
+						"id": "c61",
+						"type": "circle",
+						"c": 61,
+						"r": 1.7,
+						"construction": false,
+						"fixed": true
+					}
+				],
+				"constraints": [
+					{
+						"id": "k1",
+						"type": "coincident",
+						"p": 0,
+						"q": 31
+					}
+				],
+				"counters": {
+					"c": 61,
+					"k": 1
+				}
+			}
+		},
+		{
+			"id": 8,
+			"name": "Grid",
+			"suppressed": false,
+			"param_names": ["d13"],
+			"type": "extrude",
+			"sketch": 7,
+			"profiles": {
+				"type": "all"
+			},
+			"extent": {
+				"distance": "5",
+				"convention": "total_distance",
+				"direction": "positive"
+			},
+			"operation": "cut",
+			"targets": ["Roof"]
+		}
+	],
+	"next_id": 9,
+	"next_component_color_index": 0,
+	"print_faces": {
+		"Roof": {
+			"body": "Roof",
+			"origin_feature": 1,
+			"name": "F1:bottom",
+			"point": [0.0, 0.0, 0.0],
+			"certificate": {
+				"kind": "cylinder_cap",
+				"high": false
+			}
+		}
+	}
+}

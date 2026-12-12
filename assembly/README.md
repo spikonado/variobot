@@ -3,7 +3,11 @@
 > [!NOTE]
 > If you just want to run the simulation go to [`installation`](./../installation), after sourcing your workspace run `ros2 launch variobot_gz full_sim_launch.yaml`.
 
-## BOM
+## SolidCraft prototype
+
+Use the [mechanical interface and review](solidcraft/README.md), [mechanical BOM](solidcraft/BOM.md) and [assembly procedure](solidcraft/assembly.md) for the URC robot. The simulator and legacy files below still describe the previous revision.
+
+## Legacy FreeCAD BOM
 
 ### Mobility Systems
 

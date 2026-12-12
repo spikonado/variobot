@@ -1,0 +1,127 @@
+{
+	"format": "solidcraft/75",
+	"name": "imu_adapter_bno086",
+	"units": "mm",
+	"params": [],
+	"features": [
+		{
+			"id": 1,
+			"name": "Plate",
+			"suppressed": false,
+			"body_names": ["BNO086 adapter"],
+			"param_names": ["d1", "d2", "d3"],
+			"type": "box",
+			"corner": [-25.0, -16.0, 3.0],
+			"length": "50",
+			"width": "32",
+			"height": "2",
+			"operation": "new_body"
+		},
+		{
+			"id": 2,
+			"name": "Mount 0",
+			"suppressed": false,
+			"param_names": ["d4", "d5"],
+			"participants": ["BNO086 adapter"],
+			"type": "cylinder",
+			"base": [-20.0, 0.0, 2.0],
+			"axis": [0.0, 0.0, 1.0],
+			"radius": "(3.4 mm) / 2",
+			"height": "4",
+			"operation": "cut"
+		},
+		{
+			"id": 3,
+			"name": "Mount 1",
+			"suppressed": false,
+			"param_names": ["d6", "d7"],
+			"participants": ["BNO086 adapter"],
+			"type": "cylinder",
+			"base": [20.0, 0.0, 2.0],
+			"axis": [0.0, 0.0, 1.0],
+			"radius": "(3.4 mm) / 2",
+			"height": "4",
+			"operation": "cut"
+		},
+		{
+			"id": 4,
+			"name": "Foot 0",
+			"suppressed": false,
+			"param_names": ["d8", "d9"],
+			"participants": ["BNO086 adapter"],
+			"type": "cylinder",
+			"base": [-12.7, 10.16, 4.0],
+			"axis": [0.0, 0.0, 1.0],
+			"radius": "(5 mm) / 2",
+			"height": "3",
+			"operation": "join"
+		},
+		{
+			"id": 5,
+			"name": "Foot 1",
+			"suppressed": false,
+			"param_names": ["d10", "d11"],
+			"participants": ["BNO086 adapter"],
+			"type": "cylinder",
+			"base": [12.7, 10.16, 4.0],
+			"axis": [0.0, 0.0, 1.0],
+			"radius": "(5 mm) / 2",
+			"height": "3",
+			"operation": "join"
+		},
+		{
+			"id": 6,
+			"name": "Breakout 0",
+			"suppressed": false,
+			"param_names": ["d12", "d13"],
+			"participants": ["BNO086 adapter"],
+			"type": "cylinder",
+			"base": [-12.7, 10.16, 2.0],
+			"axis": [0.0, 0.0, 1.0],
+			"radius": "(2.8 mm) / 2",
+			"height": "6",
+			"operation": "cut"
+		},
+		{
+			"id": 7,
+			"name": "Breakout 1",
+			"suppressed": false,
+			"param_names": ["d14", "d15"],
+			"participants": ["BNO086 adapter"],
+			"type": "cylinder",
+			"base": [12.7, 10.16, 2.0],
+			"axis": [0.0, 0.0, 1.0],
+			"radius": "(2.8 mm) / 2",
+			"height": "6",
+			"operation": "cut"
+		},
+		{
+			"id": 8,
+			"name": "Edge rest",
+			"suppressed": false,
+			"param_names": ["d16", "d17", "d18"],
+			"participants": ["BNO086 adapter"],
+			"type": "box",
+			"corner": [-7.0, -12.0, 4.0],
+			"length": "14",
+			"width": "2",
+			"height": "3",
+			"operation": "join"
+		}
+	],
+	"next_id": 9,
+	"next_component_color_index": 0,
+	"print_faces": {
+		"BNO086 adapter": {
+			"body": "BNO086 adapter",
+			"origin_feature": 1,
+			"name": "F1:-z",
+			"point": [0.0, 0.0, 3.0],
+			"certificate": {
+				"kind": "box",
+				"axis": 2,
+				"high": false
+			}
+		}
+	}
+}
