@@ -37,6 +37,7 @@ import views  # noqa: E402,I100
 
 DESCRIPTION = HERE.parent / 'variobot_description'
 LAYERS = ('mobility', 'controller', 'power', 'lidar_deck', 'roof')
+LAYER_Z = (0, stack.CONTROL, stack.POWER, stack.DECK, stack.ROOF)
 SHOWN_HARDWARE = ('Hub', 'Roller', 'N20', 'Standoffs', 'Lidar', 'Feet', 'imu_pcb')
 WHEEL_PARTS = ('Hub', 'Roller', 'coupling')
 A1_SCAN_HEIGHT = 43.25
@@ -44,9 +45,11 @@ A1_SCAN_HEIGHT = 43.25
 views.material = functools.cache(views.material)
 
 
-def corner(obj):
+def wheel(obj):
     x, y, _ = sum((obj.matrix_world @ Vector(c) for c in obj.bound_box), Vector()) / 8
-    return ('front' if x > 0 else 'rear') + ('_left' if y > 0 else '_right')
+    name = ('front' if x > 0 else 'rear') + ('_left' if y > 0 else '_right') + '_wheel'
+    axle = (drive.WHEEL_X if x > 0 else -drive.WHEEL_X, drive.WHEEL_Y if y > 0 else -drive.WHEEL_Y)
+    return name, (*axle, drive.MOTOR_AXIS_Z)
 
 
 def simplify(obj, faces):
@@ -79,10 +82,7 @@ def dimensions(lidar_scan_z):
     values = {
         'body_radius': build.R,
         'layer_floor': build.FLOOR,
-        'controller_z': stack.CONTROL,
-        'power_z': stack.POWER,
-        'deck_z': stack.DECK,
-        'roof_z': stack.ROOF,
+        **{f'{layer}_z': z for layer, z in zip(LAYERS[1:], LAYER_Z[1:])},
         'lidar_scan_z': lidar_scan_z,
         'wheel_x': drive.WHEEL_X,
         'wheel_y': drive.WHEEL_Y,
@@ -118,16 +118,13 @@ def main():
             lidar_base = min(v.co.z for v in obj.data.vertices)
         large = any(word in part for word in ('layer', 'deck', 'roof', 'Lidar', 'URC'))
         simplify(obj, 12000 if large else 4000)
-        name = corner(obj) + '_wheel' if any(w in part for w in WHEEL_PARTS) else LAYERS[layer]
-        groups.setdefault(name, []).append(obj)
-
-    for name, objects in groups.items():
-        if name in LAYERS:
-            origin = (0, 0, views.BASE[LAYERS.index(name)])
+        if any(w in part for w in WHEEL_PARTS):
+            name, origin = wheel(obj)
         else:
-            x = drive.WHEEL_X if name.startswith('front') else -drive.WHEEL_X
-            y = drive.WHEEL_Y if '_left' in name else -drive.WHEEL_Y
-            origin = (x, y, drive.MOTOR_AXIS_Z)
+            name, origin = LAYERS[layer], (0, 0, LAYER_Z[layer])
+        groups.setdefault(name, (origin, []))[1].append(obj)
+
+    for name, (origin, objects) in groups.items():
         export(name, objects, origin)
     dimensions(lidar_base + A1_SCAN_HEIGHT)
 

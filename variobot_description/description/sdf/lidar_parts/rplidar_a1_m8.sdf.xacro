@@ -1,10 +1,10 @@
 <?xml version="1.0"?>
 <sdf version="1.12" xmlns:xacro="http://www.ros.org/wiki/xacro">
   <!-- The collision encloses the A1 and roof posts up to the roof. -->
-  <xacro:layer name="lidar_deck" z="${deck_z}" height="${roof_z - deck_z}" mass="0.33" />
+  <xacro:layer name="lidar_deck" z="${lidar_deck_z}" height="${roof_z - lidar_deck_z}" mass="0.33" />
 
   <joint name="lidar_sensor_joint" type="fixed">
-    <pose relative_to="lidar_deck_link">0 0 ${lidar_scan_z - deck_z} 0 0 0</pose>
+    <pose relative_to="lidar_deck_link">0 0 ${lidar_scan_z - lidar_deck_z} 0 0 0</pose>
     <parent>lidar_deck_link</parent>
     <child>lidar_sensor_link</child>
   </joint>
