@@ -2,11 +2,12 @@
 
 ![Enclosed stack](views/assembled.png)
 
-[Exploded view](views/exploded.png) · [Center section](views/section.png) · [Axle section](views/drive_section.png) · [BOM](BOM.md) · [Assembly](assembly.md)
+[Exploded view](views/exploded.png) · [Center section](views/section.png) · [Axle section](views/drive_section.png) · [Clamp section](views/clamp.png) · [BOM](BOM.md) · [Assembly](assembly.md)
 
-Open a [native SolidCraft part](parts/) or regenerate from this directory with SolidCraft CLI 0.52.0. Edit the dimensions in `build.py` and `drive.py` before regenerating. Regeneration overwrites the part documents. Print only the individual 3MF files. These two commands build the print parts and check `parts/gauges.sc` without downloading hardware:
+Open a [native SolidCraft part](parts/) or regenerate from this directory with FreeCADCmd 1.1 and SolidCraft CLI 0.52.0. Edit dimensions in `build.py` and `drive.py` before regenerating. Regeneration overwrites the part documents. Print only the individual 3MF files. Build the print parts and check `parts/gauges.sc` without downloading hardware:
 
 ```sh
+FreeCADCmd clamps.py
 python3 build.py
 python3 stack.py
 ```
@@ -29,6 +30,8 @@ kicad-cli pcb export step -f --subst-models --no-dnp --include-pads -o parts/URC
 kicad-cli pcb export glb -f --subst-models --no-dnp --include-pads --include-silkscreen --include-soldermask -o parts/URC.glb "$pcb"
 FreeCADCmd imu.py
 FreeCADCmd hardware.py
+FreeCADCmd insert.py
+FreeCADCmd fasteners.py
 FreeCADCmd exchange.py
 python3 stack.py --hardware
 blender -b --factory-startup --python-exit-code 1 -P views.py -- --draft
@@ -49,21 +52,23 @@ All dimensions in mm. Origin at the center of the floor underside, +X forward, +
 | ---------------------------------- | ------------------ | ------------------------------------------------------------------------------------------ |
 | [Mobility](views/mobility.png)     | 0–33               | Wheels at X ±48, Y ±60. Keep the next floor free of protrusions over the wheels and wells. |
 | [Controller](views/controller.png) | 33–76              | URC above centered IMU. No accessory hardware below the power plate over the XT60.         |
-| [Power](views/power.png)           | 76–104             | Independent pitch. Change `POWER_PITCH` with the spacer length. No converter assumed.      |
+| [Power](views/power.png)           | 76–104             | Independent pitch. Change `POWER_PITCH` with the spacer length.                            |
 | [LiDAR deck](views/lidar.png)      | 104–107            | A future compute tray goes immediately below this plate.                                   |
 | [Roof](views/roof.png)             | 167–170            | Four 60 mm supports at (±70,±70).                                                          |
 
 ## Verification limits
 
-The separate 143-body SolidCraft gauge check found zero overlaps and zero unchecked bodies. This is not a collision check of every imported component. Battery, straps and fasteners remain simplified. The check does not simulate threads, harness flex, fastener preload or the installation path. The antenna check reports two conflicts. This is a review build, not a validated print release.
+The separate SolidCraft gauge check tests the tray interfaces, screw clearances, wheel sweeps and routing space. It does not check every imported component, thread phase, harness flex, preload or installation path. Battery and straps are simplified. The antenna check reports two conflicts. This is a review build, not a validated print release.
 
-The coupling matches FreeCAD `Body001`: Ø10.14 × 12 hub, Ø3.3 shaft bore, Ø2.7 cross bore 5 from the end, 3.3 radius hex extending 13. Subtracting the aligned STEP and original in both directions left no solid volume. `hardware.py` checks all four sockets against the coupling. The revised two-bolt clamps and tray are not the tested FreeCAD mounts.
+`clamps.py` extracts both handed clamps from `N20_Motor_Parts.FCStd`. The native parts add M3 × 0.5 threads to the three blind pilots and a 0.04 mm relief at a self-touching window edge for manifold printing. Each M3 × 6 screw engages 4.6 mm through the 1.4 mm seat. The imported gearbox plate overlaps the clamp locally by about 1.94 mm³ in a sample corner. Check one physical corner before printing the set. The coupling retains the FreeCAD Ø10.14 × 12 hub, Ø3.3 shaft bore and 13 mm hex with a modeled M3 cross tap 5 mm from the end.
+
+`fasteners.py` uses SolidCraft catalog screws and nuts with modeled threads. The 5 AF hex posts have 8 mm M3 tapped ends or studs. The [A1 drawing](https://bucket-download.slamtec.com/6a291c04113be656a8bd5900174665227d59794d/RPLIDAR%20A1M8%20kit_en.pdf) specifies M2.5 × 6 deep. The 8 mm screws engage 5 mm through the deck. `insert.py` models a nominal knurled insert, not a specific supplier SKU. The insert and nut threads take the screws. Leave their receiving pockets and the tray, board and grid clearance holes unthreaded.
 
 - The prior FreeCAD reference models gave 25 wide wheels with rollers extending beyond nominal R24. A full R25 sweep leaves 2 on the sides and 1.6 to the next floor. Do not fit nuts there. Nominal belly clearance is 24 − 6.4 = 17.6, or 14.6 below the base screw heads. Confirm roller runout, hex size, shaft flats and wheel retention on a single corner. The socket relief in the sweep is not proof of hub fit.
 - [URC PCB](https://github.com/spikonado/URC/tree/main/pcb_design): KiCad STEP gave 110 × 90, bottom pins to −1.91 and modeled terminals to +15.4. Mount centers are 101 × 81. J2 USB-UART at Y +25.875 has an 18 × 12 window. The plug sits about 40 inside the outer surface, so test a straight slim plug through the window. J1 at −25.875 reserves 18 × 14 × 9 for a side-exit elbow. Both assumed overmolds enter the proposed 15 mm antenna margin. Moving the board cannot change connector-to-antenna spacing. Check cable drawings and RF performance with J1 connected; unplug J2 after programming. Do not assume a standard vertical XT60 clears. Only a 17 × 10 × 24 low-profile VIN envelope above the PCB was checked, with about 2.5 left above it. Confirm mated height and wire bend or increase controller pitch. Servo power is not populated in this layout.
 - [SparkFun Eagle layout](https://github.com/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/tree/main/Hardware): U2 is at (15.24,12.7) on the 30.48 × 25.4 board. Adapter holes at (±12.7,10.16) center U2, not the mounting row. The Qwiic gauge ends 3.2 below the URC underside before pins. Check the actual solder tails and strain relief. Underside access would require detaching the drive and cutting the center web. Keep the rigid two-bolt adapter above the floor.
-- Flat pack gauge 74 × 65 × 19 plus 2 strap leaves 4 overhead. Verify shrink wrap, leads, pack restraint against sideways slip and switch bushing. The [Universal DC Power Module I](https://github.com/spikonado/Spikonado_Universal_DC_Power_Module_I) STEP measures 72.3 × 77.5 × 17.6. Its identity is unconfirmed. No converter footprint is assigned.
+- Flat pack gauge 74 × 65 × 19 plus 2 strap leaves 4 overhead. Verify shrink wrap, leads, pack restraint against sideways slip and switch bushing.
 - The A1 reference rotor is centered at XY zero with the motor rearward. The modeled optical assembly lies approximately 39–54 above the deck, with the rotor top at 55 and roof underside at 60. At R99, Ø5.8 support envelopes mask 2 asin(2.9/99) ≈ 3.36° each around 45°, 135°, 225° and 315°. Total ≈13.4°. Heads are outside that height band. Measure the actual beam and reflections before applying masks. Keep roof accessories out of the gap.
-- All eight bodies built closed with print faces. A 225 disc leaves 15.5 per side on the A1's 256 bed before brim and exclusions. Check the sliced toolpath and print a hole coupon first. Adjacent grid holes leave 16.6 webs. That is not a stiffness rating. Load-test the 3 mm plates with the intended payload and verify rotor clearance under deflection. Grid and passage holes permit some airflow but no cooling capacity is established. Measure temperatures closed under sustained load before deciding on vents.
+- All nine bodies built closed with print faces. A 225 disc leaves 15.5 per side on the A1's 256 bed before brim and exclusions. Check the sliced toolpath and print a hole coupon first. Adjacent grid holes leave 16.6 webs. That is not a stiffness rating. Load-test the 3 mm plates with the intended payload and verify rotor clearance under deflection. Grid and passage holes permit some airflow but no cooling capacity is established. Measure temperatures closed under sustained load before deciding on vents.
 
 Wheel reference by [Seth Schaffer](https://grabcad.com/library/df-robot-48mm-mecanum-wheel-left-1). Earlier clamps were inspired by [makerspet](https://github.com/makerspet/store/tree/main/N20-CLAMPS/v1.0.0).

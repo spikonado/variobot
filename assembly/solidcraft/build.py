@@ -254,7 +254,8 @@ if __name__ == '__main__':
 
     parts = {
         'mobility_layer_48mm_n20_mecanum': drive.mobility,
-        'n20_motor_clamp': drive.motor_clamp,
+        'n20_motor_clamp_left': lambda: drive.motor_clamp('left'),
+        'n20_motor_clamp_right': lambda: drive.motor_clamp('right'),
         'wheel_coupling_48mm_mecanum_n20': drive.coupling,
         'controller_layer_urc': controller,
         'imu_adapter_bno086': imu_adapter,

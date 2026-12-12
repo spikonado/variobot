@@ -73,6 +73,9 @@ def structure(s):
         ]
     ):
         s.part(layer, name, [0, 0, z])
+
+
+def mounting_gauges(s):
     for i, (x, y) in enumerate(b.standoffs()):
         for k, (z, h) in enumerate([(0, CONTROL), (CONTROL, POWER), (POWER, DECK)]):
             s.rod(k, f'Standoff{k}_{i}', 5.8, x, y, z + b.FLOOR, h)
@@ -87,12 +90,19 @@ def structure(s):
             low = z - 3 if k == 3 else z + b.FLOOR
             s.rod(k, f'CanopyScrew{k}_{i}', 5.6, x, y, low, low + 3)
 
-
-def sensors(s):
     z = DECK + b.FLOOR
     for i, (x, y) in enumerate(b.LIDAR_HOLES):
         s.rod(3, f'LaserScrew{i}', 5, x, y, DECK - 2.5, DECK)
         s.rod(3, f'LaserPin{i}', 2.5, x, y, DECK, z)
+    for x in (-d.WHEEL_X, d.WHEEL_X):
+        for side in (-1, 1):
+            for index, (u, v) in enumerate(d.clamp_holes(x, side)):
+                name = f'Clamp{x}_{side}_{index}'
+                s.rod(0, name + 'Head', 5.5, u, v, -3, 0)
+                s.rod(0, name + 'Bolt', 3, u, v, 0, d.SEAT_Z)
+
+
+def battery(s):
     s.block(2, 'Battery', 0, 0, POWER + b.FLOOR, *b.BATTERY, 19)
     for side in (-1, 1):
         s.block(2, f'Strap{side}', side * 19.5, 0, POWER + b.FLOOR + 19, b.STRAP_W, 68, 2)
@@ -104,13 +114,13 @@ def sensors(s):
 def drivetrain(s):
     for x in (-d.WHEEL_X, d.WHEEL_X):
         for side in (-1, 1):
-            tag = f'{x}_{side}'
+            hand = d.clamp_hand(x, side)
             s.part(
                 0,
-                'n20_motor_clamp',
-                [x, 0, 0],
+                'n20_motor_clamp_' + hand,
+                [x, side * d.CLAMP_Y, d.CLAMP_Z],
                 axis=[0, 0, 1],
-                angle=0 if side == 1 else '180 deg',
+                angle=f'{side * (90 if hand == "left" else -90)} deg',
             )
             s.part(
                 0,
@@ -119,10 +129,6 @@ def drivetrain(s):
                 axis=[1, 0, 0],
                 angle=f'{-90 * side} deg',
             )
-            for offset in (-d.SCREW_DX, d.SCREW_DX):
-                s.rod(
-                    0, f'ClampBolt{tag}_{offset}', 3, x + offset, side * d.CLAMP_Y, 0, d.CLAMP_TOP
-                )
 
 
 def gauges(s):
@@ -156,7 +162,7 @@ def gauges(s):
                 axis='Y',
                 targets=[wheel],
             )
-            s.block(0, 'Motor' + tag, x, side * (d.MOTOR_Y - 2.2), d.SEAT_Z, 12, 25.6, 10)
+            # The round can contacts the FreeCAD clamp. Check that joint with its STEP solids.
             s.block(0, 'Encoder' + tag, x, side * (d.MOTOR_Y - 18.05), d.SEAT_Z, 12, 5.5, 18.5)
     z = CONTROL + b.URC_Z
     x = b.URC_EDGE
@@ -198,6 +204,8 @@ def detailed(s):
         ('3_Lidar', 1),
         ('3_Feet', 1),
         ('1_imu_pcb', 1),
+        ('1_Inserts', 1),
+        ('0_ClampScrews', 1),
     ]:
         if sum(path.stem.startswith(prefix) for path in sources) != count:
             raise ValueError(f'Check hardware exports for {prefix}')
@@ -212,15 +220,16 @@ def main():
     args = parser.parse_args()
     s = Stack()
     structure(s)
-    sensors(s)
+    battery(s)
     drivetrain(s)
     s.part(1, 'imu_adapter_bno086', [0, 0, CONTROL])
-    electronics(s)
     if args.hardware:
         detailed(s)
         return
     b.run(s, '--out', str(OUT / 'structure.step'))
     physical = s.files.copy()
+    mounting_gauges(s)
+    electronics(s)
     gauges(s)
     s.cmd('inspect.interference')
     # RF separation is an electrical constraint, not a collision between solids.

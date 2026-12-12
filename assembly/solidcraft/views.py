@@ -67,6 +67,10 @@ def material(color, metal=0.0, roughness=0.36):
 
 def finish(path, layer):
     name = path.stem.lower()
+    if 'screws' in name or 'nuts' in name:
+        return material('8894a1', 0.72)
+    if 'inserts' in name:
+        return material('d89e48', 0.7)
     if '0_hub' in name:
         return material('ffae22')
     if '0_roller' in name:
@@ -162,6 +166,8 @@ def load(name, local):
                     cap,
                 )
     for i, path, z in bodies(local):
+        if name == 'clamp' and i != 0:
+            continue
         if name == 'imu' and (i != 1 or path.name.startswith('1_Board')):
             continue
         if name in LAYERS and name != LAYERS[i]:
@@ -175,6 +181,8 @@ def load(name, local):
             section(obj, (0, -1, 0), (0, 0, 0), cap)
         if name == 'drive_section':
             section(obj, (-1, 0, 0), (-drive.WHEEL_X, 0, 0), cap)
+        if name == 'clamp':
+            section(obj, (0, 1, 0), (0, drive.CLAMP_Y + drive.SCREW_DY, 0), mesh.materials[0])
         mesh.shade_smooth()
         mesh.set_sharp_from_angle(angle=radians(35))
 
@@ -189,6 +197,9 @@ def studio(scene, name):
         ground = BASE[i] + min(ground, 0) if not i else BASE[i]
         z = BASE[i] + PITCH[i] / 2
         elevation, width, height = 54, 276, 248
+    elif name == 'clamp':
+        ground, z = -drive.GROUND_CLEARANCE, 5
+        azimuth, elevation, width, height = 90, 0, 38, 24
     elif name == 'imu':
         ground, z = BASE[1], BASE[1] + 7
         elevation, width, height = 62, 76, 64
@@ -199,10 +210,12 @@ def studio(scene, name):
         azimuth = 270 if name == 'section' else 180
         elevation, width, height = 0, 274, 232
 
-    scale = 16 if name == 'imu' else 4
+    scale = {'imu': 16, 'clamp': 36}.get(name, 4)
     scene.render.resolution_x = scale * width
     scene.render.resolution_y = scale * height
     target = Vector((0, 0, z))
+    if name == 'clamp':
+        target = Vector((drive.WHEEL_X, drive.CLAMP_Y + drive.SCREW_DY, z))
     a, e = radians(azimuth), radians(elevation)
     eye = Vector((cos(a) * cos(e), sin(a) * cos(e), sin(e)))
     bpy.ops.object.camera_add(location=target + eye * 1500)
@@ -253,7 +266,7 @@ if __name__ == '__main__':
     parser.add_argument('views', nargs='*')
     start = sys.argv.index('--') + 1 if '--' in sys.argv else len(sys.argv)
     options = parser.parse_args(sys.argv[start:])
-    views = ('assembled', 'exploded', 'section', 'drive_section', 'imu', *LAYERS)
+    views = ('assembled', 'exploded', 'section', 'drive_section', 'imu', 'clamp', *LAYERS)
     for view in options.views or views:
         if view not in views:
             parser.error(f'Unknown view {view}; choose from {views}')

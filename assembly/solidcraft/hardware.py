@@ -61,6 +61,8 @@ def placed(shape, degrees, xyz):
 
 wheels = features('48mm_N20_Mecanum_Drive_Parts.FCStd')
 motors = features('N20_Motor_Parts.FCStd')
+# Clock the output shaft so the flat meets the top grub screw.
+motors[23].rotate(app.Vector(), app.Vector(1, 0, 0), -90)
 coupling = Part.read(str(stack.OUT / 'wheel_coupling_48mm_mecanum_n20.step'))
 for x in (-d.WHEEL_X, d.WHEEL_X):
     for side in (-1, 1):
@@ -98,4 +100,4 @@ for shape in lidar.values():
     shape.rotate(app.Vector(), app.Vector(0, 0, 1), 180)
     shape.translate(app.Vector(0, 0, stack.DECK + b.FLOOR))
 export('3_Lidar', [s for i, s in lidar.items() if i not in range(12, 16)])
-export('3_Feet', [lidar[i] for i in range(12, 16)])
+# The stock feet have plain pilot bores. The threaded versions come from fasteners.py.

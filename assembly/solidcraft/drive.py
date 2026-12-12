@@ -14,7 +14,7 @@
 
 """48 mm mecanum drive. Distances along a shaft increase outwards from y=0."""
 
-from build import FLOOR, layer_shell, MOBILITY_PITCH, Script
+from build import FLOOR, HERE, layer_shell, MOBILITY_PITCH, Script
 
 WHEEL_X = 48.0
 WHEEL_Y = 60.0
@@ -28,7 +28,6 @@ HUB_D = 10.14
 HUB_L = 12.0
 HEX_AF = 3.3 * 3**0.5
 HEX_L = 13.0
-TAP_D = 2.7
 HUB_Y = WHEEL_Y - 10.85 - HUB_L  # socket mouth is 1.65 inside the wheel envelope
 MOTOR_Y = HUB_Y - 0.55 - 10.6  # running gap, then gearbox face to motor datum
 MOTOR_W = 12.0
@@ -36,14 +35,26 @@ MOTOR_H = 10.0
 SEAT_Z = 1.4
 MOTOR_AXIS_Z = SEAT_Z + MOTOR_H / 2
 GROUND_CLEARANCE = WHEEL_D / 2 - MOTOR_AXIS_Z
-POCKET_HALF = MOTOR_W / 2 + 0.2
-CLAMP_HALF = 14.0
-CLAMP_Y = MOTOR_Y - 7.0  # centre on the can, not the gears or encoder
-CLAMP_HALF_LENGTH = 6.0
-SCREW_DX = 10.5
+CLAMP_Y = MOTOR_Y - 2.45  # FreeCAD motor origin relative to the clamp is (±2.45, 0, -1).
+CLAMP_Z = MOTOR_AXIS_Z + 1
+POCKET_HALF = 12.4 + 0.3
+SCREW_DX = 9.2
+SCREW_DY = 8.8
 SCREW_D = 3.4
-CLAMP_Z = MOTOR_AXIS_Z + 0.4  # leave travel before the feet bottom out
-CLAMP_TOP = MOTOR_AXIS_Z + MOTOR_H / 2 + 3.0
+
+
+def clamp_hand(x, side):
+    return 'left' if x * side > 0 else 'right'
+
+
+def clamp_holes(x, side):
+    front = side * (CLAMP_Y + SCREW_DY)
+    outer = SCREW_DX if x > 0 else -SCREW_DX
+    return [
+        (x - SCREW_DX, front),
+        (x + SCREW_DX, front),
+        (x + outer, side * (CLAMP_Y - SCREW_DY)),
+    ]
 
 
 def mobility():
@@ -82,70 +93,53 @@ def mobility():
         # Drop the preassembled drive in from above. The hub must clear the well lip and floor.
         end = sy * (MOTOR_Y + 10.8)
         s.box(f'Hub slot {n}', x - 7, end, -1, x + 7, y, MOBILITY_PITCH + 1, 'cut', targets=[b])
-        start = sy * (MOTOR_Y - 14)
-        s.box(
-            f'Cradle {n}',
-            x - CLAMP_HALF,
-            start,
-            0,
-            x + CLAMP_HALF,
-            end,
-            MOTOR_AXIS_Z,
-            'join',
-            targets=[b],
-        )
         tail = sy * (MOTOR_Y - 22)
         s.box(
-            f'Motor and encoder seat {n}',
+            f'Clamp and motor seat {n}',
             x - POCKET_HALF,
             tail,
             SEAT_Z,
             x + POCKET_HALF,
-            end + sy,
-            MOTOR_AXIS_Z + 1,
+            end,
+            FLOOR + 1,
             'cut',
             targets=[b],
         )
-        keep.append((x - CLAMP_HALF, tail, x + CLAMP_HALF, y))
-        for k, offset in enumerate((-SCREW_DX, SCREW_DX), 1):
-            s.cyl(
-                f'Clamp screw {n}.{k}',
-                SCREW_D,
-                MOTOR_AXIS_Z + 2,
-                (x + offset, sy * CLAMP_Y, -1),
-                'cut',
-                targets=[b],
-            )
+        keep.append((x - POCKET_HALF, tail, x + POCKET_HALF, y))
+        s.holes(b, clamp_holes(x, sy), SCREW_D, f'Clamp screw {n}', depth=SEAT_Z)
     s.grid('Grid', b, FLOOR, keep)
     s.print_face(b, (10, 0, 0))
     return s
 
 
-def motor_clamp():
-    s, b = Script(), 'N20 motor clamp'
-    y0, y1 = CLAMP_Y - CLAMP_HALF_LENGTH, CLAMP_Y + CLAMP_HALF_LENGTH
-    s.box('Clamp', -CLAMP_HALF, y0, CLAMP_Z, CLAMP_HALF, y1, CLAMP_TOP, 'new', body=b)
+def motor_clamp(hand):
+    s = Script()
+    name = 'n20_motor_clamp_' + hand
+    source = HERE / 'parts' / 'source' / (name + '.step')
+    if not source.exists():
+        raise FileNotFoundError('Run FreeCADCmd clamps.py from assembly/solidcraft first')
+    s.cmd('file.insert_step', path=str(source))
+    s.cmd('component.break_link', component=name)
+    # The source window and can seat touch along a 0.0034 mm edge. Clear that edge
+    # before threading so the print mesh has only two triangles per edge.
+    edge = 3 if hand == 'left' else -3
+    body = 'N20_Motor_Clamp_' + hand.title()
     s.box(
-        'Can seat',
-        -POCKET_HALF,
-        y0 - 1,
-        CLAMP_Z - 1,
-        POCKET_HALF,
-        y1 + 1,
-        MOTOR_AXIS_Z + MOTOR_H / 2,
-        'cut',
-        targets=[b],
+        'Window relief', edge - 0.02, -3.34, 3.98, edge + 0.02, -3.30, 4.02, 'cut', targets=[body]
     )
-    for k, dx in enumerate((-SCREW_DX, SCREW_DX), 1):
-        s.cyl(
-            f'Screw {k}',
-            SCREW_D,
-            CLAMP_TOP - CLAMP_Z + 2,
-            (dx, CLAMP_Y, CLAMP_Z - 1),
-            'cut',
-            targets=[b],
+    for u, v in [
+        (-SCREW_DY, -SCREW_DX),
+        (SCREW_DY, -SCREW_DX),
+        (SCREW_DY if hand == 'left' else -SCREW_DY, SCREW_DX),
+    ]:
+        s.cmd(
+            'solid.thread',
+            face=[u + 1.4, v, -5.8],
+            designation='M3',
+            modeled=True,
+            to_bottom=True,
         )
-    s.print_face(b, (0, CLAMP_Y, CLAMP_TOP))
+    s.print_face(body, (8, 0, 6))
     return s
 
 
@@ -164,6 +158,14 @@ def coupling():
         name='Hex',
     )
     s.cyl('Shaft bore', 3.3, HUB_L + 1, (0, 0, -1), 'cut', targets=[b])
-    s.cyl('M3 cross bore', TAP_D, HUB_D + 2, (0, -HUB_D / 2 - 1, 5), 'cut', axis='Y', targets=[b])
+    s.cmd(
+        'solid.hole',
+        name='Cross tap',
+        position=[0, HUB_D / 2, 5],
+        direction=[0, -1, 0],
+        thread='M3',
+        modeled=True,
+        targets=[b],
+    )
     s.print_face(b, (HUB_D / 2 - 1, 0, 0))
     return s

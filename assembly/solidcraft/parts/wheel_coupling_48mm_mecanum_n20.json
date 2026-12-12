@@ -292,21 +292,26 @@
     },
     {
       "id": 5,
-      "name": "M3 cross bore",
+      "name": "Cross tap",
       "suppressed": false,
       "param_names": [
-        "d7",
-        "d8"
+        "d7"
+      ],
+      "face_names": [
+        "F1:side"
       ],
       "participants": [
         "Wheel coupling"
       ],
-      "type": "cylinder",
-      "base": [0.0, -6.07, 5.0],
-      "axis": [0.0, 1.0, 0.0],
-      "radius": "(2.7 mm) / 2",
-      "height": "12.14",
-      "operation": "cut"
+      "type": "hole",
+      "position": [0.0, 5.07, 5.0],
+      "direction": [0.0, -1.0, 0.0],
+      "diameter": "2.5 mm",
+      "hole": {
+        "type": "simple"
+      },
+      "thread": "M3",
+      "modeled": true
     }
   ],
   "next_id": 6,
