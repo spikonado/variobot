@@ -1,0 +1,932 @@
+{
+  "format": "solidcraft/75",
+  "name": "mobility_layer_48mm_n20_mecanum",
+  "units": "mm",
+  "params": [],
+  "features": [
+    {
+      "id": 1,
+      "name": "Floor",
+      "suppressed": false,
+      "body_names": [
+        "Mobility layer"
+      ],
+      "param_names": [
+        "d1",
+        "d2"
+      ],
+      "type": "cylinder",
+      "base": [0.0, 0.0, 0.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(225 mm) / 2",
+      "height": "33",
+      "operation": "new_body"
+    },
+    {
+      "id": 2,
+      "name": "Interior",
+      "suppressed": false,
+      "param_names": [
+        "d3",
+        "d4"
+      ],
+      "participants": [
+        "Mobility layer"
+      ],
+      "type": "cylinder",
+      "base": [0.0, 0.0, 3.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(219 mm) / 2",
+      "height": "33",
+      "operation": "cut"
+    },
+    {
+      "id": 3,
+      "name": "Mount 0",
+      "suppressed": false,
+      "param_names": [
+        "d5",
+        "d6"
+      ],
+      "participants": [
+        "Mobility layer"
+      ],
+      "type": "cylinder",
+      "base": [104.0, 0.0, -1.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(3.4 mm) / 2",
+      "height": "5",
+      "operation": "cut"
+    },
+    {
+      "id": 4,
+      "name": "Mount 1",
+      "suppressed": false,
+      "param_names": [
+        "d7",
+        "d8"
+      ],
+      "participants": [
+        "Mobility layer"
+      ],
+      "type": "cylinder",
+      "base": [26.917180690662157, 100.4562859340631, -1.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(3.4 mm) / 2",
+      "height": "5",
+      "operation": "cut"
+    },
+    {
+      "id": 5,
+      "name": "Mount 2",
+      "suppressed": false,
+      "param_names": [
+        "d9",
+        "d10"
+      ],
+      "participants": [
+        "Mobility layer"
+      ],
+      "type": "cylinder",
+      "base": [-104.0, 1.2736326711132473e-14, -1.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(3.4 mm) / 2",
+      "height": "5",
+      "operation": "cut"
+    },
+    {
+      "id": 6,
+      "name": "Mount 3",
+      "suppressed": false,
+      "param_names": [
+        "d11",
+        "d12"
+      ],
+      "participants": [
+        "Mobility layer"
+      ],
+      "type": "cylinder",
+      "base": [26.91718069066211, -100.45628593406312, -1.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(3.4 mm) / 2",
+      "height": "5",
+      "operation": "cut"
+    },
+    {
+      "id": 7,
+      "name": "Wheel well 1",
+      "suppressed": false,
+      "param_names": [
+        "d13",
+        "d14",
+        "d15"
+      ],
+      "participants": [
+        "Mobility layer"
+      ],
+      "type": "box",
+      "corner": [19.0, 43.5, 0.0],
+      "length": "58",
+      "width": "33",
+      "height": "33",
+      "operation": "join"
+    },
+    {
+      "id": 8,
+      "name": "Wheel opening 1",
+      "suppressed": false,
+      "param_names": [
+        "d16",
+        "d17",
+        "d18"
+      ],
+      "participants": [
+        "Mobility layer"
+      ],
+      "type": "box",
+      "corner": [21.0, 45.5, -1.0],
+      "length": "54",
+      "width": "29",
+      "height": "35",
+      "operation": "cut"
+    },
+    {
+      "id": 9,
+      "name": "Hub slot 1",
+      "suppressed": false,
+      "param_names": [
+        "d19",
+        "d20",
+        "d21"
+      ],
+      "participants": [
+        "Mobility layer"
+      ],
+      "type": "box",
+      "corner": [41.0, 36.8, -1.0],
+      "length": "14",
+      "width": "23.200000000000003",
+      "height": "35",
+      "operation": "cut"
+    },
+    {
+      "id": 10,
+      "name": "Clamp and motor seat 1",
+      "suppressed": false,
+      "param_names": [
+        "d22",
+        "d23",
+        "d24"
+      ],
+      "participants": [
+        "Mobility layer"
+      ],
+      "type": "box",
+      "corner": [35.3, 4.0, 1.4],
+      "length": "25.400000000000006",
+      "width": "32.8",
+      "height": "2.6",
+      "operation": "cut"
+    },
+    {
+      "id": 11,
+      "name": "Clamp screw 1 0",
+      "suppressed": false,
+      "param_names": [
+        "d25",
+        "d26"
+      ],
+      "participants": [
+        "Mobility layer"
+      ],
+      "type": "cylinder",
+      "base": [38.8, 32.35, -1.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(3.4 mm) / 2",
+      "height": "3.4",
+      "operation": "cut"
+    },
+    {
+      "id": 12,
+      "name": "Clamp screw 1 1",
+      "suppressed": false,
+      "param_names": [
+        "d27",
+        "d28"
+      ],
+      "participants": [
+        "Mobility layer"
+      ],
+      "type": "cylinder",
+      "base": [57.2, 32.35, -1.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(3.4 mm) / 2",
+      "height": "3.4",
+      "operation": "cut"
+    },
+    {
+      "id": 13,
+      "name": "Clamp screw 1 2",
+      "suppressed": false,
+      "param_names": [
+        "d29",
+        "d30"
+      ],
+      "participants": [
+        "Mobility layer"
+      ],
+      "type": "cylinder",
+      "base": [57.2, 14.75, -1.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(3.4 mm) / 2",
+      "height": "3.4",
+      "operation": "cut"
+    },
+    {
+      "id": 14,
+      "name": "Wheel well 2",
+      "suppressed": false,
+      "param_names": [
+        "d31",
+        "d32",
+        "d33"
+      ],
+      "participants": [
+        "Mobility layer"
+      ],
+      "type": "box",
+      "corner": [19.0, -76.5, 0.0],
+      "length": "58",
+      "width": "33",
+      "height": "33",
+      "operation": "join"
+    },
+    {
+      "id": 15,
+      "name": "Wheel opening 2",
+      "suppressed": false,
+      "param_names": [
+        "d34",
+        "d35",
+        "d36"
+      ],
+      "participants": [
+        "Mobility layer"
+      ],
+      "type": "box",
+      "corner": [21.0, -74.5, -1.0],
+      "length": "54",
+      "width": "29",
+      "height": "35",
+      "operation": "cut"
+    },
+    {
+      "id": 16,
+      "name": "Hub slot 2",
+      "suppressed": false,
+      "param_names": [
+        "d37",
+        "d38",
+        "d39"
+      ],
+      "participants": [
+        "Mobility layer"
+      ],
+      "type": "box",
+      "corner": [41.0, -60.0, -1.0],
+      "length": "14",
+      "width": "23.200000000000003",
+      "height": "35",
+      "operation": "cut"
+    },
+    {
+      "id": 17,
+      "name": "Clamp and motor seat 2",
+      "suppressed": false,
+      "param_names": [
+        "d40",
+        "d41",
+        "d42"
+      ],
+      "participants": [
+        "Mobility layer"
+      ],
+      "type": "box",
+      "corner": [35.3, -36.8, 1.4],
+      "length": "25.400000000000006",
+      "width": "32.8",
+      "height": "2.6",
+      "operation": "cut"
+    },
+    {
+      "id": 18,
+      "name": "Clamp screw 2 0",
+      "suppressed": false,
+      "param_names": [
+        "d43",
+        "d44"
+      ],
+      "participants": [
+        "Mobility layer"
+      ],
+      "type": "cylinder",
+      "base": [38.8, -32.35, -1.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(3.4 mm) / 2",
+      "height": "3.4",
+      "operation": "cut"
+    },
+    {
+      "id": 19,
+      "name": "Clamp screw 2 1",
+      "suppressed": false,
+      "param_names": [
+        "d45",
+        "d46"
+      ],
+      "participants": [
+        "Mobility layer"
+      ],
+      "type": "cylinder",
+      "base": [57.2, -32.35, -1.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(3.4 mm) / 2",
+      "height": "3.4",
+      "operation": "cut"
+    },
+    {
+      "id": 20,
+      "name": "Clamp screw 2 2",
+      "suppressed": false,
+      "param_names": [
+        "d47",
+        "d48"
+      ],
+      "participants": [
+        "Mobility layer"
+      ],
+      "type": "cylinder",
+      "base": [57.2, -14.75, -1.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(3.4 mm) / 2",
+      "height": "3.4",
+      "operation": "cut"
+    },
+    {
+      "id": 21,
+      "name": "Wheel well 3",
+      "suppressed": false,
+      "param_names": [
+        "d49",
+        "d50",
+        "d51"
+      ],
+      "participants": [
+        "Mobility layer"
+      ],
+      "type": "box",
+      "corner": [-77.0, 43.5, 0.0],
+      "length": "58",
+      "width": "33",
+      "height": "33",
+      "operation": "join"
+    },
+    {
+      "id": 22,
+      "name": "Wheel opening 3",
+      "suppressed": false,
+      "param_names": [
+        "d52",
+        "d53",
+        "d54"
+      ],
+      "participants": [
+        "Mobility layer"
+      ],
+      "type": "box",
+      "corner": [-75.0, 45.5, -1.0],
+      "length": "54",
+      "width": "29",
+      "height": "35",
+      "operation": "cut"
+    },
+    {
+      "id": 23,
+      "name": "Hub slot 3",
+      "suppressed": false,
+      "param_names": [
+        "d55",
+        "d56",
+        "d57"
+      ],
+      "participants": [
+        "Mobility layer"
+      ],
+      "type": "box",
+      "corner": [-55.0, 36.8, -1.0],
+      "length": "14",
+      "width": "23.200000000000003",
+      "height": "35",
+      "operation": "cut"
+    },
+    {
+      "id": 24,
+      "name": "Clamp and motor seat 3",
+      "suppressed": false,
+      "param_names": [
+        "d58",
+        "d59",
+        "d60"
+      ],
+      "participants": [
+        "Mobility layer"
+      ],
+      "type": "box",
+      "corner": [-60.7, 4.0, 1.4],
+      "length": "25.400000000000006",
+      "width": "32.8",
+      "height": "2.6",
+      "operation": "cut"
+    },
+    {
+      "id": 25,
+      "name": "Clamp screw 3 0",
+      "suppressed": false,
+      "param_names": [
+        "d61",
+        "d62"
+      ],
+      "participants": [
+        "Mobility layer"
+      ],
+      "type": "cylinder",
+      "base": [-57.2, 32.35, -1.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(3.4 mm) / 2",
+      "height": "3.4",
+      "operation": "cut"
+    },
+    {
+      "id": 26,
+      "name": "Clamp screw 3 1",
+      "suppressed": false,
+      "param_names": [
+        "d63",
+        "d64"
+      ],
+      "participants": [
+        "Mobility layer"
+      ],
+      "type": "cylinder",
+      "base": [-38.8, 32.35, -1.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(3.4 mm) / 2",
+      "height": "3.4",
+      "operation": "cut"
+    },
+    {
+      "id": 27,
+      "name": "Clamp screw 3 2",
+      "suppressed": false,
+      "param_names": [
+        "d65",
+        "d66"
+      ],
+      "participants": [
+        "Mobility layer"
+      ],
+      "type": "cylinder",
+      "base": [-57.2, 14.75, -1.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(3.4 mm) / 2",
+      "height": "3.4",
+      "operation": "cut"
+    },
+    {
+      "id": 28,
+      "name": "Wheel well 4",
+      "suppressed": false,
+      "param_names": [
+        "d67",
+        "d68",
+        "d69"
+      ],
+      "participants": [
+        "Mobility layer"
+      ],
+      "type": "box",
+      "corner": [-77.0, -76.5, 0.0],
+      "length": "58",
+      "width": "33",
+      "height": "33",
+      "operation": "join"
+    },
+    {
+      "id": 29,
+      "name": "Wheel opening 4",
+      "suppressed": false,
+      "param_names": [
+        "d70",
+        "d71",
+        "d72"
+      ],
+      "participants": [
+        "Mobility layer"
+      ],
+      "type": "box",
+      "corner": [-75.0, -74.5, -1.0],
+      "length": "54",
+      "width": "29",
+      "height": "35",
+      "operation": "cut"
+    },
+    {
+      "id": 30,
+      "name": "Hub slot 4",
+      "suppressed": false,
+      "param_names": [
+        "d73",
+        "d74",
+        "d75"
+      ],
+      "participants": [
+        "Mobility layer"
+      ],
+      "type": "box",
+      "corner": [-55.0, -60.0, -1.0],
+      "length": "14",
+      "width": "23.200000000000003",
+      "height": "35",
+      "operation": "cut"
+    },
+    {
+      "id": 31,
+      "name": "Clamp and motor seat 4",
+      "suppressed": false,
+      "param_names": [
+        "d76",
+        "d77",
+        "d78"
+      ],
+      "participants": [
+        "Mobility layer"
+      ],
+      "type": "box",
+      "corner": [-60.7, -36.8, 1.4],
+      "length": "25.400000000000006",
+      "width": "32.8",
+      "height": "2.6",
+      "operation": "cut"
+    },
+    {
+      "id": 32,
+      "name": "Clamp screw 4 0",
+      "suppressed": false,
+      "param_names": [
+        "d79",
+        "d80"
+      ],
+      "participants": [
+        "Mobility layer"
+      ],
+      "type": "cylinder",
+      "base": [-57.2, -32.35, -1.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(3.4 mm) / 2",
+      "height": "3.4",
+      "operation": "cut"
+    },
+    {
+      "id": 33,
+      "name": "Clamp screw 4 1",
+      "suppressed": false,
+      "param_names": [
+        "d81",
+        "d82"
+      ],
+      "participants": [
+        "Mobility layer"
+      ],
+      "type": "cylinder",
+      "base": [-38.8, -32.35, -1.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(3.4 mm) / 2",
+      "height": "3.4",
+      "operation": "cut"
+    },
+    {
+      "id": 34,
+      "name": "Clamp screw 4 2",
+      "suppressed": false,
+      "param_names": [
+        "d83",
+        "d84"
+      ],
+      "participants": [
+        "Mobility layer"
+      ],
+      "type": "cylinder",
+      "base": [-57.2, -14.75, -1.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "(3.4 mm) / 2",
+      "height": "3.4",
+      "operation": "cut"
+    },
+    {
+      "id": 35,
+      "name": "Grid sketch",
+      "suppressed": false,
+      "param_names": [
+        "d85"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-1"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "c1.center",
+            "pos": [-80.0, -20.0],
+            "fixed": false
+          },
+          {
+            "id": "c2.center",
+            "pos": [-80.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "c3.center",
+            "pos": [-80.0, 20.0],
+            "fixed": false
+          },
+          {
+            "id": "c4.center",
+            "pos": [-20.0, -20.0],
+            "fixed": false
+          },
+          {
+            "id": "c5.center",
+            "pos": [-20.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "c6.center",
+            "pos": [-20.0, 20.0],
+            "fixed": false
+          },
+          {
+            "id": "c7.center",
+            "pos": [0.0, -40.0],
+            "fixed": false
+          },
+          {
+            "id": "c8.center",
+            "pos": [0.0, -20.0],
+            "fixed": false
+          },
+          {
+            "id": "c9.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "c10.center",
+            "pos": [0.0, 20.0],
+            "fixed": false
+          },
+          {
+            "id": "c11.center",
+            "pos": [0.0, 40.0],
+            "fixed": false
+          },
+          {
+            "id": "c12.center",
+            "pos": [20.0, -20.0],
+            "fixed": false
+          },
+          {
+            "id": "c13.center",
+            "pos": [20.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "c14.center",
+            "pos": [20.0, 20.0],
+            "fixed": false
+          },
+          {
+            "id": "c15.center",
+            "pos": [80.0, -20.0],
+            "fixed": false
+          },
+          {
+            "id": "c16.center",
+            "pos": [80.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "c17.center",
+            "pos": [80.0, 20.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 1,
+            "r": 1.7,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "c2",
+            "type": "circle",
+            "c": 2,
+            "r": 1.7,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "c3",
+            "type": "circle",
+            "c": 3,
+            "r": 1.7,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "c4",
+            "type": "circle",
+            "c": 4,
+            "r": 1.7,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "c5",
+            "type": "circle",
+            "c": 5,
+            "r": 1.7,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "c6",
+            "type": "circle",
+            "c": 6,
+            "r": 1.7,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "c7",
+            "type": "circle",
+            "c": 7,
+            "r": 1.7,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "c8",
+            "type": "circle",
+            "c": 8,
+            "r": 1.7,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "c9",
+            "type": "circle",
+            "c": 9,
+            "r": 1.7,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "c10",
+            "type": "circle",
+            "c": 10,
+            "r": 1.7,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "c11",
+            "type": "circle",
+            "c": 11,
+            "r": 1.7,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "c12",
+            "type": "circle",
+            "c": 12,
+            "r": 1.7,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "c13",
+            "type": "circle",
+            "c": 13,
+            "r": 1.7,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "c14",
+            "type": "circle",
+            "c": 14,
+            "r": 1.7,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "c15",
+            "type": "circle",
+            "c": 15,
+            "r": 1.7,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "c16",
+            "type": "circle",
+            "c": 16,
+            "r": 1.7,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "c17",
+            "type": "circle",
+            "c": 17,
+            "r": 1.7,
+            "construction": false,
+            "fixed": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "coincident",
+            "p": 0,
+            "q": 9
+          }
+        ],
+        "counters": {
+          "c": 17,
+          "k": 1
+        }
+      }
+    },
+    {
+      "id": 36,
+      "name": "Grid",
+      "suppressed": false,
+      "param_names": [
+        "d86"
+      ],
+      "type": "extrude",
+      "sketch": 35,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "5",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Mobility layer"
+      ]
+    }
+  ],
+  "next_id": 37,
+  "next_component_color_index": 0,
+  "print_faces": {
+    "Mobility layer": {
+      "body": "Mobility layer",
+      "origin_feature": 1,
+      "name": "F1:bottom",
+      "point": [243.83535557553833, -243.83535557553833, 0.0],
+      "certificate": {
+        "kind": "lineage"
+      }
+    }
+  }
+}
