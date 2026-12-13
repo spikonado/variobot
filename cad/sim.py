@@ -38,7 +38,7 @@ import views  # noqa: E402,I100
 DESCRIPTION = HERE.parent / 'variobot_description'
 LAYERS = ('mobility', 'controller', 'power', 'lidar_deck', 'roof')
 LAYER_Z = (0, stack.CONTROL, stack.POWER, stack.DECK, stack.ROOF)
-SHOWN_HARDWARE = ('Hub', 'Roller', 'N20', 'Standoffs', 'Lidar', 'Feet', 'imu_pcb')
+SHOWN_HARDWARE = ('Hub', 'Roller', 'N20', 'Standoffs', 'Lidar', 'Feet')
 WHEEL_PARTS = ('Hub', 'Roller', 'coupling')
 A1_SCAN_HEIGHT = 43.25
 
@@ -113,7 +113,7 @@ def main():
             continue
         bpy.ops.wm.stl_import(filepath=str(path))
         obj = bpy.context.object
-        obj.data.materials.append(views.finish(path, layer))
+        obj.data.materials.append(views.finish(path))
         if part == 'Lidar':
             lidar_base = min(v.co.z for v in obj.data.vertices)
         large = any(word in part for word in ('layer', 'deck', 'roof', 'Lidar', 'URC'))

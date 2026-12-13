@@ -203,8 +203,6 @@ def detailed(s):
         ('0_N20', 4),
         ('3_Lidar', 1),
         ('3_Feet', 1),
-        ('1_imu_pcb', 1),
-        ('1_Inserts', 1),
         ('0_ClampScrews', 1),
     ]:
         if sum(path.stem.startswith(prefix) for path in sources) != count:

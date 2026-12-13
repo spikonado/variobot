@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Combine world-space STEP parts without healing the vendor models' open shells."""
+"""Mesh the URC STEP in its stack position."""
 
 from pathlib import Path
 import sys
@@ -30,11 +30,3 @@ mesh = MeshPart.meshFromShape(
     Shape=board, LinearDeflection=0.04, AngularDeflection=0.2, Relative=False
 )
 mesh.write(str(OUT / 'URC.stl'))
-sources = [
-    OUT / 'structure.step',
-    OUT / 'BNO086.step',
-    *sorted((OUT / 'hardware').glob('*.step')),
-]
-assembly = Part.makeCompound([board, *(Part.read(str(path)) for path in sources)])
-assembly.exportStep(str(OUT / 'stack.step'))
-print('Stack bounds:', assembly.BoundBox)
