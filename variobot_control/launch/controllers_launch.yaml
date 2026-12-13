@@ -7,10 +7,10 @@ launch:
       name: 'controllers_spawner'
       args: >
         joint_state_broadcaster
-        front_left_coupling_joint_pid_controller
-        front_right_coupling_joint_pid_controller
-        rear_left_coupling_joint_pid_controller
-        rear_right_coupling_joint_pid_controller
+        front_left_wheel_joint_pid_controller
+        front_right_wheel_joint_pid_controller
+        rear_left_wheel_joint_pid_controller
+        rear_right_wheel_joint_pid_controller
         mobility_system_controller
         --param-file $(find-pkg-share variobot_control)/config/mobility_systems/mecanum_drive/48mm_n20_mecanum_drive/controllers_config.yaml
         --activate-as-group

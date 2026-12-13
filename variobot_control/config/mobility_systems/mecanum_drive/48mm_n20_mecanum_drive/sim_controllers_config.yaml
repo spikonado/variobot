@@ -1,36 +1,36 @@
 %YAML 1.2
 ---
-front_left_coupling_joint_pid_controller:
+front_left_wheel_joint_pid_controller:
   ros__parameters:
     gains:
-      front_left_coupling_joint:
+      front_left_wheel_joint:
         p: 0.0
         i: 0.0
         d: 0.0
         feedforward_gain: 1.0
 
-front_right_coupling_joint_pid_controller:
+front_right_wheel_joint_pid_controller:
   ros__parameters:
     gains:
-      front_right_coupling_joint:
+      front_right_wheel_joint:
         p: 0.0
         i: 0.0
         d: 0.0
         feedforward_gain: 1.0
 
-rear_left_coupling_joint_pid_controller:
+rear_left_wheel_joint_pid_controller:
   ros__parameters:
     gains:
-      rear_left_coupling_joint:
+      rear_left_wheel_joint:
         p: 0.0
         i: 0.0
         d: 0.0
         feedforward_gain: 1.0
 
-rear_right_coupling_joint_pid_controller:
+rear_right_wheel_joint_pid_controller:
   ros__parameters:
     gains:
-      rear_right_coupling_joint:
+      rear_right_wheel_joint:
         p: 0.0
         i: 0.0
         d: 0.0

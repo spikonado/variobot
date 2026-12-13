@@ -2,7 +2,7 @@
 <sdf version="1.12" xmlns:xacro="http://www.ros.org/wiki/xacro">
   <xacro:include filename="dimensions.sdf.xacro" />
 
-  <!-- Frame-only links need an explicit inertial, or SDFormat gives them 1 kg and a unit inertia tensor. -->
+  <!-- Without an inertial, SDFormat gives a link 1 kg and a unit inertia tensor. -->
   <xacro:macro name="frame_inertial">
     <inertial>
       <mass>0.001</mass>
@@ -14,8 +14,7 @@
     </inertial>
   </xacro:macro>
 
-  <!-- Each layer frame sits at its floor underside. Masses are estimates: solid PLA plus purchased parts. -->
-  <xacro:macro name="layer" params="name z height mass">
+  <xacro:macro name="layer" params="name z height">
     <joint name="${name}_joint" type="fixed">
       <pose relative_to="base_link">0 0 ${z} 0 0 0</pose>
       <parent>base_link</parent>
@@ -40,9 +39,7 @@
           </cylinder>
         </geometry>
       </collision>
-      <inertial auto="true">
-        <mass>${mass}</mass>
-      </inertial>
+      <inertial auto="true" />
     </link>
   </xacro:macro>
 
@@ -54,10 +51,10 @@
 
     <xacro:include
       filename="mobility_systems/mecanum_drive/48mm_n20_mecanum_drive/48mm_n20_mecanum_drive.sdf.xacro" />
-    <xacro:layer name="controller" z="${controller_z}" height="${power_z - controller_z}" mass="0.32" />
-    <xacro:layer name="power" z="${power_z}" height="${lidar_deck_z - power_z}" mass="0.41" />
+    <xacro:layer name="controller" z="${controller_z}" height="${power_z - controller_z}" />
+    <xacro:layer name="power" z="${power_z}" height="${lidar_deck_z - power_z}" />
     <xacro:include filename="lidar_parts/rplidar_a1_m8.sdf.xacro" />
-    <xacro:layer name="roof" z="${roof_z}" height="${layer_floor}" mass="0.15" />
+    <xacro:layer name="roof" z="${roof_z}" height="${layer_floor}" />
 
     <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
       <odom_frame>variobot/odom</odom_frame>

@@ -1,11 +1,10 @@
 <?xml version="1.0"?>
 <sdf version="1.12" xmlns:xacro="http://www.ros.org/wiki/xacro"
   xmlns:gz="http://gazebosim.org/schema">
-  <xacro:layer name="mobility" z="0" height="${controller_z}" mass="0.32" />
+  <xacro:layer name="mobility" z="0" height="${controller_z}" />
 
-  <!-- The joint keeps the coupling name used by the controllers. Friction runs across the rollers. -->
   <xacro:macro name="wheel" params="corner x y fdir">
-    <joint name="${corner}_coupling_joint" type="revolute">
+    <joint name="${corner}_wheel_joint" type="revolute">
       <pose relative_to="mobility_link">${x} ${y} ${wheel_z} 0 0 0</pose>
       <parent>mobility_link</parent>
       <child>${corner}_wheel_link</child>
@@ -20,7 +19,7 @@
     </joint>
 
     <link name="${corner}_wheel_link">
-      <pose relative_to="${corner}_coupling_joint" />
+      <pose relative_to="${corner}_wheel_joint" />
       <visual name="${corner}_wheel_visual">
         <geometry>
           <mesh>

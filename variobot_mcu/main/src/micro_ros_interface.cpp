@@ -70,8 +70,8 @@ sensor_msgs__msg__JointState joint_command_msg;
 uint8_t joint_command_buffer[512];
 
 const char * joint_names[NUM_MOTORS] = {
-  "front_left_coupling_joint", "front_right_coupling_joint", "rear_left_coupling_joint",
-  "rear_right_coupling_joint"};
+  "front_left_wheel_joint", "front_right_wheel_joint", "rear_left_wheel_joint",
+  "rear_right_wheel_joint"};
 
 bool init_joint_state_message(sensor_msgs__msg__JointState * msg)
 {
