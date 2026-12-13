@@ -49,7 +49,8 @@ PITCH = (
 )
 BASE = [sum(PITCH[:i]) for i in range(len(LAYERS))]
 GAP = 114
-COLORS = ('23374c', '247492', '36a8a6', '1b435b', 'c4d7de')
+SHELL = 'd3d7db'
+ACCENT = 'f06a24'
 
 
 def material(color, metal=0.0, roughness=0.36):
@@ -65,37 +66,27 @@ def material(color, metal=0.0, roughness=0.36):
     return mat
 
 
-def finish(path, layer):
+def finish(path):
     name = path.stem.lower()
     if 'screws' in name or 'nuts' in name:
         return material('8894a1', 0.72)
-    if 'inserts' in name:
-        return material('d89e48', 0.7)
-    if '0_hub' in name:
-        return material('ffae22')
+    if '0_hub' in name or 'clamp' in name or 'adapter' in name or 'coupl' in name:
+        return material(ACCENT)
     if '0_roller' in name:
         return material('222629')
+    if 'strap' in name or 'loop' in name:
+        return material('222629', roughness=0.8)
     if '0_n20' in name or '3_feet' in name:
         return material('bcc4cd', 0.65)
-    if '1_imu_pcb' in name:
-        return material('ca2435')
-    if '1_imu_' in name and 'adapter' not in name:
-        return material('25262d')
-    if 'layer' in name or 'deck' in name or 'roof' in name:
-        return material(COLORS[layer])
-    if 'standoff' in name or 'spacer' in name or 'coupl' in name:
+    if 'standoff' in name or 'spacer' in name:
         return material('e8ac59', 0.72, 0.26)
-    if 'wheel' in name or 'mecanum' in name or 'lidar' in name:
+    if 'lidar' in name and 'deck' not in name:
         return material('252c38', 0.14)
-    if 'clamp' in name or 'adapter' in name or 'switch' in name:
-        return material('ff7637')
-    if 'motor' in name or 'screw' in name or 'shaft' in name:
-        return material('acbbc8', 0.76)
-    if 'urc' in name or 'imu' in name or 'bno' in name:
+    if name == 'urc':
         return material('087659')
-    if 'battery' in name or '18650' in name:
-        return material('e86a31')
-    return material(COLORS[layer])
+    if 'battery' in name:
+        return material('3b6fb6')
+    return material(SHELL, roughness=0.5)
 
 
 def section(obj, normal, point, cap):
@@ -144,7 +135,7 @@ def bodies(local):
 
 
 def load(name, local):
-    cap = material('ff8a38')
+    cap = material(ACCENT)
     if not local and name in ('controller', 'assembled', 'exploded', 'section', 'drive_section'):
         bpy.ops.import_scene.gltf(filepath=str(PARTS / 'URC.glb'))
         offset = Vector(stack.urc_offset())
@@ -168,15 +159,13 @@ def load(name, local):
     for i, path, z in bodies(local):
         if name == 'clamp' and i != 0:
             continue
-        if name == 'imu' and (i != 1 or path.name.startswith('1_Board')):
-            continue
         if name in LAYERS and name != LAYERS[i]:
             continue
         bpy.ops.wm.stl_import(filepath=str(path))
         obj = bpy.context.object
         obj.location.z = z + (i * GAP if name == 'exploded' else 0)
         mesh = obj.data
-        mesh.materials.append(finish(path, i))
+        mesh.materials.append(finish(path))
         if name == 'section':
             section(obj, (0, -1, 0), (0, 0, 0), cap)
         if name == 'drive_section':
@@ -200,9 +189,6 @@ def studio(scene, name):
     elif name == 'clamp':
         ground, z = -drive.GROUND_CLEARANCE, 5
         azimuth, elevation, width, height = 90, 0, 38, 24
-    elif name == 'imu':
-        ground, z = BASE[1], BASE[1] + 7
-        elevation, width, height = 62, 76, 64
     elif name == 'exploded':
         z += 2 * GAP
         elevation, width, height = 24, 302, 720
@@ -210,7 +196,7 @@ def studio(scene, name):
         azimuth = 270 if name == 'section' else 180
         elevation, width, height = 0, 274, 232
 
-    scale = {'imu': 16, 'clamp': 36}.get(name, 4)
+    scale = {'clamp': 36}.get(name, 4)
     scene.render.resolution_x = scale * width
     scene.render.resolution_y = scale * height
     target = Vector((0, 0, z))
@@ -266,7 +252,7 @@ if __name__ == '__main__':
     parser.add_argument('views', nargs='*')
     start = sys.argv.index('--') + 1 if '--' in sys.argv else len(sys.argv)
     options = parser.parse_args(sys.argv[start:])
-    views = ('assembled', 'exploded', 'section', 'drive_section', 'imu', 'clamp', *LAYERS)
+    views = ('assembled', 'exploded', 'section', 'drive_section', 'clamp', *LAYERS)
     for view in options.views or views:
         if view not in views:
             parser.error(f'Unknown view {view}; choose from {views}')
