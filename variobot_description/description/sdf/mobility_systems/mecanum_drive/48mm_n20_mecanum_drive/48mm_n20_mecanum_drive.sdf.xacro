@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <sdf version="1.12" xmlns:xacro="http://www.ros.org/wiki/xacro"
   xmlns:gz="http://gazebosim.org/schema">
-  <xacro:layer name="mobility" z="0" height="${controller_z}" />
+  <xacro:layer name="mobility" z="0" />
 
   <xacro:macro name="wheel" params="corner x y fdir">
     <joint name="${corner}_wheel_joint" type="revolute">

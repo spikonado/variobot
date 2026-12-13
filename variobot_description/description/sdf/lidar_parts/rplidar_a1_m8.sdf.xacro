@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <sdf version="1.12" xmlns:xacro="http://www.ros.org/wiki/xacro">
-  <xacro:layer name="lidar_deck" z="${lidar_deck_z}" height="${roof_z - lidar_deck_z}" />
+  <xacro:layer name="lidar_deck" z="${lidar_deck_z}" />
 
   <joint name="lidar_sensor_joint" type="fixed">
     <pose relative_to="lidar_deck_link">0 0 ${lidar_scan_z - lidar_deck_z} 0 0 0</pose>
@@ -10,7 +10,15 @@
 
   <link name="lidar_sensor_link">
     <pose relative_to="lidar_sensor_joint" />
-    <xacro:frame_inertial />
+    <collision name="lidar_collision">
+      <pose relative_to="base_link">${lidar_body_x} ${lidar_body_y} ${lidar_body_z} 0 0 0</pose>
+      <geometry>
+        <box>
+          <size>${lidar_body_size_x} ${lidar_body_size_y} ${lidar_body_size_z}</size>
+        </box>
+      </geometry>
+    </collision>
+    <inertial auto="true" />
     <sensor name="lidar" type="gpu_lidar">
       <pose relative_to="lidar_sensor_link" />
       <frame_id>lidar_sensor_link</frame_id>

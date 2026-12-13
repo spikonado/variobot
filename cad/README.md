@@ -37,7 +37,7 @@ blender -b --factory-startup --python-exit-code 1 -P views.py
 blender -b --factory-startup --python-exit-code 1 -P sim.py
 ```
 
-`sim.py` writes the meshes and `dimensions.sdf.xacro` in [`variobot_description`](../variobot_description/). If you change the wheels, also update `wheels_radius` and `sum_of_robot_center_projection_on_X_Y_axis` in the mecanum `controllers_config.yaml`.
+`sim.py` writes the meshes and `cad.sdf.xacro` in [`variobot_description`](../variobot_description/). The layer masses come from the printed shells at 1000 kg/m³ until the robot is weighed. If you change the wheels, also update `wheels_radius` and `sum_of_robot_center_projection_on_X_Y_axis` in the mecanum `controllers_config.yaml`.
 
 ## Adding a module
 
