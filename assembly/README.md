@@ -1,6 +1,6 @@
 # Assembly
 
 > [!NOTE]
-> If you just want to run the simulation go to [`installation`](./../installation), after sourcing your workspace run `ros2 launch variobot_gz full_sim_launch.yaml`.
+> To run the simulation instead, follow [`installation`](../installation), source your workspace and run `ros2 launch variobot_gz full_sim_launch.yaml`.
 
-Build the URC robot from the [mechanical BOM](BOM.md) and the [assembly instructions](instructions.md). The [CAD review](../cad/README.md) lists the layer interface, renders and the fit checks to do before printing.
+Build the robot from the [BOM](BOM.md) and the [assembly steps](instructions.md). The [CAD](../cad/README.md) has the renders and print files.
