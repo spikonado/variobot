@@ -36,15 +36,16 @@ VarioBot is being designed to fill this gap in robotics and usher in an era wher
 
 ## Graphics
 
-![Render 1](./assets/render_1.png)
-![Render 2](./assets/render_2.png)
+![Assembled](./cad/views/assembled.png)
+![Exploded](./cad/views/exploded.png)
 ![Autonomous Navigation](./assets/auto-nav.gif)
 
 See [`design`](design/) to know more about how the robot has been designed.
 
 ## Directory Structure
 
-- [`assembly`](./assembly): Contains resources for assembling the robot in real life. (Ex. CAD files)
+- [`assembly`](./assembly): Contains the BOM and instructions for assembling the robot in real life.
+- [`cad`](./cad): Contains the CAD sources and the scripts that generate print files, renders and simulation meshes.
 - [`assets`](./assets): Contains assets used in various places throughout the repository.
 - [`design`](./design): Contains various diagrams and explanations on how the robot has/will be designed.
 - [`installation`](./installation): Contains files and instructions for installing/building the robot's code.

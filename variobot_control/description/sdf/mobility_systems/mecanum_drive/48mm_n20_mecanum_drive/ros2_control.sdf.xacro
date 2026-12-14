@@ -17,7 +17,7 @@
         <param name="trigger_joint_command_threshold">-1</param>
       </hardware>
     </xacro:if>
-    <joint name="front_left_coupling_joint">
+    <joint name="front_left_wheel_joint">
       <command_interface name="velocity">
         <param name="min">-255.0</param>
         <param name="max">255.0</param>
@@ -27,7 +27,7 @@
       </state_interface>
       <state_interface name="velocity" />
     </joint>
-    <joint name="front_right_coupling_joint">
+    <joint name="front_right_wheel_joint">
       <command_interface name="velocity">
         <param name="min">-255.0</param>
         <param name="max">255.0</param>
@@ -37,7 +37,7 @@
       </state_interface>
       <state_interface name="velocity" />
     </joint>
-    <joint name="rear_left_coupling_joint">
+    <joint name="rear_left_wheel_joint">
       <command_interface name="velocity">
         <param name="min">-255.0</param>
         <param name="max">255.0</param>
@@ -47,7 +47,7 @@
       </state_interface>
       <state_interface name="velocity" />
     </joint>
-    <joint name="rear_right_coupling_joint">
+    <joint name="rear_right_wheel_joint">
       <command_interface name="velocity">
         <param name="min">-255.0</param>
         <param name="max">255.0</param>
