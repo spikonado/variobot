@@ -37,4 +37,4 @@ For bought parts, Qty counts the packs linked. Price is the row total in USD as 
 | M2.5 socket head screw and nut kit, with 20 M2.5 × 8 and 50 nuts |   1 | [Amazon](https://www.amazon.com/dp/B07PS8V4V3)                                  |    $6.99 |
 | Total                                                            |     |                                                                                 | ~$496.00 |
 
-The robot uses 16 M3 × 8 screws, plus 2 with nuts for the IMU adapter, 16 M3 × 6 screws, 2 M2.5 × 8 button head screws with nuts for the IMU, and 4 M2.5 × 8 socket head screws for the LiDAR feet. The URC price comes from its README and includes assembly. Flashing it also needs an ST-Link V2, about $15.
+The robot uses 16 M3 × 8 screws, plus 2 with nuts for the IMU adapter, 16 M3 × 6 screws, 2 M2.5 × 8 button head screws with nuts for the IMU, and 4 M2.5 × 8 socket head screws for the LiDAR feet. The URC price comes from its README and includes assembly. Flashing it also needs an ST-Link V2, about $15, which the total leaves out.
