@@ -1,6 +1,6 @@
 # Indian BOM
 
-Qty counts pieces, or packs where the name says pack. Price is the row total in INR as of 2026-12-14, including 18% GST and before shipping. The URC price converts the ~$150 from its README at ₹92.4 per USD.
+Qty counts pieces, or packs where the name says pack. Price is the row total in INR as of 2026-12-14, including 18% GST and before shipping. The URC price converts the ~$150 from its README at ₹92.4 per USD and leaves out import duty and GST.
 
 | Name                                          | Qty | Where to buy or STL                                                                                                                                            |    Price |
 | --------------------------------------------- | --: | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------: |
