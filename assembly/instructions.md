@@ -1,6 +1,6 @@
 # Assembly
 
-1. Print the 3MF files from [`cad/parts`](../cad/parts/).
+1. Print the STL files from [`stl`](stl/), each laid on a flat face.
 2. Assemble one wheel corner first. Fit the left clamp where X and Y have the same sign and the right clamp elsewhere, with the two-hole end facing the wheel. Screw each clamp down from below with three M3 × 6 screws. Push the coupling onto the motor shaft and lock it with the M3 × 3 grub screw on the shaft flat. Put the wheel on with its socket facing inward, matching roller hands on opposite diagonals. Repeat for the other corners.
 3. Screw four 30 mm female/female spacers to the base from below. Route the motor leads toward the cable openings, clear of the rollers.
 4. Melt the four heat-set inserts into the controller tray bosses. Bolt the IMU to its adapter and the adapter to the tray at X ±20. Plug in the Qwiic cable, then screw the URC down.
