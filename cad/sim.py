@@ -38,8 +38,8 @@ import views  # noqa: E402,I100
 DESCRIPTION = HERE.parent / 'variobot_description'
 LAYERS = ('mobility', 'controller', 'power', 'lidar_deck', 'roof')
 LAYER_Z = (0, stack.CONTROL, stack.POWER, stack.DECK, stack.ROOF)
-SHOWN_HARDWARE = ('Hub', 'Roller', 'N20', 'Standoffs', 'Lidar', 'Feet')
-WHEEL_PARTS = ('Hub', 'Roller', 'coupling')
+SHOWN_HARDWARE = ('Hub', 'Roller', 'Axles', 'N20', 'Standoffs', 'Lidar', 'Feet')
+WHEEL_PARTS = ('Hub', 'Roller', 'Axles', 'coupling')
 A1_SCAN_HEIGHT = 43.25
 # Gazebo's default for <inertial auto="true" />.
 DENSITY = 1000

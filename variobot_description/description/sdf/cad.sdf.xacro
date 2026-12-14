@@ -6,12 +6,12 @@
   <xacro:property name="lidar_deck_z" value="0.104" />
   <xacro:property name="roof_z" value="0.167" />
   <xacro:property name="lidar_scan_z" value="0.15425" />
-  <xacro:property name="lidar_body_x" value="-0.012928" />
-  <xacro:property name="lidar_body_y" value="0" />
-  <xacro:property name="lidar_body_z" value="0.1365" />
-  <xacro:property name="lidar_body_size_x" value="0.097305" />
-  <xacro:property name="lidar_body_size_y" value="0.071438" />
-  <xacro:property name="lidar_body_size_z" value="0.051" />
+  <xacro:property name="lidar_body_x" value="-0.012805" />
+  <xacro:property name="lidar_body_y" value="1.9073e-09" />
+  <xacro:property name="lidar_body_z" value="0.13685" />
+  <xacro:property name="lidar_body_size_x" value="0.09739" />
+  <xacro:property name="lidar_body_size_y" value="0.07178" />
+  <xacro:property name="lidar_body_size_z" value="0.051701" />
   <xacro:property name="wheel_x" value="0.048" />
   <xacro:property name="wheel_y" value="0.06" />
   <xacro:property name="wheel_z" value="0.0064" />
