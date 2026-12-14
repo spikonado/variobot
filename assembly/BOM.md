@@ -1,6 +1,6 @@
 # BOM
 
-Prices are in USD for the pack linked, as of 2026-12-14, before shipping and tax.
+For bought parts, Qty counts the packs linked. Price is the row total in USD as of 2026-12-14, before shipping and tax.
 
 | Name                                                             | Qty | Where to buy or STL                                                             |    Price |
 | ---------------------------------------------------------------- | --: | ------------------------------------------------------------------------------- | -------: |
@@ -18,7 +18,7 @@ Prices are in USD for the pack linked, as of 2026-12-14, before shipping and tax
 | SparkFun BNO086 IMU, SEN-22857                                   |   1 | [SparkFun](https://www.sparkfun.com/sparkfun-vr-imu-breakout-bno086-qwiic.html) |   $34.95 |
 | Qwiic cable, 100 mm                                              |   1 | [SparkFun](https://www.sparkfun.com/flexible-qwiic-cable-100mm.html)            |    $1.95 |
 | RPLidar A1M8                                                     |   1 | [DFRobot](https://www.dfrobot.com/product-1125.html)                            |   $99.00 |
-| 12 V 300 RPM N20 encoder gearmotor, pack of 2                    |   2 | [Amazon](https://www.amazon.com/dp/B0F8NHMBWF)                                  |   $40.98 |
+| 12 V 300 RPM N20 encoder gearmotor, pack of 2, $20.49 each       |   2 | [Amazon](https://www.amazon.com/dp/B0F8NHMBWF)                                  |   $40.98 |
 | 48 mm mecanum wheels, 2 left and 2 right                         |   1 | [DFRobot](https://www.dfrobot.com/product-2041.html)                            |   $15.60 |
 | 4S1P 18650 battery pack, 72 × 18 × 65 mm                         |   1 | [urbattery](https://www.urbattery.com/urb148v4s1p.html)                         |   $22.96 |
 | 12 mm latching panel switch, pack of 4                           |   1 | [Amazon](https://www.amazon.com/dp/B088D2LQ19)                                  |    $8.99 |
