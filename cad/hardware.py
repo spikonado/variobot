@@ -237,9 +237,8 @@ def main():
     short = catalog('socket_head_cap_screw', 'M3', 6)
     grub = catalog('set_screw', 'M3', 3)
     nut = catalog('hex_nut', 'M3')
-    button = catalog('button_head_cap_screw', 'M2.5', 8)
+    small_cap = catalog('socket_head_cap_screw', 'M2.5', 8)
     small_nut = catalog('hex_nut', 'M2.5')
-    foot_screw = catalog('socket_head_cap_screw', 'M2.5', 8)
     knurled = heat_set_insert()
     for layer, (low, high) in enumerate(
         [(0, CONTROL), (CONTROL, POWER), (POWER, DECK), (DECK, ROOF)]
@@ -261,7 +260,7 @@ def main():
         place('1_BoardScrews', short, xy, CONTROL + b.URC_Z + 1.51)
         place('1_Inserts', knurled, xy, CONTROL + b.URC_Z)
     for xy in b.IMU_HOLES:
-        place('1_BreakoutScrews', button, xy, CONTROL + 8.6)
+        place('1_BreakoutScrews', small_cap, xy, CONTROL + 8.6)
         place('1_BreakoutNuts', small_nut, xy, CONTROL + b.FLOOR, True)
     for x in (-20, 20):
         place('1_AdapterScrews', cap, (x, 0), CONTROL + 5)
@@ -269,7 +268,7 @@ def main():
     foot = post(LIDAR_FEET, size='M2.5')
     for xy in b.LIDAR_HOLES:
         place('3_Feet', foot, xy, DECK + b.FLOOR)
-        place('3_LaserScrews', foot_screw, xy, DECK, True)
+        place('3_LaserScrews', small_cap, xy, DECK, True)
     groups['3_Lidar'].append((LIDAR, pose((0, 0, DECK + b.FLOOR + LIDAR_FEET))))
     export(OUT / 'URC.stl', [(OUT / 'URC.step', pose(urc_offset()))])
     for name, items in groups.items():
