@@ -26,15 +26,12 @@ HARDWARE = OUT / 'hardware'
 SOURCES = HARDWARE / 'source'
 WHEEL = MODELS / 'df_robot_48mm_mecanum_wheel_left.step'
 MOTOR = MODELS / 'n20_gearmotor_encoder.step'
-LIDAR = MODELS / 'rplidar_a1m8.igs'
+LIDAR = MODELS / 'rplidar_a1m8.stl'
 MOTOR_SHAFT = 'Körper24'
 WHEEL_DATUM = 6.3  # The wheel center is at Y = -6.3, with the hex socket toward -Y.
 HUB_SCREW_SEAT = -11.1
 HUB_SCREW_R = 10.8
-# Y is up in the A1 model. Its rotor axis is at (X, Z) = (-69.4738, -13.0661) and its
-# base underside at Y = 11.7, which sits on the 19 mm feet.
-LIDAR_AXIS = (-69.4738, -13.0661)
-LIDAR_LIFT = 19 - 11.7
+LIDAR_FEET = 25
 
 
 def pose(at=(0, 0, 0), rz=0, rx=0):
@@ -54,6 +51,10 @@ def compose(outer, inner):
 
 
 def insert(s, path, matrix, name=None):
+    if path.suffix == '.stl':
+        s.cmd('file.insert_mesh', path=str(path))
+        s.cmd('solid.move', bodies=[path.stem], matrix=sum(matrix, []))
+        return
     s.cmd(
         'file.insert_step',
         path=str(path),
@@ -163,13 +164,6 @@ def motor_source():
     return path
 
 
-def lidar_source():
-    """Swap the A1 model's GBK part names for underscores so SolidCraft reads its IGES."""
-    path = SOURCES / 'rplidar_a1m8.igs'
-    path.write_bytes(bytes(c if c < 128 else ord('_') for c in LIDAR.read_bytes()))
-    return path
-
-
 def wheel_pose(x, side):
     return pose((x, side * (d.WHEEL_Y + WHEEL_DATUM), d.MOTOR_AXIS_Z), 180 if side < 0 else 0)
 
@@ -272,14 +266,11 @@ def main():
     for x in (-20, 20):
         place('1_AdapterScrews', cap, (x, 0), CONTROL + 5)
         place('1_AdapterNuts', nut, (x, 0), CONTROL, True)
-    foot = post(25, size='M2.5')
+    foot = post(LIDAR_FEET, size='M2.5')
     for xy in b.LIDAR_HOLES:
         place('3_Feet', foot, xy, DECK + b.FLOOR)
         place('3_LaserScrews', foot_screw, xy, DECK, True)
-    ax, az = LIDAR_AXIS
-    groups['3_Lidar'].append(
-        (lidar_source(), pose((ax, -az, LIDAR_LIFT + DECK + b.FLOOR), 180, 90))
-    )
+    groups['3_Lidar'].append((LIDAR, pose((0, 0, DECK + b.FLOOR + LIDAR_FEET))))
     export(OUT / 'URC.stl', [(OUT / 'URC.step', pose(urc_offset()))])
     for name, items in groups.items():
         export(HARDWARE / f'{name}.stl', items)

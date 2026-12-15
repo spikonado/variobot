@@ -1,5 +1,5 @@
 cad/models/*.step filter=lfs diff=lfs merge=lfs -text
-cad/models/*.igs filter=lfs diff=lfs merge=lfs -text
+cad/models/*.stl filter=lfs diff=lfs merge=lfs -text
 assets/** filter=lfs diff=lfs merge=lfs -text
 assets/README.md -filter -diff -merge text
 variobot_description/meshes/** filter=lfs diff=lfs merge=lfs -text
