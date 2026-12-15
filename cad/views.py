@@ -53,7 +53,7 @@ SHELL = 'd3d7db'
 ACCENT = 'f06a24'
 
 
-def material(color, metal=0.0, roughness=0.36):
+def material(color, metal=0.0, roughness=0.36, transmission=0.0):
     """Convert display swatches to scene-linear reflectance."""
     mat = bpy.data.materials.new(color)
     mat.use_nodes = True
@@ -63,11 +63,18 @@ def material(color, metal=0.0, roughness=0.36):
     ] + [1]
     inputs['Metallic'].default_value = metal
     inputs['Roughness'].default_value = roughness
+    inputs['Transmission Weight'].default_value = transmission
     return mat
 
 
 def finish(path):
     name = path.stem.lower()
+    if 'switchcover' in name:
+        return material('d0141e', roughness=0.12, transmission=0.7)
+    if 'switchblack' in name:
+        return material('1d2024', roughness=0.5)
+    if 'switchchrome' in name:
+        return material('d5d9dd', 0.95, 0.16)
     if 'screws' in name or 'nuts' in name:
         return material('8894a1', 0.72)
     if 'clamp' in name or 'adapter' in name or 'coupl' in name:

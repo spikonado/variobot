@@ -41,6 +41,20 @@ LIDAR = MODELS / 'rplidar_a1m8.stl'
 SWITCH = MODELS / 'toggle_switch_led_cover.step'
 SWITCH_PLATE_Z = 5.79  # Underside of the guard plate along the model's bushing axis.
 SWITCH_PANEL = 1.9  # Panel thickness the model's nuts are set for.
+SWITCH_FINISHES = {
+    'Cover': ['Plastic Switch Guard'],
+    'Black': ['Switch Body', 'Guard Plate'],
+    'Nuts': ['Inside Nut', 'Outside Nut', 'Split Washer'],
+    'Chrome': [
+        'Threaded Mount',
+        'Switch ON or OFF',
+        'Switch Pivot Pin',
+        'Guard Pivot Pin',
+        'LED Connector',
+        'Positive Connector',
+        'Ground Connector',
+    ],
+}
 MOTOR_SHAFT = 'Körper24'
 WHEEL_DATUM = 6.3  # The wheel center is at Y = -6.3, with the hex socket toward -Y.
 HUB_SCREW_SEAT = -11.1
@@ -250,11 +264,11 @@ def check_switch(switch):
     check_interference(s, [['Switch', 'Switch']], 'switch')
 
 
-def export(path, items):
+def export(path, items, bodies=None):
     s = b.Script()
     for source, matrix in items:
         insert(s, source, matrix)
-    s.cmd('file.export', path=str(path))
+    s.cmd('file.export', path=str(path), **({'bodies': bodies} if bodies else {}))
     b.run(s)
     print(path.name, len(items))
 
@@ -268,7 +282,6 @@ def main():
     check_switch(switch)
     groups = defaultdict(list)
     screw = pan_head_screw()
-    groups['2_Switch'].append((switch, switch_pose()))
 
     def place(group, source, xy, z, inverted=False):
         groups[group].append((source, pose((*xy, z), rx=180 if inverted else 0)))
@@ -324,6 +337,9 @@ def main():
     export(OUT / 'URC.stl', [(OUT / 'URC.step', pose(urc_offset()))])
     for name, items in groups.items():
         export(HARDWARE / f'{name}.stl', items)
+    for finish, bodies in SWITCH_FINISHES.items():
+        bodies = [f'{switch.stem}: {body}' for body in bodies]
+        export(HARDWARE / f'2_Switch{finish}.stl', [(switch, switch_pose())], bodies)
 
 
 if __name__ == '__main__':
