@@ -15,9 +15,6 @@ managed_components
 sdkconfig
 sdkconfig.old
 
-# Freecad
-*.FCBak
-
 # Nix
 .direnv
 .envrc

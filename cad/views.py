@@ -70,15 +70,17 @@ def finish(path):
     name = path.stem.lower()
     if 'screws' in name or 'nuts' in name:
         return material('8894a1', 0.72)
-    if '0_hub' in name or 'clamp' in name or 'adapter' in name or 'coupl' in name:
+    if 'clamp' in name or 'adapter' in name or 'coupl' in name:
         return material(ACCENT)
-    if '0_roller' in name:
-        return material('222629')
-    if 'strap' in name or 'loop' in name:
+    if '0_hub' in name:
+        return material('f2b800', roughness=0.45)
+    if '0_axles' in name:
+        return material('b3b3b3', 0.6)
+    if '0_roller' in name or 'strap' in name or 'loop' in name:
         return material('222629', roughness=0.8)
     if '0_n20' in name or '3_feet' in name:
         return material('bcc4cd', 0.65)
-    if 'standoff' in name or 'spacer' in name:
+    if 'standoff' in name or 'spacer' in name or 'insert' in name:
         return material('e8ac59', 0.72, 0.26)
     if 'lidar' in name and 'deck' not in name:
         return material('252c38', 0.14)

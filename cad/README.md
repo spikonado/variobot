@@ -4,10 +4,9 @@
 
 [Exploded](views/exploded.png) · [Center section](views/section.png) · [Axle section](views/drive_section.png) · [Clamp section](views/clamp.png) · [BOM](../assembly/BOM.md) · [Assembly](../assembly/instructions.md)
 
-The printed parts are SolidCraft documents in [`parts`](parts/). Edit dimensions in `build.py` and `drive.py`, then regenerate from this directory with FreeCADCmd 1.1 and SolidCraft CLI 0.52.0:
+The printed parts are SolidCraft documents in [`parts`](parts/). Edit dimensions in `build.py` and `drive.py`, then regenerate from this directory with SolidCraft CLI 0.52.0:
 
 ```sh
-FreeCADCmd clamps.py
 python3 build.py
 python3 stack.py
 ```
@@ -29,13 +28,13 @@ Then run:
 pcb=parts/URC/pcb_design/URC.kicad_pcb
 kicad-cli pcb export step -f --subst-models --no-dnp --include-pads -o parts/URC.step "$pcb"
 kicad-cli pcb export glb -f --subst-models --no-dnp --include-pads --include-silkscreen --include-soldermask -o parts/URC.glb "$pcb"
-FreeCADCmd urc.py
-FreeCADCmd hardware.py
-FreeCADCmd fasteners.py
+python3 hardware.py
 python3 stack.py --hardware
 blender -b --factory-startup --python-exit-code 1 -P views.py
 blender -b --factory-startup --python-exit-code 1 -P sim.py
 ```
+
+`hardware.py` places the purchased parts from [`models`](models/README.md) and SolidCraft catalog screws, and checks the motors and wheel hubs against the printed drivetrain.
 
 `sim.py` writes the meshes and `cad.sdf.xacro` in [`variobot_description`](../variobot_description/). The layer masses come from the printed shells at 1000 kg/m³ until the robot is weighed. If you change the wheels, also update `wheels_radius` and `sum_of_robot_center_projection_on_X_Y_axis` in the mecanum `controllers_config.yaml`.
 
@@ -56,4 +55,4 @@ Dimensions are in mm. The origin is the center of the floor underside, with +X f
 | [LiDAR deck](views/lidar.png)      | 104–107      |                                             |
 | [Roof](views/roof.png)             | 167–170      | Four 60 mm posts at (±70, ±70)              |
 
-See [`freecad`](freecad/README.md) for model credits.
+See [`models`](models/README.md) for model credits.
