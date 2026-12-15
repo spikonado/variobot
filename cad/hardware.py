@@ -264,13 +264,22 @@ def check_switch(switch):
     check_interference(s, [['Switch', 'Switch']], 'switch')
 
 
-def export(path, items, bodies=None):
+def export(path, items):
     s = b.Script()
     for source, matrix in items:
         insert(s, source, matrix)
-    s.cmd('file.export', path=str(path), **({'bodies': bodies} if bodies else {}))
+    s.cmd('file.export', path=str(path))
     b.run(s)
     print(path.name, len(items))
+
+
+def export_switch(switch):
+    s = b.Script()
+    insert(s, switch, switch_pose())
+    for finish, bodies in SWITCH_FINISHES.items():
+        path = HARDWARE / f'2_Switch{finish}.stl'
+        s.cmd('file.export', path=str(path), bodies=[f'{switch.stem}: {body}' for body in bodies])
+    b.run(s)
 
 
 def main():
@@ -337,9 +346,7 @@ def main():
     export(OUT / 'URC.stl', [(OUT / 'URC.step', pose(urc_offset()))])
     for name, items in groups.items():
         export(HARDWARE / f'{name}.stl', items)
-    for finish, bodies in SWITCH_FINISHES.items():
-        bodies = [f'{switch.stem}: {body}' for body in bodies]
-        export(HARDWARE / f'2_Switch{finish}.stl', [(switch, switch_pose())], bodies)
+    export_switch(switch)
 
 
 if __name__ == '__main__':
