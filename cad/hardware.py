@@ -216,8 +216,6 @@ def main():
     wheels = wheel_sources()
     motor = motor_source()
     check_drive(wheels, motor)
-    for old in HARDWARE.glob('*.stl'):
-        old.unlink()
     groups = defaultdict(list)
     screw = pan_head_screw()
 
@@ -270,6 +268,8 @@ def main():
         place('3_Feet', foot, xy, DECK + b.FLOOR)
         place('3_LaserScrews', small_cap, xy, DECK, True)
     groups['3_Lidar'].append((LIDAR, pose((0, 0, DECK + b.FLOOR + LIDAR_FEET))))
+    for old in HARDWARE.glob('*.stl'):
+        old.unlink()
     export(OUT / 'URC.stl', [(OUT / 'URC.step', pose(urc_offset()))])
     for name, items in groups.items():
         export(HARDWARE / f'{name}.stl', items)
