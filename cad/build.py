@@ -31,6 +31,10 @@ LIDAR_STANDOFF = 60
 ROOF_POSTS = [(x, y) for x in (-70, 70) for y in (-70, 70)]
 LIDAR_HOLES = [(28, 28), (28, -28), (-42, -20), (-42, 20)]
 BATTERY, STRAP_W = (74, 65), 20
+# The toggle's axis is radial at SWITCH_ANGLE, with its lever and cover swinging along the wall.
+SWITCH_ANGLE, SWITCH_Z = 135, (POWER_PITCH + FLOOR) / 2
+# Guard plate span along the wall from the bushing axis, from the switch model.
+SWITCH_PLATE = (-14, 26.7)
 URC_EDGE, URC_Z = -70, 15
 URC_HOLES = [(URC_EDGE + x, y) for x in (4.5, 105.5) for y in (-40.5, 40.5)]
 IMU_HOLES = [(-12.7, 10.16), (12.7, 10.16)]
@@ -43,6 +47,12 @@ def standoffs():
         (STANDOFF_R * math.cos(math.radians(a)), STANDOFF_R * math.sin(math.radians(a)))
         for a in STANDOFF_ANGLES
     ]
+
+
+def switch_axes():
+    """Radial and tangential unit vectors of the switch, with the guard hinge along +tangent."""
+    a = math.radians(SWITCH_ANGLE)
+    return (math.cos(a), math.sin(a), 0), (-math.sin(a), math.cos(a), 0)
 
 
 class Script:
@@ -80,6 +90,29 @@ class Script:
     def sketch(self, name, z):
         self.cmd('sketch.create', plane='XY', offset=z, name=name)
         self.curves = []
+
+    def switch_sketch(self, name, radius):
+        """Sketch square to the switch axis, x along the wall and y up."""
+        radial, tangent = switch_axes()
+        origin = [radius * radial[0], radius * radial[1], SWITCH_Z]
+        plane = {'origin': origin, 'x_dir': tangent, 'y_dir': [0, 0, 1]}
+        self.cmd('sketch.create', plane=plane, name=name)
+
+    def switch_extrude(self, name, body, radius, depth, rects=(), circles=(), op='cut'):
+        self.switch_sketch(name + ' sketch', radius)
+        for x, y, u, v in rects:
+            self.cmd('sketch.rectangle.two_point', p0=[x, y], p1=[u, v])
+        for d in circles:
+            self.cmd('sketch.circle.center', center=[0, 0], diameter=d)
+        self.cmd('sketch.finish')
+        self.cmd(
+            'solid.extrude',
+            distance=depth,
+            profiles='all',
+            operation=op,
+            targets=[body],
+            name=name,
+        )
 
     def hexagon(self, across_flats):
         self.cmd(
@@ -182,16 +215,15 @@ def power():
                 'cut',
                 targets=[b],
             )
-    u = math.sqrt(0.5)
-    s.cyl(
-        'Switch bushing',
-        12.5,
-        WALL + 6,
-        (-106 * u, 106 * u, (POWER_PITCH + FLOOR) / 2),
-        'cut',
-        axis=[-u, u, 0],
-        targets=[b],
+    # A flat 3 mm panel in the curved wall: the guard plate seats on the outside and the
+    # inner nut on the inside. The pocket also clears the switch body behind the panel.
+    low, high = SWITCH_PLATE
+    s.switch_extrude(
+        'Switch pad', b, R - 7.5, 7.5, [(low - 1.5, -SWITCH_Z, high + 1.5, 10)], op='join'
     )
+    s.switch_extrude('Switch pocket', b, R - 12, 12 - WALL, [(low - 1.5, -9.5, 15, 9.5)])
+    # Ø12.2 bushing hole with the drawing's 1.9 mm anti-rotation notch on both sides.
+    s.switch_extrude('Switch hole', b, R - 12, 15, [(-7, -0.95, 7, 0.95)], [12.2])
     s.grid('Grid', b, FLOOR, [(-41, -40, 41, 40), (-90, 56, -56, 90)])
     s.print_face(b, (10, 10, 0))
     return s

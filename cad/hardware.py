@@ -19,7 +19,18 @@ import math
 
 import build as b
 import drive as d
-from stack import CONTROL, DECK, drivetrain, OUT, POWER, ROOF, Stack, urc_offset
+from stack import (
+    battery,
+    CONTROL,
+    DECK,
+    drivetrain,
+    OUT,
+    POWER,
+    ROOF,
+    Stack,
+    structure,
+    urc_offset,
+)
 
 MODELS = b.HERE / 'models'
 HARDWARE = OUT / 'hardware'
@@ -27,6 +38,9 @@ SOURCES = HARDWARE / 'source'
 WHEEL = MODELS / 'df_robot_48mm_mecanum_wheel_left.step'
 MOTOR = MODELS / 'n20_gearmotor_encoder.step'
 LIDAR = MODELS / 'rplidar_a1m8.stl'
+SWITCH = MODELS / 'toggle_switch_led_cover.step'
+SWITCH_PLATE_Z = 5.79  # Underside of the guard plate along the model's bushing axis.
+SWITCH_PANEL = 1.9  # Panel thickness the model's nuts are set for.
 MOTOR_SHAFT = 'Körper24'
 WHEEL_DATUM = 6.3  # The wheel center is at Y = -6.3, with the hex socket toward -Y.
 HUB_SCREW_SEAT = -11.1
@@ -172,6 +186,28 @@ def motor_pose(x, side):
     return pose((x, side * d.MOTOR_Y, d.MOTOR_AXIS_Z), 90 * side)
 
 
+def switch_pose():
+    """Model +Z out along the bushing, +Y toward the guard hinge."""
+    radial, tangent = b.switch_axes()
+    side = [tangent[1] * radial[2] - tangent[2] * radial[1],
+            tangent[2] * radial[0] - tangent[0] * radial[2],
+            tangent[0] * radial[1] - tangent[1] * radial[0]]
+    n = b.R - SWITCH_PLATE_Z
+    at = (n * radial[0], n * radial[1], POWER + b.SWITCH_Z)
+    return [[side[i], tangent[i], radial[i], at[i]] for i in range(3)]
+
+
+def switch_source():
+    """Set the inner nut for the 3 mm wall."""
+    s = b.Script()
+    insert(s, SWITCH, pose())
+    s.cmd('solid.move', bodies=['Inside Nut'], translate=[0, 0, SWITCH_PANEL - b.WALL])
+    path = SOURCES / SWITCH.name
+    s.cmd('file.export', path=str(path))
+    b.run(s)
+    return path
+
+
 def corners():
     for x in (-d.WHEEL_X, d.WHEEL_X):
         for side in (-1, 1):
@@ -202,6 +238,21 @@ def check_drive(wheels, motor):
         raise SystemExit('Review drivetrain conflicts')
 
 
+def check_switch(switch):
+    """Check the real switch against the layers and the supply."""
+    s = Stack()
+    structure(s)
+    battery(s)
+    insert(s, switch, switch_pose(), 'Switch')
+    # The nuts sit on the bushing thread and the pivot pin in the lever.
+    s.cmd('inspect.interference', exclude_pairs=[['Switch', 'Switch']])
+    report = b.run(s)[-1]
+    for pair in report['interferences'] + report['unchecked']:
+        print(pair['a'], pair['b'], pair.get('volume_mm3', pair.get('reason')))
+    if report['count'] or report['unchecked']:
+        raise SystemExit('Review switch conflicts')
+
+
 def export(path, items):
     s = b.Script()
     for source, matrix in items:
@@ -216,8 +267,11 @@ def main():
     wheels = wheel_sources()
     motor = motor_source()
     check_drive(wheels, motor)
+    switch = switch_source()
+    check_switch(switch)
     groups = defaultdict(list)
     screw = pan_head_screw()
+    groups['2_Switch'].append((switch, switch_pose()))
 
     def place(group, source, xy, z, inverted=False):
         groups[group].append((source, pose((*xy, z), rx=180 if inverted else 0)))
