@@ -126,7 +126,7 @@
 	"steps": [
 		{
 			"title": "Power",
-			"note": "Keep the supply unplugged while wiring. The supply's leads end in an XT60 plug that mates with J3. Splice the switch's GND pin into the supply's - lead; it only powers the switch light. Use wire rated for 10 A or more on the + path.",
+			"note": "Keep the supply unplugged while wiring. The supply's leads end in an XT60 plug for J3, so splice the switch into the + lead and its GND pin into the - lead, both before the plug. Use wire rated for 10 A or more on the + path.",
 			"wires": [
 				{
 					"from": "supply.+",
@@ -180,7 +180,7 @@
 					"to": "fl.M-"
 				}
 			],
-			"note": "J10 to J13 are screw terminals. This mapping follows the firmware's MotorId order (front left, front right, rear left, rear right) and is not confirmed against working firmware. Swap M+ and M- on a motor if it spins backwards. On Robu motors, red is M+, white is M-, black is ENC VCC, blue is ENC GND, yellow is ENC A and green is ENC B; check other sellers' leads against their listing. The encoders run from 5 V, but series Schottky diodes (D7 to D14) block 5 V from the 3.3 V STM32 inputs. The diodes also mean the STM32 firmware must enable pull-ups on the encoder pins, or the counts stay at zero."
+			"note": "J10 to J13 are screw terminals. This mapping follows the firmware's MotorId order, but nobody has tested it on a running robot yet. Swap M+ and M- if the motor spins backwards. On Robu motors, red is M+, white is M-, black is ENC VCC, blue is ENC GND, yellow is ENC A and green is ENC B. Check other sellers' leads against their listing. The encoders run from 5 V, but Schottky diodes D7 to D14 block 5 V from the 3.3 V STM32 inputs. Because of the diodes, the STM32 firmware must enable pull-ups on the encoder pins, or the counts stay at zero."
 		},
 		{
 			"title": "Motor, front right",
@@ -274,7 +274,7 @@
 		},
 		{
 			"title": "LiDAR power",
-			"note": "J14 is a 2.54 mm 2×4 header, while the A1M8 has a 1.25 mm 4-pin core connector and a 3-pin motor connector. Make a cable from its 1.25 mm leads to Dupont sockets. Pin names follow the A1M8 datasheet; the 7-pin USB adapter's labels are in a different order.",
+			"note": "J14 is a 2.54 mm 2×4 header, while the A1M8 has a 1.25 mm 4-pin core connector and a 3-pin motor connector. Make a cable from its 1.25 mm leads to Dupont sockets. Pin names follow the A1M8 datasheet. The 7-pin USB adapter labels them in a different order.",
 			"wires": [
 				{
 					"from": "urc.J14-1 5V",
