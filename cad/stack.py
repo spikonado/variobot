@@ -162,7 +162,7 @@ def gauges(s):
                 axis='Y',
                 targets=[wheel],
             )
-            # The round can contacts the printed clamp. Check that joint with its STEP solids.
+            # hardware.py checks the round can against the clamp with the real motor.
             s.block(0, 'Encoder' + tag, x, side * (d.MOTOR_Y - 18.05), d.SEAT_Z, 12, 5.5, 18.5)
     z = CONTROL + b.URC_Z
     x = b.URC_EDGE

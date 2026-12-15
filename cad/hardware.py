@@ -141,13 +141,13 @@ def wheel_sources():
     for hand in ('left', 'right'):
         s = b.Script()
         insert(s, WHEEL, pose())
-        bodies = names
+        targets = names
         if hand == 'right':
-            bodies = [f'Right {i}' for i in range(len(names))]
-            s.cmd('solid.mirror', bodies=names, plane='YZ', body_names=bodies)
+            targets = [f'Right {i}' for i in range(len(names))]
+            s.cmd('solid.mirror', bodies=names, plane='YZ', body_names=targets)
         for kind, indexes in kinds.items():
             path = SOURCES / f'wheel_{hand}_{kind}.step'
-            s.cmd('file.export', path=str(path), bodies=[bodies[i] for i in indexes])
+            s.cmd('file.export', path=str(path), bodies=[targets[i] for i in indexes])
             sources[hand, kind] = path
         b.run(s)
     return sources
@@ -184,7 +184,7 @@ def check_drive(wheels, motor):
     drivetrain(s)
     own = []
     for i, (x, side, tag) in enumerate(corners()):
-        hand = 'left' if x * side > 0 else 'right'
+        hand = d.clamp_hand(x, side)
         for name, path, matrix in [
             (f'Hub {tag}', wheels[hand, 'Hub'], wheel_pose(x, side)),
             (f'Motor {tag}', motor, motor_pose(x, side)),
@@ -223,7 +223,7 @@ def main():
         groups[group].append((source, pose((*xy, z), rx=180 if inverted else 0)))
 
     for x, side, tag in corners():
-        hand = 'left' if x * side > 0 else 'right'
+        hand = d.clamp_hand(x, side)
         for kind in ('Hub', 'Roller', 'Axles'):
             groups[f'0_{kind}{tag}'].append((wheels[hand, kind], wheel_pose(x, side)))
         groups[f'0_N20{tag}'].append((motor, motor_pose(x, side)))
