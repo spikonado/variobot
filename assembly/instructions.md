@@ -6,5 +6,5 @@
 4. Melt the four heat-set inserts into the controller tray bosses. Bolt the IMU to its adapter and the adapter to the tray at X ±20. Plug in the Qwiic cable, then screw the URC down.
 5. Screw the 40 mm posts through the controller tray into the base spacers. Connect the motor and encoder leads as the [wiring diagram](wiring.wiring.json) shows.
 6. Thread both straps through the power tray, then screw the 25 mm posts through it. Strap the 12 V supply flat. Bend the toggle switch's side GND tab back alongside the other two terminals, since the curved wall leaves no room for a connector on it straight. Run the inner nut to the base of the thread, push the switch out through the hole in the rear-left flat with the cover hinge toward the rear, and tighten the lock washer and outer nut over the cover plate, clamping the wall between the two nuts. Route power through +Y and data through -Y.
-7. Build the LiDAR cable from 1.25 mm plugs to single Dupont sockets, one per J14 pin. With the US kit, push the pre-crimped wires into a 4-pin and a 3-pin 1.25 mm housing and single Dupont housings.
+7. Build the LiDAR cable from 1.25 mm plugs to single Dupont sockets, one per J14 pin.
 8. Screw the A1 feet and the four 60 mm roof posts to the deck from below. Screw the deck down onto the posts, then the roof onto the 60 mm posts. Connect the LiDAR as the wiring diagram shows.

@@ -18,7 +18,6 @@ For bought parts, Qty counts the packs linked. Price is the row total in USD as 
 | SparkFun BNO086 IMU, SEN-22857                                   |   1 | [SparkFun](https://www.sparkfun.com/sparkfun-vr-imu-breakout-bno086-qwiic.html) |   $34.95 |
 | Qwiic cable, 100 mm                                              |   1 | [SparkFun](https://www.sparkfun.com/flexible-qwiic-cable-100mm.html)            |    $1.95 |
 | RPLidar A1M8                                                     |   1 | [DFRobot](https://www.dfrobot.com/product-1125.html)                            |   $99.00 |
-| PicoBlade 1.25 mm to Dupont pre-crimped wire kit, for the LiDAR  |   1 | [Amazon](https://www.amazon.com/dp/B0BMDNQWF7)                                  |   $18.99 |
 | 12 V 300 RPM N20 encoder gearmotor, pack of 2                    |   2 | [Amazon](https://www.amazon.com/dp/B0F8NHMBWF)                                  |   $40.98 |
 | 48 mm mecanum wheels, 2 left and 2 right                         |   1 | [DFRobot](https://www.dfrobot.com/product-2041.html)                            |   $15.60 |
 | 12 V supply                                                      |   1 |                                                                                 |          |
@@ -35,4 +34,4 @@ For bought parts, Qty counts the packs linked. Price is the row total in USD as 
 | M3 heat-set inserts, Ø4.6 × 5.7, pack of 100                     |   1 | [3DJake](https://www.3djake.com/ruthex/threaded-insert-m3-100-pieces)           |    $8.10 |
 | M3 hex nuts, pack of 100                                         |   1 | [Amazon](https://www.amazon.com/dp/B0BLC26S9J)                                  |    $5.99 |
 | M2.5 socket head screw and nut kit, with 20 M2.5 × 8 and 50 nuts |   1 | [Amazon](https://www.amazon.com/dp/B07PS8V4V3)                                  |    $6.99 |
-| Total                                                            |     |                                                                                 | ~$485.00 |
+| Total                                                            |     |                                                                                 | ~$466.00 |
