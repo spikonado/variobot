@@ -21,7 +21,7 @@ For bought parts, Qty counts the packs linked. Price is the row total in USD as 
 | 12 V 300 RPM N20 encoder gearmotor, pack of 2                    |   2 | [Amazon](https://www.amazon.com/dp/B0F8NHMBWF)                                  |   $40.98 |
 | 48 mm mecanum wheels, 2 left and 2 right                         |   1 | [DFRobot](https://www.dfrobot.com/product-2041.html)                            |   $15.60 |
 | 12 V supply                                                      |   1 |                                                                                 |          |
-| 12 V 20 A lighted toggle switch, 12 mm hole, pack of 2           |   1 | [Amazon](https://www.amazon.com/dp/B07SZJLNZY)                                  |    $7.99 |
+| 12 V 20 A lighted toggle switch, 12 mm hole, pack of 2           |   1 | [Amazon](https://www.amazon.com/dp/B07T6XJF1T)                                  |    $7.99 |
 | 20 mm battery straps, pack of 10                                 |   1 | [Amazon](https://www.amazon.com/dp/B0GSWMQ7PQ)                                  |    $7.99 |
 | M3 × 30 mm female/female hex spacers, 5 mm hex, pack of 10       |   1 | [Amazon](https://www.amazon.com/dp/B013G1IYUM)                                  |    $7.99 |
 | M3 × 40 mm male/female hex spacers, 5 mm hex, pack of 10         |   1 | [Amazon](https://www.amazon.com/dp/B016B2FEHY)                                  |   $11.99 |
