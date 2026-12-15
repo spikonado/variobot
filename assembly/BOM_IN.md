@@ -21,7 +21,7 @@ Qty counts pieces, or packs where the name says pack. Price is the row total in 
 | 12 V 300 RPM N20 encoder gearmotor            |   4 | [Robu](https://robu.in/product/n20-12v-300rpm-micro-metal-gear-motor-with-encoder/)                                                   |   ₹2,476 |
 | 48 × 25 mm mecanum wheels, pack of 4          |   1 | [Stemvolt](https://stemvolt.in/product/48mm-x-25mm-omni-directional-mecanum-wheel/)                                                   |     ₹738 |
 | 12 V supply                                   |   1 |                                                                                                                                       |          |
-| 12 mm latching metal switch                   |   1 | [Hubtronics](https://hubtronics.in/white-ring-metal-switch)                                                                           |     ₹179 |
+| 12 V 20 A lighted toggle switch, 12 mm hole   |   1 | [Probots](https://probots.co.in/heavy-duty-missile-toggle-switch-red-led-12v-safety-cover.html)                                       |     ₹295 |
 | 20 × 200 mm battery strap                     |   2 | [Havoc Market](https://havocmarket.in/products/battery-strap-20-200mm)                                                                |     ₹175 |
 | M3 × 30 mm female/female hex spacer           |   4 | [OnlyScrews](https://onlyscrews.in/products/m3-x-30mm-female-to-female-brass-with-nickel-plating-hex-threaded-standoff-spacer)        |      ₹57 |
 | M3 × 40 mm male/female hex spacers, pack of 5 |   1 | [RoboticsDNA](https://roboticsdna.in/product/5a-f-8m3-40mm-male-to-female-threaded-pillar-brass-spacerpack-of-5/)                     |     ₹125 |
@@ -35,4 +35,4 @@ Qty counts pieces, or packs where the name says pack. Price is the row total in 
 | M3 hex nut                                    |   2 | [OnlyScrews](https://onlyscrews.in/products/m3-nut-ss-304)                                                                            |       ₹2 |
 | M2.5 × 8 socket head cap screw                |   6 | [OnlyScrews](https://onlyscrews.in/products/m2-5-x-8mm-hex-allen-socket-head-high-tensile12-9-black-oxide-screw-dia-2-5mm-length-8mm) |      ₹34 |
 | M2.5 hex nut                                  |   2 | [OnlyScrews](https://onlyscrews.in/collections/nuts)                                                                                  |       ₹4 |
-| Total                                         |     |                                                                                                                                       | ~₹32,900 |
+| Total                                         |     |                                                                                                                                       | ~₹33,020 |

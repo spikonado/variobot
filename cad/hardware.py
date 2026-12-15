@@ -19,7 +19,18 @@ import math
 
 import build as b
 import drive as d
-from stack import CONTROL, DECK, drivetrain, OUT, POWER, ROOF, Stack, urc_offset
+from stack import (
+    battery,
+    CONTROL,
+    DECK,
+    drivetrain,
+    OUT,
+    POWER,
+    ROOF,
+    Stack,
+    structure,
+    urc_offset,
+)
 
 MODELS = b.HERE / 'models'
 HARDWARE = OUT / 'hardware'
@@ -27,6 +38,23 @@ SOURCES = HARDWARE / 'source'
 WHEEL = MODELS / 'df_robot_48mm_mecanum_wheel_left.step'
 MOTOR = MODELS / 'n20_gearmotor_encoder.step'
 LIDAR = MODELS / 'rplidar_a1m8.stl'
+SWITCH = MODELS / 'toggle_switch_led_cover.step'
+SWITCH_PLATE_Z = 5.79  # Underside of the guard plate along the model's bushing axis.
+SWITCH_PANEL = 1.9  # Panel thickness the model's nuts are set for.
+SWITCH_FINISHES = {
+    'Cover': ['Plastic Switch Guard'],
+    'Black': ['Switch Body', 'Guard Plate'],
+    'Nuts': ['Inside Nut', 'Outside Nut', 'Split Washer'],
+    'Chrome': [
+        'Threaded Mount',
+        'Switch ON or OFF',
+        'Switch Pivot Pin',
+        'Guard Pivot Pin',
+        'LED Connector',
+        'Positive Connector',
+        'Ground Connector',
+    ],
+}
 MOTOR_SHAFT = 'Körper24'
 WHEEL_DATUM = 6.3  # The wheel center is at Y = -6.3, with the hex socket toward -Y.
 HUB_SCREW_SEAT = -11.1
@@ -172,10 +200,39 @@ def motor_pose(x, side):
     return pose((x, side * d.MOTOR_Y, d.MOTOR_AXIS_Z), 90 * side)
 
 
+def switch_pose():
+    """Model +Z out along the bushing, +Y toward the guard hinge."""
+    radial, tangent = b.switch_axes()
+    down = (0, 0, -1)
+    n = b.R - SWITCH_PLATE_Z
+    at = (n * radial[0], n * radial[1], POWER + b.SWITCH_Z)
+    return [[down[i], tangent[i], radial[i], at[i]] for i in range(3)]
+
+
+def switch_source():
+    """Set the inner nut for the 3 mm wall."""
+    s = b.Script()
+    insert(s, SWITCH, pose())
+    s.cmd('solid.move', bodies=['Inside Nut'], translate=[0, 0, SWITCH_PANEL - b.WALL])
+    path = SOURCES / SWITCH.name
+    s.cmd('file.export', path=str(path))
+    b.run(s)
+    return path
+
+
 def corners():
     for x in (-d.WHEEL_X, d.WHEEL_X):
         for side in (-1, 1):
             yield x, side, f'{x}_{side}'
+
+
+def check_interference(s, exclude_pairs, label):
+    s.cmd('inspect.interference', exclude_pairs=exclude_pairs)
+    report = b.run(s)[-1]
+    for pair in report['interferences'] + report['unchecked']:
+        print(pair['a'], pair['b'], pair.get('volume_mm3', pair.get('reason')))
+    if report['count'] or report['unchecked']:
+        raise SystemExit(f'Review {label} conflicts')
 
 
 def check_drive(wheels, motor):
@@ -194,12 +251,17 @@ def check_drive(wheels, motor):
         # The coupling hex is flush with the hub socket, and SMLib can't intersect the
         # coincident faces.
         own.append([f'Hub {tag}', 'Wheel coupling' + (f' ({i + 1})' if i else '')])
-    s.cmd('inspect.interference', exclude_pairs=own)
-    report = b.run(s)[-1]
-    for pair in report['interferences'] + report['unchecked']:
-        print(pair['a'], pair['b'], pair.get('volume_mm3', pair.get('reason')))
-    if report['count'] or report['unchecked']:
-        raise SystemExit('Review drivetrain conflicts')
+    check_interference(s, own, 'drivetrain')
+
+
+def check_switch(switch):
+    """Check the real switch against the layers and the supply."""
+    s = Stack()
+    structure(s)
+    battery(s)
+    insert(s, switch, switch_pose(), 'Switch')
+    # The nuts sit on the bushing thread and the pivot pin in the lever.
+    check_interference(s, [['Switch', 'Switch']], 'switch')
 
 
 def export(path, items):
@@ -211,11 +273,22 @@ def export(path, items):
     print(path.name, len(items))
 
 
+def export_switch(switch):
+    s = b.Script()
+    insert(s, switch, switch_pose())
+    for finish, bodies in SWITCH_FINISHES.items():
+        path = HARDWARE / f'2_Switch{finish}.stl'
+        s.cmd('file.export', path=str(path), bodies=[f'{switch.stem}: {body}' for body in bodies])
+    b.run(s)
+
+
 def main():
     SOURCES.mkdir(parents=True, exist_ok=True)
     wheels = wheel_sources()
     motor = motor_source()
     check_drive(wheels, motor)
+    switch = switch_source()
+    check_switch(switch)
     groups = defaultdict(list)
     screw = pan_head_screw()
 
@@ -273,6 +346,7 @@ def main():
     export(OUT / 'URC.stl', [(OUT / 'URC.step', pose(urc_offset()))])
     for name, items in groups.items():
         export(HARDWARE / f'{name}.stl', items)
+    export_switch(switch)
 
 
 if __name__ == '__main__':
