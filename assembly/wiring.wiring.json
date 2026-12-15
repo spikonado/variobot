@@ -1,0 +1,343 @@
+{
+	"title": "VarioBot wiring",
+	"parts": [
+		{
+			"id": "supply",
+			"name": "12 V supply",
+			"pins": {
+				"right": ["+", "-"]
+			}
+		},
+		{
+			"id": "switch",
+			"name": "12 V 20 A lighted toggle switch",
+			"pins": {
+				"left": ["3 PWR", "1 GND"],
+				"right": ["2 LOAD"]
+			},
+			"link": "https://www.amazon.com/dp/B07SZJLNZY"
+		},
+		{
+			"id": "urc",
+			"name": "URC",
+			"logic": 3.3,
+			"pins": {
+				"left": ["J3 GND", "J3 VIN"],
+				"right": [
+					"J10 OUT1",
+					"J10 5V",
+					"J10 ENC1",
+					"J10 ENC2",
+					"J10 GND",
+					"J10 OUT2",
+					"J11 OUT3",
+					"J11 5V",
+					"J11 ENC3",
+					"J11 ENC4",
+					"J11 GND",
+					"J11 OUT4",
+					"J12 OUT5",
+					"J12 5V",
+					"J12 ENC5",
+					"J12 ENC6",
+					"J12 GND",
+					"J12 OUT6",
+					"J13 OUT7",
+					"J13 5V",
+					"J13 ENC7",
+					"J13 ENC8",
+					"J13 GND",
+					"J13 OUT8",
+					"J14-1 5V",
+					"J14-2 5V",
+					"J14-3 U1TX/14",
+					"J14-5 U1RX/15",
+					"J14-6 IO10",
+					"J14-7 GND",
+					"J14-8 GND",
+					"J15 SCL",
+					"J15 SDA",
+					"J15 3V3",
+					"J15 GND"
+				]
+			},
+			"photo": "https://raw.githubusercontent.com/spikonado/URC/fallout/assets/urc-irl.jpg",
+			"link": "https://github.com/spikonado/URC"
+		},
+		{
+			"id": "fl",
+			"name": "N20 motor, front left",
+			"pins": {
+				"left": ["M+", "ENC VCC", "ENC A", "ENC B", "ENC GND", "M-"]
+			},
+			"link": "https://www.amazon.com/dp/B0F8NHMBWF"
+		},
+		{
+			"id": "fr",
+			"name": "N20 motor, front right",
+			"pins": {
+				"left": ["M+", "ENC VCC", "ENC A", "ENC B", "ENC GND", "M-"]
+			},
+			"link": "https://www.amazon.com/dp/B0F8NHMBWF"
+		},
+		{
+			"id": "rl",
+			"name": "N20 motor, rear left",
+			"pins": {
+				"left": ["M+", "ENC VCC", "ENC A", "ENC B", "ENC GND", "M-"]
+			},
+			"link": "https://www.amazon.com/dp/B0F8NHMBWF"
+		},
+		{
+			"id": "rr",
+			"name": "N20 motor, rear right",
+			"pins": {
+				"left": ["M+", "ENC VCC", "ENC A", "ENC B", "ENC GND", "M-"]
+			},
+			"link": "https://www.amazon.com/dp/B0F8NHMBWF"
+		},
+		{
+			"id": "lidar",
+			"name": "RPLidar A1M8",
+			"logic": 3.3,
+			"pins": {
+				"left": ["VCC_5V", "5V_MOTO", "TX", "RX", "CTRL_MOTO", "GND", "GND_MOTO"]
+			},
+			"photo": "https://dfimg.dfrobot.com/enshop/DFR0315/DFR0315_Main_01.jpg",
+			"link": "https://www.dfrobot.com/product-1125.html"
+		},
+		{
+			"id": "imu",
+			"name": "SparkFun BNO086 IMU",
+			"logic": 3.3,
+			"pins": {
+				"left": ["SCL", "SDA", "3V3", "GND"]
+			},
+			"photo": "https://www.sparkfun.com/media/catalog/product/2/2/22857-SEN_SparkFun_VR_IMU_Breakout-BNO086_Qwiic-_01.jpg",
+			"link": "https://www.sparkfun.com/sparkfun-vr-imu-breakout-bno086-qwiic.html"
+		}
+	],
+	"rails": [
+		{
+			"id": "GND",
+			"volts": 0
+		}
+	],
+	"steps": [
+		{
+			"title": "Power",
+			"note": "Keep the supply unplugged while wiring. The supply's leads end in an XT60 plug for J3, so splice the switch into the + lead and its GND pin into the - lead, both before the plug. Use wire rated for 10 A or more on the + path.",
+			"wires": [
+				{
+					"from": "supply.+",
+					"to": "switch.3 PWR"
+				},
+				{
+					"from": "switch.2 LOAD",
+					"to": "urc.J3 VIN",
+					"why": "Switched 12 V"
+				},
+				{
+					"from": "supply.-",
+					"to": "GND"
+				},
+				{
+					"from": "urc.J3 GND",
+					"to": "GND"
+				},
+				{
+					"from": "switch.1 GND",
+					"to": "GND",
+					"why": "Switch light"
+				}
+			]
+		},
+		{
+			"title": "Motor, front left",
+			"wires": [
+				{
+					"from": "urc.J10 OUT1",
+					"to": "fl.M+"
+				},
+				{
+					"from": "urc.J10 5V",
+					"to": "fl.ENC VCC"
+				},
+				{
+					"from": "urc.J10 ENC1",
+					"to": "fl.ENC A"
+				},
+				{
+					"from": "urc.J10 ENC2",
+					"to": "fl.ENC B"
+				},
+				{
+					"from": "urc.J10 GND",
+					"to": "fl.ENC GND"
+				},
+				{
+					"from": "urc.J10 OUT2",
+					"to": "fl.M-"
+				}
+			],
+			"note": "J10 to J13 are screw terminals. This mapping follows the firmware's MotorId order, but nobody has tested it on a running robot yet. Swap M+ and M- if the motor spins backwards. On Robu motors, red is M+, white is M-, black is ENC VCC, blue is ENC GND, yellow is ENC A and green is ENC B. Check other sellers' leads against their listing. The encoders run from 5 V, but Schottky diodes D7 to D14 block 5 V from the 3.3 V STM32 inputs. Because of the diodes, the STM32 firmware must enable pull-ups on the encoder pins, or the counts stay at zero."
+		},
+		{
+			"title": "Motor, front right",
+			"wires": [
+				{
+					"from": "urc.J11 OUT3",
+					"to": "fr.M+"
+				},
+				{
+					"from": "urc.J11 5V",
+					"to": "fr.ENC VCC"
+				},
+				{
+					"from": "urc.J11 ENC3",
+					"to": "fr.ENC A"
+				},
+				{
+					"from": "urc.J11 ENC4",
+					"to": "fr.ENC B"
+				},
+				{
+					"from": "urc.J11 GND",
+					"to": "fr.ENC GND"
+				},
+				{
+					"from": "urc.J11 OUT4",
+					"to": "fr.M-"
+				}
+			],
+			"note": "Wire it like the front left motor. Swap M+ and M- if it spins backwards."
+		},
+		{
+			"title": "Motor, rear left",
+			"wires": [
+				{
+					"from": "urc.J12 OUT5",
+					"to": "rl.M+"
+				},
+				{
+					"from": "urc.J12 5V",
+					"to": "rl.ENC VCC"
+				},
+				{
+					"from": "urc.J12 ENC5",
+					"to": "rl.ENC A"
+				},
+				{
+					"from": "urc.J12 ENC6",
+					"to": "rl.ENC B"
+				},
+				{
+					"from": "urc.J12 GND",
+					"to": "rl.ENC GND"
+				},
+				{
+					"from": "urc.J12 OUT6",
+					"to": "rl.M-"
+				}
+			],
+			"note": "Wire it like the front left motor. Swap M+ and M- if it spins backwards."
+		},
+		{
+			"title": "Motor, rear right",
+			"wires": [
+				{
+					"from": "urc.J13 OUT7",
+					"to": "rr.M+"
+				},
+				{
+					"from": "urc.J13 5V",
+					"to": "rr.ENC VCC"
+				},
+				{
+					"from": "urc.J13 ENC7",
+					"to": "rr.ENC A"
+				},
+				{
+					"from": "urc.J13 ENC8",
+					"to": "rr.ENC B"
+				},
+				{
+					"from": "urc.J13 GND",
+					"to": "rr.ENC GND"
+				},
+				{
+					"from": "urc.J13 OUT8",
+					"to": "rr.M-"
+				}
+			],
+			"note": "Wire it like the front left motor. Swap M+ and M- if it spins backwards."
+		},
+		{
+			"title": "LiDAR power",
+			"note": "J14 is a 2.54 mm 2×4 header, while the A1M8 has a 1.25 mm 4-pin core connector and a 3-pin motor connector. Build the adapter cable from the assembly steps. Pin names follow the A1M8 datasheet. The 7-pin USB adapter labels them in a different order.",
+			"wires": [
+				{
+					"from": "urc.J14-1 5V",
+					"to": "lidar.VCC_5V",
+					"why": "Scanner core"
+				},
+				{
+					"from": "urc.J14-2 5V",
+					"to": "lidar.5V_MOTO",
+					"why": "Spin motor"
+				},
+				{
+					"from": "urc.J14-7 GND",
+					"to": "lidar.GND"
+				},
+				{
+					"from": "urc.J14-8 GND",
+					"to": "lidar.GND_MOTO"
+				}
+			]
+		},
+		{
+			"title": "LiDAR signals",
+			"note": "The LiDAR's serial lines are 3.3 V, and CTRL_MOTO accepts 0 V to 5V_MOTO, so the ESP32 drives them directly.",
+			"wires": [
+				{
+					"from": "urc.J14-3 U1TX/14",
+					"to": "lidar.TX",
+					"why": "ESP32 RX, IO14"
+				},
+				{
+					"from": "urc.J14-5 U1RX/15",
+					"to": "lidar.RX",
+					"why": "ESP32 TX, IO15"
+				},
+				{
+					"from": "urc.J14-6 IO10",
+					"to": "lidar.CTRL_MOTO",
+					"why": "Motor speed PWM"
+				}
+			]
+		},
+		{
+			"title": "IMU",
+			"note": "These four wires are the 100 mm Qwiic cable from J15 to either Qwiic socket on the BNO086.",
+			"wires": [
+				{
+					"from": "urc.J15 SCL",
+					"to": "imu.SCL"
+				},
+				{
+					"from": "urc.J15 SDA",
+					"to": "imu.SDA"
+				},
+				{
+					"from": "urc.J15 3V3",
+					"to": "imu.3V3"
+				},
+				{
+					"from": "urc.J15 GND",
+					"to": "imu.GND"
+				}
+			]
+		}
+	]
+}
