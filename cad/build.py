@@ -91,15 +91,12 @@ class Script:
         self.cmd('sketch.create', plane='XY', offset=z, name=name)
         self.curves = []
 
-    def switch_sketch(self, name, radius):
-        """Sketch square to the switch axis, x along the wall and y up."""
+    def switch_extrude(self, name, body, radius, depth, rects=(), circles=(), op='cut'):
+        """Extrude outward from a sketch square to the switch axis, x along the wall and y up."""
         radial, tangent = switch_axes()
         origin = [radius * radial[0], radius * radial[1], SWITCH_Z]
         plane = {'origin': origin, 'x_dir': tangent, 'y_dir': [0, 0, 1]}
-        self.cmd('sketch.create', plane=plane, name=name)
-
-    def switch_extrude(self, name, body, radius, depth, rects=(), circles=(), op='cut'):
-        self.switch_sketch(name + ' sketch', radius)
+        self.cmd('sketch.create', plane=plane, name=name + ' sketch')
         for x, y, u, v in rects:
             self.cmd('sketch.rectangle.two_point', p0=[x, y], p1=[u, v])
         for d in circles:
@@ -215,8 +212,8 @@ def power():
                 'cut',
                 targets=[b],
             )
-    # A flat 3 mm panel in the curved wall: the guard plate seats on the outside and the
-    # inner nut on the inside. The pocket also clears the switch body behind the panel.
+    # A flat panel in the curved wall seats the guard plate outside and the inner nut
+    # inside. The pocket behind it also clears the switch body.
     low, high = SWITCH_PLATE
     s.switch_extrude(
         'Switch pad', b, R - 7.5, 7.5, [(low - 1.5, -SWITCH_Z, high + 1.5, 10)], op='join'

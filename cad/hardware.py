@@ -189,12 +189,10 @@ def motor_pose(x, side):
 def switch_pose():
     """Model +Z out along the bushing, +Y toward the guard hinge."""
     radial, tangent = b.switch_axes()
-    side = [tangent[1] * radial[2] - tangent[2] * radial[1],
-            tangent[2] * radial[0] - tangent[0] * radial[2],
-            tangent[0] * radial[1] - tangent[1] * radial[0]]
+    down = (0, 0, -1)
     n = b.R - SWITCH_PLATE_Z
     at = (n * radial[0], n * radial[1], POWER + b.SWITCH_Z)
-    return [[side[i], tangent[i], radial[i], at[i]] for i in range(3)]
+    return [[down[i], tangent[i], radial[i], at[i]] for i in range(3)]
 
 
 def switch_source():
@@ -214,6 +212,15 @@ def corners():
             yield x, side, f'{x}_{side}'
 
 
+def check_interference(s, exclude_pairs, label):
+    s.cmd('inspect.interference', exclude_pairs=exclude_pairs)
+    report = b.run(s)[-1]
+    for pair in report['interferences'] + report['unchecked']:
+        print(pair['a'], pair['b'], pair.get('volume_mm3', pair.get('reason')))
+    if report['count'] or report['unchecked']:
+        raise SystemExit(f'Review {label} conflicts')
+
+
 def check_drive(wheels, motor):
     """Check the real motor and hub against the printed clamp and coupling."""
     s = Stack()
@@ -230,12 +237,7 @@ def check_drive(wheels, motor):
         # The coupling hex is flush with the hub socket, and SMLib can't intersect the
         # coincident faces.
         own.append([f'Hub {tag}', 'Wheel coupling' + (f' ({i + 1})' if i else '')])
-    s.cmd('inspect.interference', exclude_pairs=own)
-    report = b.run(s)[-1]
-    for pair in report['interferences'] + report['unchecked']:
-        print(pair['a'], pair['b'], pair.get('volume_mm3', pair.get('reason')))
-    if report['count'] or report['unchecked']:
-        raise SystemExit('Review drivetrain conflicts')
+    check_interference(s, own, 'drivetrain')
 
 
 def check_switch(switch):
@@ -245,12 +247,7 @@ def check_switch(switch):
     battery(s)
     insert(s, switch, switch_pose(), 'Switch')
     # The nuts sit on the bushing thread and the pivot pin in the lever.
-    s.cmd('inspect.interference', exclude_pairs=[['Switch', 'Switch']])
-    report = b.run(s)[-1]
-    for pair in report['interferences'] + report['unchecked']:
-        print(pair['a'], pair['b'], pair.get('volume_mm3', pair.get('reason')))
-    if report['count'] or report['unchecked']:
-        raise SystemExit('Review switch conflicts')
+    check_interference(s, [['Switch', 'Switch']], 'switch')
 
 
 def export(path, items):
