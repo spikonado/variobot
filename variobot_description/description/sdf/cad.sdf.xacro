@@ -47,15 +47,15 @@
   </xacro:macro>
   <xacro:macro name="power_inertial">
     <inertial>
-      <pose>0.000153797 -0.000172384 0.00588504 0 0 0</pose>
-      <mass>0.165741</mass>
+      <pose>-0.000850284 0.000591776 0.00595369 0 0 0</pose>
+      <mass>0.167672</mass>
       <inertia>
-        <ixx>0.000677856</ixx>
-        <ixy>-2.14562e-06</ixy>
-        <ixz>-2.88348e-07</ixz>
-        <iyy>0.000702238</iyy>
-        <iyz>2.94768e-07</iyz>
-        <izz>0.00136051</izz>
+        <ixx>0.000686619</ixx>
+        <ixy>8.7991e-06</ixy>
+        <ixz>7.24139e-07</ixz>
+        <iyy>0.0007173</iyy>
+        <iyz>-4.15711e-07</iyz>
+        <izz>0.00138397</izz>
       </inertia>
     </inertial>
   </xacro:macro>
