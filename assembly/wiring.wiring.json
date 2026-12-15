@@ -274,7 +274,7 @@
 		},
 		{
 			"title": "LiDAR power",
-			"note": "J14 is a 2.54 mm 2×4 header, while the A1M8 has a 1.25 mm 4-pin core connector and a 3-pin motor connector. Make a cable from its 1.25 mm leads to Dupont sockets. Pin names follow the A1M8 datasheet. The 7-pin USB adapter labels them in a different order.",
+			"note": "J14 is a 2.54 mm 2×4 header, while the A1M8 has a 1.25 mm 4-pin core connector and a 3-pin motor connector. Make a cable from 1.25 mm plugs to single Dupont sockets, one per J14 pin. With the US kit, push the pre-crimped wires into a 4-pin and a 3-pin 1.25 mm housing and single Dupont housings. With the Indian parts, solder each pigtail lead to half a female/female jumper and cover the joint with heat-shrink. Pin names follow the A1M8 datasheet. The 7-pin USB adapter labels them in a different order.",
 			"wires": [
 				{
 					"from": "urc.J14-1 5V",
