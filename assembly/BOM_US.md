@@ -1,6 +1,6 @@
 # US BOM
 
-For bought parts, Qty counts the packs linked. Price is the row total in USD as of 2026-12-14, before shipping and tax.
+For bought parts, Qty counts the packs linked. Price is the row total in USD as of 2026-12-14, before shipping and tax. The total leaves out the 12 V supply.
 
 | Name                                                             | Qty | Where to buy or STL                                                             |    Price |
 | ---------------------------------------------------------------- | --: | ------------------------------------------------------------------------------- | -------: |
@@ -20,7 +20,7 @@ For bought parts, Qty counts the packs linked. Price is the row total in USD as 
 | RPLidar A1M8                                                     |   1 | [DFRobot](https://www.dfrobot.com/product-1125.html)                            |   $99.00 |
 | 12 V 300 RPM N20 encoder gearmotor, pack of 2                    |   2 | [Amazon](https://www.amazon.com/dp/B0F8NHMBWF)                                  |   $40.98 |
 | 48 mm mecanum wheels, 2 left and 2 right                         |   1 | [DFRobot](https://www.dfrobot.com/product-2041.html)                            |   $15.60 |
-| 4S1P 18650 battery pack, 72 × 18 × 65 mm                         |   1 | [urbattery](https://www.urbattery.com/urb148v4s1p.html)                         |   $22.96 |
+| 12 V supply                                                      |   1 |                                                                                 |          |
 | 12 mm latching panel switch, pack of 4                           |   1 | [Amazon](https://www.amazon.com/dp/B088D2LQ19)                                  |    $8.99 |
 | 20 mm battery straps, pack of 10                                 |   1 | [Amazon](https://www.amazon.com/dp/B0GSWMQ7PQ)                                  |    $7.99 |
 | M3 × 30 mm female/female hex spacers, 5 mm hex, pack of 10       |   1 | [Amazon](https://www.amazon.com/dp/B013G1IYUM)                                  |    $7.99 |
@@ -33,6 +33,5 @@ For bought parts, Qty counts the packs linked. Price is the row total in USD as 
 | M3 × 3 grub screws, pack of 50                                   |   1 | [Amazon](https://www.amazon.com/dp/B01AXVSHVY)                                  |    $6.09 |
 | M3 heat-set inserts, Ø4.6 × 5.7, pack of 100                     |   1 | [3DJake](https://www.3djake.com/ruthex/threaded-insert-m3-100-pieces)           |    $8.10 |
 | M3 hex nuts, pack of 100                                         |   1 | [Amazon](https://www.amazon.com/dp/B0BLC26S9J)                                  |    $5.99 |
-| M2.5 × 8 button head screws, pack of 100                         |   1 | [Amazon](https://www.amazon.com/dp/B0DNMYYYNW)                                  |    $6.39 |
 | M2.5 socket head screw and nut kit, with 20 M2.5 × 8 and 50 nuts |   1 | [Amazon](https://www.amazon.com/dp/B07PS8V4V3)                                  |    $6.99 |
-| Total                                                            |     |                                                                                 | ~$496.00 |
+| Total                                                            |     |                                                                                 | ~$467.00 |

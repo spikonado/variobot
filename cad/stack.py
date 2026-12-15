@@ -162,7 +162,7 @@ def gauges(s):
                 axis='Y',
                 targets=[wheel],
             )
-            # The round can contacts the FreeCAD clamp. Check that joint with its STEP solids.
+            # hardware.py checks the round can against the clamp with the real motor.
             s.block(0, 'Encoder' + tag, x, side * (d.MOTOR_Y - 18.05), d.SEAT_Z, 12, 5.5, 18.5)
     z = CONTROL + b.URC_Z
     x = b.URC_EDGE
@@ -200,6 +200,7 @@ def detailed(s):
     for prefix, count in [
         ('0_Hub', 4),
         ('0_Roller', 4),
+        ('0_Axles', 4),
         ('0_N20', 4),
         ('3_Lidar', 1),
         ('3_Feet', 1),

@@ -14,7 +14,7 @@
 
 """48 mm mecanum drive. Distances along a shaft increase outwards from y=0."""
 
-from build import FLOOR, HERE, layer_shell, MOBILITY_PITCH, Script
+from build import FLOOR, layer_shell, MOBILITY_PITCH, Script
 
 WHEEL_X = 48.0
 WHEEL_Y = 60.0
@@ -35,12 +35,19 @@ MOTOR_H = 10.0
 SEAT_Z = 1.4
 MOTOR_AXIS_Z = SEAT_Z + MOTOR_H / 2
 GROUND_CLEARANCE = WHEEL_D / 2 - MOTOR_AXIS_Z
-CLAMP_Y = MOTOR_Y - 2.45  # FreeCAD motor origin relative to the clamp is (±2.45, 0, -1).
+MOTOR_IN_CLAMP = 2.45  # The motor datum is the can and gearbox joint.
+CLAMP_Y = MOTOR_Y - MOTOR_IN_CLAMP
 CLAMP_Z = MOTOR_AXIS_Z + 1
-POCKET_HALF = 12.4 + 0.3
+CLAMP_L = 24.0
+CLAMP_HALF_W = 12.4
+CLAMP_H = 12.0
+CLAMP_WALL = 2.0
+GEARBOX_START = 3.0
+POCKET_HALF = CLAMP_HALF_W + 0.3
 SCREW_DX = 9.2
 SCREW_DY = 8.8
 SCREW_D = 3.4
+CLAMP_TAP_DEPTH = 5.0
 
 
 def clamp_hand(x, side):
@@ -113,33 +120,33 @@ def mobility():
 
 
 def motor_clamp(hand):
-    s = Script()
-    name = 'n20_motor_clamp_' + hand
-    source = HERE / 'parts' / 'source' / (name + '.step')
-    if not source.exists():
-        raise FileNotFoundError('Run FreeCADCmd clamps.py from cad first')
-    s.cmd('file.insert_step', path=str(source))
-    s.cmd('component.break_link', component=name)
-    # The source window and can seat touch along a 0.0034 mm edge. Clear that edge
-    # before threading so the print mesh has only two triangles per edge.
-    edge = 3 if hand == 'left' else -3
-    body = 'N20_Motor_Clamp_' + hand.title()
-    s.box(
-        'Window relief', edge - 0.02, -3.34, 3.98, edge + 0.02, -3.30, 4.02, 'cut', targets=[body]
-    )
-    for u, v in [
-        (-SCREW_DY, -SCREW_DX),
-        (SCREW_DY, -SCREW_DX),
-        (SCREW_DY if hand == 'left' else -SCREW_DY, SCREW_DX),
+    """+X runs to the wheel for the left hand. The motor axis is at Z = -1."""
+    s, b = Script(), f'N20 motor clamp {hand}'
+    u = 1 if hand == 'left' else -1
+    x, y, z = CLAMP_L / 2, CLAMP_HALF_W, CLAMP_H / 2
+    inner = MOTOR_W / 2
+    top = MOTOR_H - z
+    s.box('Saddle', -x, -y, -z, x, inner + CLAMP_WALL, z, 'new', body=b)
+    s.box('Gearbox ear', u * GEARBOX_START, inner, -z, u * x, y, z, 'join', targets=[b])
+    for name, edge, size in [
+        ('Screw side bevel', [0, -y, z], y - inner),
+        ('Gearbox ear bevel', [u * (x + GEARBOX_START) / 2, y, z], y - inner),
+        ('Can side bevel', [-u * (x - GEARBOX_START) / 2, inner + CLAMP_WALL, z], CLAMP_WALL),
     ]:
+        s.cmd('solid.chamfer', edges=[edge], distance=size, name=name)
+    s.box('Motor pocket', -x - 1, -inner, -z - 1, x + 1, inner, top, 'cut', targets=[b])
+    for v, w in [(-SCREW_DY, -SCREW_DX), (SCREW_DY, -SCREW_DX), (u * SCREW_DY, SCREW_DX)]:
         s.cmd(
-            'solid.thread',
-            face=[u + 1.4, v, -5.8],
-            designation='M3',
+            'solid.hole',
+            name='Clamp tap',
+            position=[v, w, -z],
+            direction=[0, 0, 1],
+            depth=CLAMP_TAP_DEPTH,
+            thread='M3',
             modeled=True,
-            to_bottom=True,
+            targets=[b],
         )
-    s.print_face(body, (8, 0, 6))
+    s.print_face(b, (u * x / 2, 0, z))
     return s
 
 
