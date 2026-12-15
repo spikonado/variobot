@@ -21,7 +21,7 @@ For bought parts, Qty counts the packs linked. Price is the row total in USD as 
 | 12 V 300 RPM N20 encoder gearmotor, pack of 2                    |   2 | [Amazon](https://www.amazon.com/dp/B0F8NHMBWF)                                  |   $40.98 |
 | 48 mm mecanum wheels, 2 left and 2 right                         |   1 | [DFRobot](https://www.dfrobot.com/product-2041.html)                            |   $15.60 |
 | 12 V supply                                                      |   1 |                                                                                 |          |
-| 12 mm latching panel switch, pack of 4                           |   1 | [Amazon](https://www.amazon.com/dp/B088D2LQ19)                                  |    $8.99 |
+| 12 V 20 A lighted toggle switch, 12 mm hole, pack of 2           |   1 | [Amazon](https://www.amazon.com/dp/B07SZJLNZY)                                  |    $7.99 |
 | 20 mm battery straps, pack of 10                                 |   1 | [Amazon](https://www.amazon.com/dp/B0GSWMQ7PQ)                                  |    $7.99 |
 | M3 × 30 mm female/female hex spacers, 5 mm hex, pack of 10       |   1 | [Amazon](https://www.amazon.com/dp/B013G1IYUM)                                  |    $7.99 |
 | M3 × 40 mm male/female hex spacers, 5 mm hex, pack of 10         |   1 | [Amazon](https://www.amazon.com/dp/B016B2FEHY)                                  |   $11.99 |
@@ -34,4 +34,4 @@ For bought parts, Qty counts the packs linked. Price is the row total in USD as 
 | M3 heat-set inserts, Ø4.6 × 5.7, pack of 100                     |   1 | [3DJake](https://www.3djake.com/ruthex/threaded-insert-m3-100-pieces)           |    $8.10 |
 | M3 hex nuts, pack of 100                                         |   1 | [Amazon](https://www.amazon.com/dp/B0BLC26S9J)                                  |    $5.99 |
 | M2.5 socket head screw and nut kit, with 20 M2.5 × 8 and 50 nuts |   1 | [Amazon](https://www.amazon.com/dp/B07PS8V4V3)                                  |    $6.99 |
-| Total                                                            |     |                                                                                 | ~$467.00 |
+| Total                                                            |     |                                                                                 | ~$466.00 |
