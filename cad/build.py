@@ -21,6 +21,7 @@ import subprocess
 import sys
 
 HERE = Path(__file__).resolve().parent
+STL = HERE.parent / 'assembly' / 'stl'
 R, WALL, FLOOR = 112.5, 3, 3
 STANDOFF_R = 104
 STANDOFF_ANGLES = (0, 75, 180, 285)
@@ -231,6 +232,7 @@ def run(script, *args):
 def build(name, script):
     out = HERE / 'parts'
     out.mkdir(exist_ok=True)
+    STL.mkdir(exist_ok=True)
     script.cmd('body.print_faces')
     script.cmd('file.export', path=str(out / f'{name}.3mf'), lay_on_print_faces=True)
     script.cmd('inspect.measure')
@@ -241,7 +243,7 @@ def build(name, script):
         '--out',
         str(out / f'{name}.step'),
         '--out',
-        str(out / f'{name}.stl'),
+        str(STL / f'{name}.stl'),
     )
     bodies = results[-1]['bodies']
     if not results[-3]['all_set'] or len(bodies) != 1 or not bodies[0]['closed']:

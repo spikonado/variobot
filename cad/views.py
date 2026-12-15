@@ -133,7 +133,7 @@ def bodies(local):
                 'roof',
             )
         ):
-            yield i, PARTS / f'{name}.stl', BASE[i]
+            yield i, build.STL / f'{name}.stl', BASE[i]
 
 
 def load(name, local):

@@ -2,7 +2,7 @@
 
 ![Assembled stack](views/assembled.png)
 
-[Exploded](views/exploded.png) · [Center section](views/section.png) · [Axle section](views/drive_section.png) · [Clamp section](views/clamp.png) · [BOM](../assembly/BOM.md) · [Assembly](../assembly/instructions.md)
+[Exploded](views/exploded.png) · [Center section](views/section.png) · [Axle section](views/drive_section.png) · [Clamp section](views/clamp.png) · BOM ([US](../assembly/BOM_US.md), [India](../assembly/BOM_IN.md)) · [Assembly](../assembly/instructions.md)
 
 The printed parts are SolidCraft documents in [`parts`](parts/). Edit dimensions in `build.py` and `drive.py`, then regenerate from this directory with SolidCraft CLI 0.52.0:
 
