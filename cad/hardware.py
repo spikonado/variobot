@@ -213,11 +213,11 @@ def export(path, items):
 
 def main():
     SOURCES.mkdir(parents=True, exist_ok=True)
-    for old in HARDWARE.glob('*.stl'):
-        old.unlink()
     wheels = wheel_sources()
     motor = motor_source()
     check_drive(wheels, motor)
+    for old in HARDWARE.glob('*.stl'):
+        old.unlink()
     groups = defaultdict(list)
     screw = pan_head_screw()
 
