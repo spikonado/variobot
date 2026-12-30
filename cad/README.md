@@ -47,12 +47,12 @@ Dimensions are in mm. The origin is the center of the floor underside, with +X f
 - Accessory holes are Ø3.4 on a 20 mm grid within R98.
 - Cables pass through two 32 × 18 openings at (0, ±84). Power goes on +Y and data on -Y.
 
-| Layer                              | Z from belly | Notes                                       |
-| ---------------------------------- | ------------ | ------------------------------------------- |
-| [Mobility](views/mobility.png)     | 0–33         | Wheels at X ±48, Y ±60                      |
-| [Controller](views/controller.png) | 33–76        | URC above the IMU                           |
-| [Power](views/power.png)           | 76–104       | Change `POWER_PITCH` with the spacer length |
-| [LiDAR deck](views/lidar.png)      | 104–107      |                                             |
-| [Roof](views/roof.png)             | 167–170      | Four 60 mm posts at (±70, ±70)              |
+| Layer                              | Z from belly | Notes                                   |
+| ---------------------------------- | ------------ | --------------------------------------- |
+| [Mobility](views/mobility.png)     | 0–33         | Wheels at X ±48, Y ±60                  |
+| [Controller](views/controller.png) | 33–76        | URC above the IMU                       |
+| [Power](views/power.png)           | 76–109       | 30 mm clear height above the 3 mm floor |
+| [LiDAR deck](views/lidar.png)      | 109–112      |                                         |
+| [Roof](views/roof.png)             | 172–175      | Four 60 mm posts at (±70, ±70)          |
 
 See [`models`](models/README.md) for model credits.

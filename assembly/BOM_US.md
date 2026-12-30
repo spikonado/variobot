@@ -1,6 +1,6 @@
 # US BOM
 
-For bought parts, Qty counts the packs linked. Price is the row total in USD as of 2026-12-14, before shipping and tax. The total leaves out the 12 V supply.
+For bought parts, Qty counts the packs linked, or pieces where no pack is specified. Price is the row total in USD as of 2026-12-14, before shipping and tax. The LiDAR ships with its mounting spacers.
 
 | Name                                                             | Qty | Where to buy or STL                                                             |    Price |
 | ---------------------------------------------------------------- | --: | ------------------------------------------------------------------------------- | -------: |
@@ -25,13 +25,12 @@ For bought parts, Qty counts the packs linked. Price is the row total in USD as 
 | 20 mm battery straps, pack of 10                                 |   1 | [Amazon](https://www.amazon.com/dp/B0GSWMQ7PQ)                                  |    $7.99 |
 | M3 × 30 mm female/female hex spacers, 5 mm hex, pack of 10       |   1 | [Amazon](https://www.amazon.com/dp/B013G1IYUM)                                  |    $7.99 |
 | M3 × 40 mm male/female hex spacers, 5 mm hex, pack of 10         |   1 | [Amazon](https://www.amazon.com/dp/B016B2FEHY)                                  |   $11.99 |
-| M3 × 25 mm male/female hex spacers, 5 mm hex, pack of 25         |   1 | [Amazon](https://www.amazon.com/dp/B019O2031A)                                  |    $7.09 |
+| M3 × 30 mm male/female hex spacers, 4.5 mm hex, pack of 30       |   1 | [Amazon](https://www.amazon.com/dp/B08FBS74JJ)                                  |    $9.99 |
 | M3 × 60 mm female/female hex spacers, 5 mm hex, pack of 10       |   1 | [Amazon](https://www.amazon.com/dp/B015A3LTRE)                                  |   $12.99 |
-| M2.5 × 25 mm female/female hex spacers, pack of 10               |   1 | [Amazon](https://www.amazon.com/dp/B0FMLPLDWV)                                  |   $11.84 |
 | M3 × 8 socket head cap screws, pack of 100                       |   1 | [Amazon](https://www.amazon.com/dp/B09B2CGW12)                                  |    $5.49 |
 | M3 × 6 socket head cap screws, pack of 100                       |   1 | [Amazon](https://www.amazon.com/dp/B08976JTRX)                                  |    $7.64 |
 | M3 × 3 grub screws, pack of 50                                   |   1 | [Amazon](https://www.amazon.com/dp/B01AXVSHVY)                                  |    $6.09 |
 | M3 heat-set inserts, Ø4.6 × 5.7, pack of 100                     |   1 | [3DJake](https://www.3djake.com/ruthex/threaded-insert-m3-100-pieces)           |    $8.10 |
 | M3 hex nuts, pack of 100                                         |   1 | [Amazon](https://www.amazon.com/dp/B0BLC26S9J)                                  |    $5.99 |
 | M2.5 socket head screw and nut kit, with 20 M2.5 × 8 and 50 nuts |   1 | [Amazon](https://www.amazon.com/dp/B07PS8V4V3)                                  |    $6.99 |
-| Total                                                            |     |                                                                                 | ~$466.00 |
+| Total                                                            |     | Excludes 12 V supply                                                            | ~$456.71 |

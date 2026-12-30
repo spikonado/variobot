@@ -1,6 +1,6 @@
 # Indian BOM
 
-Qty counts pieces, or packs where the name says pack. Price is the row total in INR as of 2026-12-14, including 18% GST and before shipping. The URC price converts the ~$150 from its README at ₹92.4 per USD and leaves out import duty and GST. The total leaves out the 12 V supply.
+Qty counts pieces, or packs where the name says pack. Price is the row total in INR as of 2026-12-14, including 18% GST and before shipping. The URC price converts the ~$150 from its README at ₹92.4 per USD and leaves out import duty and GST. The LiDAR ships with its mounting spacers.
 
 | Name                                          | Qty | Where to buy or STL                                                                                                                   |    Price |
 | --------------------------------------------- | --: | ------------------------------------------------------------------------------------------------------------------------------------- | -------: |
@@ -25,9 +25,8 @@ Qty counts pieces, or packs where the name says pack. Price is the row total in 
 | 20 × 200 mm battery strap                     |   2 | [Havoc Market](https://havocmarket.in/products/battery-strap-20-200mm)                                                                |     ₹175 |
 | M3 × 30 mm female/female hex spacer           |   4 | [OnlyScrews](https://onlyscrews.in/products/m3-x-30mm-female-to-female-brass-with-nickel-plating-hex-threaded-standoff-spacer)        |      ₹57 |
 | M3 × 40 mm male/female hex spacers, pack of 5 |   1 | [RoboticsDNA](https://roboticsdna.in/product/5a-f-8m3-40mm-male-to-female-threaded-pillar-brass-spacerpack-of-5/)                     |     ₹125 |
-| M3 × 25 mm male/female hex spacer             |   4 | [OnlyScrews](https://onlyscrews.in/products/m3-x-25mm-male-to-female-brass-with-nickel-plating-hex-threaded-standoff-spacer)          |      ₹57 |
+| M3 × 30 mm male/female hex spacer             |   4 | [OnlyScrews](https://onlyscrews.in/products/m3-x-30mm-male-to-female-brass-with-nickel-plating-hex-threaded-standoff-spacer)          |      ₹76 |
 | M3 × 60 mm female/female hex spacer           |   4 | [Indian Hobby Center](https://www.indianhobbycenter.com/products/m3x60mm-metal-hex-standoff-spacer-female-to-female-1-pc)             |     ₹120 |
-| M2.5 × 25 mm female/female hex spacer         |   4 | [OnlyScrews](https://onlyscrews.in/products/m2-5-x-25mm-female-to-female-brass-with-nickel-plating-hex-threaded-standoff-spacer)      |      ₹52 |
 | M3 × 8 socket head cap screw                  |  18 | [OnlyScrews](https://onlyscrews.in/products/hex-allen-socket-head-m3-x-8-screw-pack-of-20)                                            |      ₹68 |
 | M3 × 6 socket head cap screw                  |  16 | [OnlyScrews](https://onlyscrews.in/products/hex-allen-socket-head-m3-x-6-screw-pack-of-20)                                            |      ₹57 |
 | M3 × 3 grub screw                             |   4 | [OnlyScrews](https://onlyscrews.in/products/m3-x-3mm-grub-screw-ms-black-anodized)                                                    |       ₹6 |
@@ -35,4 +34,4 @@ Qty counts pieces, or packs where the name says pack. Price is the row total in 
 | M3 hex nut                                    |   2 | [OnlyScrews](https://onlyscrews.in/products/m3-nut-ss-304)                                                                            |       ₹2 |
 | M2.5 × 8 socket head cap screw                |   6 | [OnlyScrews](https://onlyscrews.in/products/m2-5-x-8mm-hex-allen-socket-head-high-tensile12-9-black-oxide-screw-dia-2-5mm-length-8mm) |      ₹34 |
 | M2.5 hex nut                                  |   2 | [OnlyScrews](https://onlyscrews.in/collections/nuts)                                                                                  |       ₹4 |
-| Total                                         |     |                                                                                                                                       | ~₹33,020 |
+| Total                                         |     | Excludes 12 V supply                                                                                                                  | ~₹32,985 |
