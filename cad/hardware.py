@@ -127,7 +127,7 @@ def post(length, male=False, size='M3'):
         s.cmd('solid.thread', face=[1.5, 0, -7], designation=size, modeled=True, tip='start')
     else:
         s.cmd('solid.hole', position=[0, 0, 0], depth=depth, thread=size, modeled=True)
-    return solid(f'post_{size}_{length}', s)
+    return solid(f'post_{size}_{length}_{"male" if male else "female"}', s)
 
 
 def pan_head_screw():
